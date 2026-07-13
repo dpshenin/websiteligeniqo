@@ -1,18 +1,63 @@
+function syncSiteFooter() {
+  const footer = document.querySelector("footer.footer");
+  const scriptTag = [...document.scripts].find((script) => script.src.endsWith("/script.js"));
+
+  if (!footer || !scriptTag) return;
+
+  const scriptPath = scriptTag.getAttribute("src") || "";
+  const depth = (scriptPath.match(/\.\.\//g) || []).length;
+  const root = "../".repeat(depth);
+
+  footer.innerHTML = `
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img class="footer__logo" src="${root}assets/logo-footer.svg" alt="Ligeniqo" />
+        <p>Growth systems for teams that need clearer positioning, stronger demand, and better commercial execution.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Services</h3>
+        <a href="${root}services/lead-generation/index.html">GTM Engineering</a>
+        <a href="${root}services/copywriting/index.html">Copywriting</a>
+        <a href="${root}services/influencer-marketing-services/index.html">Creator &amp; Influencer Marketing</a>
+      </div>
+      <div class="footer__col">
+        <h3>Company</h3>
+        <a href="${root}about/index.html">About us</a>
+        <a href="${root}pricing/index.html">Pricing</a>
+        <a href="${root}faq/index.html">FAQ</a>
+        <a href="${root}roi-calculator/index.html?budget=5000&amp;meetings=15&amp;conversion=20&amp;value=7000&amp;metric=ltv">ROI Calculator</a>
+      </div>
+      <div class="footer__col">
+        <h3>Call Us</h3>
+        <a href="mailto:info@ligeniqo.com">info@ligeniqo.com</a>
+        <a href="tel:+19294565579">+ 1 929 456 55 79</a>
+        <button class="btn btn--primary" type="button" data-open-modal>Book a Call</button>
+      </div>
+    </div>
+    <div class="footer__bottom" id="privacy">
+      <span>2024 Ligeniqo, All Rights Reserved</span>
+      <a href="#privacy">Privacy Policy</a>
+    </div>
+    <div class="footer__strip"></div>`;
+}
+
+syncSiteFooter();
+
 const industries = {
   manufacturing: {
     image: "assets/industry-manufacturing.png",
-    alt: "Manufacturing and Suppliers collage",
-    markets: ["Manufacturing Companies", "Wholesale Suppliers", "Industrial Distributers", "Retail Companies"],
+    alt: "B2B services and suppliers collage",
+    markets: ["Professional Services", "B2B Suppliers", "Industrial Distributors", "Commercial Service Providers"],
   },
   technology: {
     image: "assets/industry-technology.png",
     alt: "Technology and Innovation collage",
-    markets: ["Cloud Computing and Cybersecurity", "High Tech Product Manufactures", "Blockchains", "IT Companies", "AI"],
+    markets: ["B2B SaaS", "Cloud and Cybersecurity", "AI Companies", "Technology Platforms", "New Market Entrants"],
   },
   finance: {
     image: "assets/industry-finance.png",
-    alt: "Financial Services collage",
-    markets: ["Banks", "Financial Companies", "Fintech"],
+    alt: "Fintech and wealth technology collage",
+    markets: ["Fintech", "Wealth Technology", "Financial Services", "Investment Platforms"],
   },
   realestate: {
     image: "assets/industry-realestate.png",
@@ -58,10 +103,10 @@ const serviceDetail = {
     points: ["Brandbook and guidelines", "Rebranding", "Landing pages"],
   },
   influencer: {
-    badge: "Coming soon",
-    title: "Influencer Marketing",
-    copy: "A strategy where businesses advertise through influential leaders, social platforms, and communities to reach a target market with stronger trust.",
-    points: ["Influencer channels", "Community placements", "Campaign coordination"],
+    badge: "Market entry",
+    title: "Creator & Influencer Marketing",
+    copy: "A creator-led growth system for entering new markets with local relevance, trusted distribution, and measurable conversion goals.",
+    points: ["Creator qualification", "Localized campaigns", "Measurement and amplification"],
   },
 };
 
@@ -102,19 +147,74 @@ const serviceHighlights = {
     alt: "Brand developing illustration",
   },
   influencer: {
-    kicker: "Coming soon",
+    kicker: "Creator & influencer marketing",
     title: "Where Service Meets Excellence.",
     copy: "Let us help you.",
     image: "/assets/recommendation-card.svg",
-    alt: "Influencer marketing illustration",
+    alt: "Creator and influencer marketing illustration",
   },
 };
 
-const faqs = [
-  { question: "Who are our clients?", answer: "Mostly B2B and B2C teams that need structured marketing support." },
-  { question: "Where do we operate?", answer: "We work globally, with projects across the US, Europe, MENA, and Asia." },
-  { question: "How much do the services cost?", answer: "Pricing depends on scope, market, and growth goals." },
-  { question: "What does full-cycle mean?", answer: "Strategy, execution, measurement, and optimization under one roof." },
+const faqCategories = [
+  {
+    id: "faq-choosing",
+    label: "Choosing a Growth System",
+    items: [
+      { question: "Which Ligeniqo Growth System should we choose?", answer: "Start with the constraint currently limiting growth. GTM Engineering is designed for qualified pipeline, Copywriting for positioning and demand, and Creator & Influencer Marketing for entering new markets through trusted local distribution. When several constraints are connected, we can combine the relevant services into one Connected Growth Program." },
+      { question: "Can we start with one service?", answer: "Yes. Each Growth System can operate independently. We normally recommend starting with the most important commercial constraint and expanding only when another capability becomes necessary." },
+      { question: "Can the Growth Systems work together?", answer: "Yes. Positioning, creator-led demand, outbound, qualification, and reporting can be coordinated under one operating model with shared commercial metrics and ownership." },
+      { question: "How do you recommend the right starting point?", answer: "We review your market, offer, audience, current acquisition process, available resources, and commercial goal. We then recommend the smallest practical system that can test the most important growth hypothesis." },
+      { question: "What is a Connected Growth Program?", answer: "A Connected Growth Program combines the relevant Ligeniqo systems under one commercial goal. For example, a company may need clearer positioning, trusted market-entry distribution, and outbound execution to work together rather than through separate vendors." },
+    ],
+  },
+  {
+    id: "faq-engagement",
+    label: "Engagement & Delivery",
+    items: [
+      { question: "What happens before a project starts?", answer: "We begin with a discovery and strategy session. Together, we define the main growth constraint, target audience, commercial goal, existing resources, responsibilities, deliverables, timeline, and measurement model." },
+      { question: "What does a typical engagement include?", answer: "The scope depends on the selected Growth System. An engagement may include research, positioning, data preparation, content, creator sourcing, outreach infrastructure, campaign execution, qualification, CRM workflows, and reporting. The exact deliverables are documented before work begins." },
+      { question: "Who will work on our project?", answer: "The delivery team is assembled around the required market, channel, and commercial problem. Strategy, execution, and reporting remain close to the specialists responsible for the work." },
+      { question: "How do we communicate during the engagement?", answer: "Every engagement has defined owners, an agreed communication rhythm, a shared workspace, and structured reporting. The exact process depends on the scope and the client’s internal workflow." },
+      { question: "Can you work with our internal team?", answer: "Yes. Ligeniqo can work alongside internal marketing, sales, operations, product, and leadership teams. Responsibilities and approval processes are agreed before execution begins." },
+    ],
+  },
+  {
+    id: "faq-pricing",
+    label: "Pricing & Contracts",
+    items: [
+      { question: "How are your services priced?", answer: "Pricing depends on the selected Growth System, scope, market complexity, channel mix, data requirements, and level of execution ownership. We scope the work before it starts so the deliverables and commercial terms are clear." },
+      { question: "Do you work on retainers or fixed scopes?", answer: "We use the commercial structure that best matches the work. Some engagements are defined as a fixed diagnostic or launch scope, while ongoing execution is usually scoped as a managed partnership." },
+      { question: "What is included in the price?", answer: "The price covers the deliverables, workflow, reporting, and responsibility defined in the proposal. Any dependencies, client-side inputs, or external media costs are identified during scoping." },
+      { question: "Do you require long-term contracts?", answer: "Not by default. The contract length depends on the selected system and the type of work being delivered. We agree the minimum practical commitment needed to complete the scope responsibly." },
+    ],
+  },
+  {
+    id: "faq-results",
+    label: "Results & Measurement",
+    items: [
+      { question: "What results can you guarantee?", answer: "We do not guarantee revenue, meetings, or other business outcomes. We do define the system, execute the work, and measure the outputs and conversion signals that are under shared control." },
+      { question: "How do you measure performance?", answer: "Measurement depends on the Growth System and the commercial objective. Common metrics include qualified meetings, opportunities created, pipeline influenced, registrations, activated users, and content-assisted demand signals." },
+      { question: "How soon should we expect to see signal?", answer: "The timing depends on the market, channel, and offer maturity. Some systems produce early process signals quickly, while commercial outcomes require enough volume for meaningful measurement." },
+    ],
+  },
+  {
+    id: "faq-markets",
+    label: "Markets & Capabilities",
+    items: [
+      { question: "Which markets can you support?", answer: "Ligeniqo works with international B2B teams and adapts the approach by market context, audience behavior, language, and buying environment. We confirm scope during discovery." },
+      { question: "Which channels do you work across?", answer: "Depending on the selected Growth System, we can work across outbound, content, creator-led distribution, paid amplification, CRM workflows, and related commercial touchpoints." },
+      { question: "Can you support multi-market or multilingual work?", answer: "Yes. Multi-market and multilingual work is possible when the strategy, assets, and reporting model are agreed in advance." },
+    ],
+  },
+  {
+    id: "faq-working",
+    label: "Working With Ligeniqo",
+    items: [
+      { question: "What is the first next step?", answer: "The best first step is the Growth System recommendation flow or a strategy call. We use that conversation to identify the main growth constraint and suggest the smallest practical system." },
+      { question: "Do you replace our team or work alongside it?", answer: "Usually we work alongside internal teams. In some cases we own a specific system end-to-end, but responsibilities are always agreed before delivery starts." },
+      { question: "What do you need from us to begin?", answer: "We usually need the commercial objective, target market, current offer, existing tools, and any constraints on timing, approvals, or internal ownership." },
+    ],
+  },
 ];
 
 const header = document.querySelector("[data-header]");
@@ -133,11 +233,19 @@ const processSlides = document.querySelectorAll(".process-slide");
 const processPrev = document.querySelector("[data-process-prev]");
 const processNext = document.querySelector("[data-process-next]");
 const faqList = document.querySelector("[data-faq]");
+const faqGroups = document.querySelector("[data-faq-groups]");
+const faqTabs = document.querySelector("[data-faq-tabs]");
+const faqCount = document.querySelector("[data-faq-count]");
+const faqResults = document.querySelector("[data-faq-results]");
+const faqExpandAll = document.querySelector("[data-faq-expand-all]");
+const faqCollapseAll = document.querySelector("[data-faq-collapse-all]");
 const leadgenTabs = document.querySelector("[data-leadgen-tabs]");
 const leadgenCalculator = document.querySelector("[data-leadgen-calculator]");
 const modal = document.querySelector("[data-modal]");
 const form = document.querySelector("#lead-form");
 let activeProcessStep = 0;
+let processAutoTimer = null;
+const processIsInfinite = Boolean(processTrack?.dataset.processInfinite !== undefined);
 let lastModalTrigger = null;
 let lastSearchTrigger = null;
 
@@ -161,14 +269,23 @@ function renderServiceHighlight(key) {
 
 const searchItems = [
   { title: "Lead Generation", url: "/services/lead-generation/", description: "Outbound, databases, LinkedIn, email, scripts and campaign setup." },
-  { title: "Demand Generation", url: "/services/demand-generation/", description: "Content, paid media, email marketing, webinars and community management." },
+  { title: "Copywriting", url: "/services/copywriting/", description: "Positioning, founder-led writing, sales copy, and content systems." },
+  { title: "Creator & Influencer Marketing", url: "/services/influencer-marketing-services/", description: "Creator-led market entry, local relevance, and international demand." },
   { title: "Consultancy and Training", url: "/services/consultancy-and-training/", description: "Market analysis, audits, go-to-market strategy and team training." },
   { title: "Marketing Automation", url: "/services/marketing-automation/", description: "CRM setup, dashboards and omnichannel systems." },
   { title: "Brand Developing", url: "/services/brand-developing/", description: "Brandbook, rebranding, SEO, landing pages and websites." },
+  { title: "Growth Systems", url: "/services/", description: "GTM Engineering, Copywriting, Creator & Influencer Marketing, and Connected Growth Program." },
   { title: "About Ligeniqo", url: "/about/", description: "Company, values, team and achievements." },
   { title: "Pricing", url: "/#pricing", description: "Flexible pricing by scope and growth goals." },
-  { title: "FAQ", url: "/#faq", description: "Common questions about services and process." },
+  { title: "FAQ", url: "faq/index.html", description: "Common questions about services and process." },
 ];
+
+function trackGrowthEvent(name, detail = {}) {
+  if (!name) return;
+  const payload = { event: name, ...detail };
+  if (Array.isArray(window.dataLayer)) window.dataLayer.push(payload);
+  if (typeof window.gtag === "function") window.gtag("event", name, detail);
+}
 
 function renderIndustries(key) {
   const industry = industries[key];
@@ -190,27 +307,201 @@ function renderIndustries(key) {
 }
 
 function renderStep(index) {
+  if (processIsInfinite) return;
   activeProcessStep = (index + processSlides.length) % processSlides.length;
   processButtons.forEach((button) => {
     button.classList.toggle("is-active", Number(button.dataset.step) === activeProcessStep);
   });
-  processTrack.style.transform = `translateX(-${processSlides[activeProcessStep].offsetLeft}px)`;
+  if (processTrack && processSlides[activeProcessStep]) {
+    processTrack.style.transform = `translateX(-${processSlides[activeProcessStep].offsetLeft}px)`;
+  }
+}
+
+function stopProcessAutoRotate() {
+  if (!processAutoTimer) return;
+  clearInterval(processAutoTimer);
+  processAutoTimer = null;
+}
+
+function startProcessAutoRotate() {
+  if (processIsInfinite) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  stopProcessAutoRotate();
+  processAutoTimer = window.setInterval(() => {
+    renderStep(activeProcessStep + 1);
+  }, 3600);
+}
+
+function restartProcessAutoRotate() {
+  stopProcessAutoRotate();
+  startProcessAutoRotate();
 }
 
 function renderFaqs() {
-  faqList.innerHTML = faqs
-    .map(
-      (faq, index) => `
-        <article class="faq-item ${index === 0 ? "is-open" : ""}">
-          <button class="faq-question" type="button">
-            <span>${faq.question}</span>
-            <span>${index === 0 ? "−" : "+"}</span>
-          </button>
-          <div class="faq-answer">${faq.answer}</div>
-        </article>
-      `,
-    )
+  if (!faqGroups || !faqTabs) return;
+
+  const visualByQuestion = {
+    "Which Ligeniqo Growth System should we choose?": [
+      ["Constraint", "What is slowing growth?"],
+      ["System", "Pick the smallest useful intervention"],
+      ["Signal", "Measure whether the constraint moves"],
+    ],
+    "How do you recommend the right starting point?": [
+      ["01", "Market + offer"],
+      ["02", "Audience + resources"],
+      ["03", "Growth hypothesis"],
+      ["04", "Practical starting system"],
+    ],
+    "Can we start with one service?": [
+      ["Start", "Choose one constraint"],
+      ["Test", "Run the first system"],
+      ["Expand", "Add only when needed"],
+    ],
+    "Can the Growth Systems work together?": [
+      ["Position", "Clarify the story"],
+      ["Distribute", "Reach the right market"],
+      ["Convert", "Qualify and report"],
+    ],
+    "What happens before a project starts?": [
+      ["Discover", "Find the constraint"],
+      ["Define", "Agree scope and owners"],
+      ["Design", "Set timeline and metrics"],
+      ["Launch", "Start the first cycle"],
+    ],
+    "What does a typical engagement include?": [
+      ["Research", "Inputs and context"],
+      ["Build", "Assets and infrastructure"],
+      ["Run", "Campaign or workflow"],
+      ["Learn", "Reporting and next move"],
+    ],
+    "How do we communicate during the engagement?": [
+      ["Owners", "Clear responsibility"],
+      ["Rhythm", "Agreed check-ins"],
+      ["Workspace", "Shared visibility"],
+      ["Report", "Structured decisions"],
+    ],
+    "How are your services priced?": [
+      ["Scope", "System and complexity"],
+      ["Deliver", "Work and ownership"],
+      ["Agree", "Clear proposal"],
+    ],
+    "How do you measure performance?": [
+      ["Activity", "What shipped?"],
+      ["Signal", "What changed?"],
+      ["Conversion", "What progressed?"],
+      ["Decision", "What do we do next?"],
+    ],
+    "What is the first next step?": [
+      ["Talk", "Share the context"],
+      ["Diagnose", "Identify the constraint"],
+      ["Recommend", "Choose a starting system"],
+    ],
+  };
+
+  const renderAnswer = (faq) => {
+    const steps = visualByQuestion[faq.question];
+    if (!steps) return `<p>${faq.answer}</p>`;
+    return `
+      <p class="faq-answer__summary">${faq.answer}</p>
+      <div class="faq-diagram" aria-label="Visual explanation">
+        ${steps.map(([label, text], index) => `
+          <div class="faq-diagram__step">
+            <span class="faq-diagram__index">${label}</span>
+            <strong>${text}</strong>
+          </div>
+          ${index < steps.length - 1 ? '<span class="faq-diagram__connector" aria-hidden="true">→</span>' : ''}
+        `).join("")}
+      </div>
+    `;
+  };
+
+  const totalQuestions = faqCategories.reduce((sum, category) => sum + category.items.length, 0);
+  if (faqCount) faqCount.textContent = `${totalQuestions} questions`;
+
+  const tabButtons = [
+    { id: "all", label: "All" },
+    ...faqCategories.map((category) => ({ id: category.id, label: category.label })),
+  ];
+
+  faqTabs.innerHTML = tabButtons
+    .map((tab, index) => `
+      <button class="faq-tab ${index === 0 ? "is-active" : ""}" type="button" data-faq-tab="${tab.id}" aria-pressed="${index === 0 ? "true" : "false"}">${tab.label}</button>
+    `)
     .join("");
+
+  faqGroups.innerHTML = faqCategories
+    .map((category, categoryIndex) => `
+      <section class="faq-group ${categoryIndex === 0 ? "is-visible" : ""}" id="${category.id}" data-faq-group="${category.id}">
+        <div class="faq-group__heading">
+          <h3>${category.label}</h3>
+          <span>${category.items.length} questions</span>
+        </div>
+        <div class="faq-list">
+          ${category.items
+            .map(
+              (faq, index) => `
+                <article class="faq-item ${categoryIndex === 0 && index === 0 ? "is-open" : ""}">
+                  <button class="faq-question" type="button" aria-expanded="${categoryIndex === 0 && index === 0 ? "true" : "false"}">
+                    <span>${faq.question}</span>
+                    <span aria-hidden="true">${categoryIndex === 0 && index === 0 ? "−" : "+"}</span>
+                  </button>
+                  <div class="faq-answer">${renderAnswer(faq)}</div>
+                </article>
+              `,
+            )
+            .join("")}
+        </div>
+      </section>
+    `)
+    .join("");
+
+  if (faqResults) faqResults.textContent = "Showing all categories";
+
+  faqTabs.addEventListener("click", (event) => {
+    const tab = event.target.closest("[data-faq-tab]");
+    if (!tab) return;
+    const activeId = tab.dataset.faqTab;
+    const showAll = activeId === "all";
+
+    faqTabs.querySelectorAll("[data-faq-tab]").forEach((button) => {
+      const pressed = button === tab;
+      button.classList.toggle("is-active", pressed);
+      button.setAttribute("aria-pressed", String(pressed));
+    });
+
+    faqGroups.querySelectorAll("[data-faq-group]").forEach((group) => {
+      const visible = showAll || group.dataset.faqGroup === activeId;
+      group.classList.toggle("is-visible", visible);
+    });
+
+    if (faqResults) {
+      faqResults.textContent = showAll
+        ? "Showing all categories"
+        : `Showing ${tab.textContent?.trim() || "selected category"}`;
+    }
+  });
+
+  faqGroups.addEventListener("click", (event) => {
+    const question = event.target.closest(".faq-question");
+    if (!question) return;
+    const item = question.closest(".faq-item");
+    const isOpen = item.classList.toggle("is-open");
+    question.setAttribute("aria-expanded", String(isOpen));
+    question.querySelector("[aria-hidden='true']").textContent = isOpen ? "−" : "+";
+  });
+
+  const setAllOpen = (open) => {
+    faqGroups.querySelectorAll(".faq-item").forEach((item) => {
+      item.classList.toggle("is-open", open);
+      const button = item.querySelector(".faq-question");
+      const marker = item.querySelector("[aria-hidden='true']");
+      if (button) button.setAttribute("aria-expanded", String(open));
+      if (marker) marker.textContent = open ? "−" : "+";
+    });
+  };
+
+  faqExpandAll?.addEventListener("click", () => setAllOpen(true));
+  faqCollapseAll?.addEventListener("click", () => setAllOpen(false));
 }
 
 menuToggle.addEventListener("click", () => {
@@ -241,20 +532,33 @@ industryButtons.forEach((button) => {
 processButtons.forEach((button) => {
   button.addEventListener("click", () => {
     renderStep(Number(button.dataset.step));
+    restartProcessAutoRotate();
   });
 });
 
 if (processPrev && processNext) {
   processPrev.addEventListener("click", () => {
+    if (processIsInfinite) return;
     renderStep(activeProcessStep - 1);
+    restartProcessAutoRotate();
   });
 
   processNext.addEventListener("click", () => {
+    if (processIsInfinite) return;
     renderStep(activeProcessStep + 1);
+    restartProcessAutoRotate();
   });
 
   window.addEventListener("resize", () => {
     renderStep(activeProcessStep);
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stopProcessAutoRotate();
+    } else {
+      startProcessAutoRotate();
+    }
   });
 }
 
@@ -415,30 +719,141 @@ function initSearchPanel() {
   document.addEventListener("keydown", handleKeydown);
 }
 
+function openLeadModal(trigger = null) {
+  if (!modal) return;
+  lastModalTrigger = trigger;
+  modal.classList.add("is-open");
+  modal.setAttribute("aria-hidden", "false");
+  syncBodyLock();
+  const firstField = modal.querySelector("input, textarea, button");
+  if (firstField) firstField.focus();
+}
+
+function closeLeadModal() {
+  if (!modal) return;
+  modal.classList.remove("is-open");
+  modal.setAttribute("aria-hidden", "true");
+  syncBodyLock();
+  if (lastModalTrigger && typeof lastModalTrigger.focus === "function") {
+    lastModalTrigger.focus();
+  }
+}
+
+function initGrowthDiagnostic() {
+  const diagnostic = document.querySelector("[data-growth-diagnostic]");
+  const result = document.querySelector("[data-growth-diagnostic-result]");
+  if (!diagnostic || !result) return;
+
+  const recommendations = {
+    pipeline: {
+      title: "GTM Engineering recommended",
+      label: "GTM Engineering",
+      url: "/services/lead-generation/",
+      reason: "Your answers point to pipeline quality, outbound infrastructure, and conversion reporting as the first constraint to solve.",
+    },
+    demand: {
+      title: "Copywriting recommended",
+      label: "Copywriting",
+      url: "/services/copywriting/",
+      reason: "Your answers point to positioning, authority, and a reusable commercial narrative as the work that should come before more outreach.",
+    },
+    audience: {
+      title: "Creator & Influencer Marketing recommended",
+      label: "Creator & Influencer Marketing",
+      url: "/services/influencer-marketing-services/",
+      reason: "Your answers point to local relevance, trusted distribution, and market-entry demand as the highest-leverage constraint.",
+    },
+    connected: {
+      title: "Connected Growth Program recommended",
+      label: "Connected Growth Program",
+      url: "#contact",
+      reason: "Your answers suggest that positioning, creator-led demand, and outbound execution need to operate under shared metrics and ownership.",
+    },
+  };
+
+  const score = (values) => {
+    const scores = { pipeline: 0, demand: 0, audience: 0, connected: 0 };
+    ["constraint", "goal"].forEach((key) => {
+      const value = values.get(key);
+      if (scores[value] !== undefined) scores[value] += key === "constraint" ? 3 : 2;
+    });
+
+    const company = values.get("company");
+    if (["fintech", "marketplace", "consumer"].includes(company)) scores.audience += 1;
+    if (["saas", "services"].includes(company)) scores.pipeline += 1;
+    if (["saas", "services", "other"].includes(company)) scores.demand += 1;
+
+    const stage = values.get("stage");
+    if (["none", "inconsistent"].includes(stage)) scores.pipeline += 1;
+    if (stage === "experiments") scores.demand += 1;
+    if (stage === "scale") scores.connected += 1;
+
+    return Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+  };
+
+  diagnostic.addEventListener(
+    "change",
+    () => trackGrowthEvent("diagnostic_started"),
+    { once: true },
+  );
+
+  diagnostic.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const values = new FormData(diagnostic);
+    const key = score(values);
+    const nextStep = values.get("nextStep");
+    const recommendation = recommendations[key] || recommendations.pipeline;
+    const primaryAction = nextStep === "call" || key === "connected"
+      ? `<button class="btn btn--primary" type="button" data-result-open-modal>Book a strategy call</button>`
+      : `<a class="btn btn--primary" href="${recommendation.url}">Explore ${recommendation.label}</a>`;
+    const secondaryAction = key === "connected"
+      ? `<a class="growth-text-link" href="#growth-bottleneck">Compare growth systems <span aria-hidden="true">↗</span></a>`
+      : nextStep === "show"
+        ? `<button class="growth-text-link" type="button" data-result-open-modal>Talk to our team <span aria-hidden="true">↗</span></button>`
+        : `<a class="growth-text-link" href="${recommendation.url}">View the service page <span aria-hidden="true">↗</span></a>`;
+
+    result.hidden = false;
+    result.innerHTML = `
+      <h3>${recommendation.title}</h3>
+      <p>${recommendation.reason}</p>
+      <p>This recommendation is a starting point for the commercial conversation, not a complete business assessment.</p>
+      <div class="growth-diagnostic__actions">${primaryAction}${secondaryAction}</div>
+    `;
+    result.querySelectorAll("[data-result-open-modal]").forEach((button) => {
+      button.addEventListener("click", () => {
+        trackGrowthEvent("recommendation_cta_click", { recommended_system: recommendation.label, action: "book_call" });
+        openLeadModal(button);
+      });
+    });
+    result.scrollIntoView({ block: "nearest", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    trackGrowthEvent("diagnostic_completed", { recommended_system: recommendation.label });
+  });
+}
+
+document.addEventListener("click", (event) => {
+  const tracked = event.target.closest("[data-growth-track]");
+  if (!tracked) return;
+  trackGrowthEvent(tracked.dataset.growthTrack, {
+    label: tracked.textContent.trim().replace(/\s+/g, " "),
+    growth_system: tracked.dataset.growthSystem || undefined,
+  });
+});
+
 document.querySelectorAll("[data-open-modal]").forEach((button) => {
   button.addEventListener("click", () => {
-    lastModalTrigger = button;
-    modal.classList.add("is-open");
-    modal.setAttribute("aria-hidden", "false");
-    syncBodyLock();
-    const firstField = modal.querySelector("input, textarea, button");
-    if (firstField) firstField.focus();
+    openLeadModal(button);
   });
 });
 
 document.querySelectorAll("[data-close-modal]").forEach((button) => {
   button.addEventListener("click", () => {
-    modal.classList.remove("is-open");
-    modal.setAttribute("aria-hidden", "true");
-    syncBodyLock();
-    if (lastModalTrigger && typeof lastModalTrigger.focus === "function") {
-      lastModalTrigger.focus();
-    }
+    closeLeadModal();
   });
 });
 
 document.querySelectorAll("form").forEach((formEl) => {
   formEl.addEventListener("submit", (event) => {
+    if (formEl.matches("[data-growth-diagnostic]")) return;
     let note = formEl.querySelector("[data-form-note]");
     event.preventDefault();
     if (!note) {
@@ -455,12 +870,7 @@ document.querySelectorAll("form").forEach((formEl) => {
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
   if (modal?.classList.contains("is-open")) {
-    modal.classList.remove("is-open");
-    modal.setAttribute("aria-hidden", "true");
-    syncBodyLock();
-    if (lastModalTrigger && typeof lastModalTrigger.focus === "function") {
-      lastModalTrigger.focus();
-    }
+    closeLeadModal();
   }
   if (header?.classList.contains("is-open")) {
     header.classList.remove("is-open");
@@ -471,18 +881,159 @@ document.addEventListener("keydown", (event) => {
 });
 
 initSearchPanel();
+initGrowthDiagnostic();
 
 if (industryList && industryImage && industryButtons.length) {
-  renderIndustries("manufacturing");
+  renderIndustries("finance");
 }
 
-if (processTrack && processSlides.length && processButtons.length) {
-  renderStep(0);
+if (processTrack && processSlides.length) {
+  if (!processIsInfinite) renderStep(0);
+  startProcessAutoRotate();
 }
 
 if (faqList) {
   renderFaqs();
 }
+
+(function initGtmPage() {
+  const calculator = document.querySelector("[data-gtm-calculator]");
+  const faq = document.querySelector("[data-gtm-faq]");
+
+  if (faq) {
+    faq.addEventListener("click", (event) => {
+      const button = event.target.closest("button[aria-controls]");
+      if (!button) return;
+      const panel = document.getElementById(button.getAttribute("aria-controls"));
+      const isOpen = button.getAttribute("aria-expanded") === "true";
+
+      faq.querySelectorAll("button[aria-controls]").forEach((item) => {
+        const itemPanel = document.getElementById(item.getAttribute("aria-controls"));
+        item.setAttribute("aria-expanded", "false");
+        if (itemPanel) itemPanel.hidden = true;
+      });
+
+      button.setAttribute("aria-expanded", String(!isOpen));
+      if (panel) panel.hidden = isOpen;
+    });
+  }
+
+  if (!calculator) return;
+
+  const presets = {
+    conservative: {
+      contacts: 1500,
+      positiveRate: 2.2,
+      meetingRate: 18,
+      closeRate: 14,
+      dealValue: 12000,
+      investment: 8500,
+    },
+    base: {
+      contacts: 2000,
+      positiveRate: 3,
+      meetingRate: 22,
+      closeRate: 20,
+      dealValue: 15000,
+      investment: 9000,
+    },
+    strong: {
+      contacts: 3000,
+      positiveRate: 4.2,
+      meetingRate: 28,
+      closeRate: 24,
+      dealValue: 22000,
+      investment: 12000,
+    },
+  };
+
+  const inputs = Object.fromEntries(
+    Array.from(calculator.querySelectorAll("[data-gtm-input]")).map((input) => [input.dataset.gtmInput, input]),
+  );
+  const displays = Object.fromEntries(
+    Array.from(calculator.querySelectorAll("[data-gtm-display]")).map((item) => [item.dataset.gtmDisplay, item]),
+  );
+  const outputs = Object.fromEntries(
+    Array.from(calculator.querySelectorAll("[data-gtm-output]")).map((item) => [item.dataset.gtmOutput, item]),
+  );
+  const formula = calculator.querySelector("[data-gtm-formula]");
+  const context = calculator.querySelector("[data-gtm-context]");
+  const presetButtons = calculator.querySelectorAll("[data-gtm-preset]");
+  const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+  const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
+
+  const read = (key) => {
+    const input = inputs[key];
+    const value = Number.parseFloat(input?.value);
+    return Number.isFinite(value) && value >= 0 ? value : 0;
+  };
+
+  const renderPercent = (value) => `${Number.isInteger(value) ? value.toFixed(0) : value.toFixed(1).replace(/\.0$/, "")}%`;
+
+  const setDisplay = (key, value) => {
+    if (displays[key]) displays[key].textContent = value;
+  };
+
+  const setOutput = (key, value) => {
+    if (outputs[key]) outputs[key].textContent = value;
+  };
+
+  const render = () => {
+    const contacts = read("contacts");
+    const positiveRate = read("positiveRate");
+    const meetingRate = read("meetingRate");
+    const closeRate = read("closeRate");
+    const dealValue = read("dealValue");
+    const investment = read("investment");
+
+    const positiveResponses = contacts * (positiveRate / 100);
+    const qualifiedMeetings = positiveResponses * (meetingRate / 100);
+    const customers = qualifiedMeetings * (closeRate / 100);
+    const pipelineValue = qualifiedMeetings * dealValue;
+    const closedRevenue = customers * dealValue;
+    const breakevenCustomers = dealValue > 0 ? investment / dealValue : 0;
+    const projectedReturn = investment > 0 ? ((closedRevenue - investment) / investment) * 100 : 0;
+    const monthsCovered = investment > 0 ? dealValue / investment : 0;
+
+    setDisplay("contacts", number.format(contacts));
+    setDisplay("positiveRate", renderPercent(positiveRate));
+    setDisplay("meetingRate", renderPercent(meetingRate));
+    setDisplay("closeRate", renderPercent(closeRate));
+    setDisplay("dealValue", currency.format(dealValue));
+    setDisplay("investment", currency.format(investment));
+
+    setOutput("positiveResponses", number.format(positiveResponses));
+    setOutput("qualifiedMeetings", number.format(qualifiedMeetings));
+    setOutput("customers", number.format(customers));
+    setOutput("pipeline", currency.format(pipelineValue));
+    setOutput("closedRevenue", currency.format(closedRevenue));
+    setOutput("breakeven", number.format(breakevenCustomers));
+    setOutput("return", `${Math.round(projectedReturn)}%`);
+
+    if (formula) {
+      formula.textContent = `${number.format(contacts)} contacts × ${renderPercent(positiveRate)} positive response rate × ${renderPercent(meetingRate)} meeting rate × ${renderPercent(closeRate)} close rate × ${currency.format(dealValue)} average deal value`;
+    }
+
+    if (context) {
+      context.textContent = `At these assumptions, one closed customer covers approximately ${number.format(monthsCovered)} months of GTM investment.`;
+    }
+  };
+
+  presetButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const preset = presets[button.dataset.gtmPreset];
+      if (!preset) return;
+      Object.entries(preset).forEach(([key, value]) => {
+        if (inputs[key]) inputs[key].value = value;
+      });
+      presetButtons.forEach((item) => item.classList.toggle("is-active", item === button));
+      render();
+    });
+  });
+
+  Object.values(inputs).forEach((input) => input.addEventListener("input", render));
+  render();
+})();
 
 /* ── Globe markets section ── */
 (function initMarketsGlobe() {

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ROI calculator for lead generation economics: budget, qualified meetings, conversion, customer value, CAC, and ROI." />
+  <title>ROI Calculator | Ligeniqo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=22" />
+</head>
+<body class="roi-page">
+  <main>
+    <section class="roi-hero">
+      <p class="roi-hero__eyebrow">CALCULATOR</p>
+      <h1>Lead Generation <span>ROI</span> Calculator</h1>
+      <p class="roi-hero__lede">Estimate the projected economics of lead generation based on budget, qualified meetings, conversion to customer, and the value of an acquired customer.</p>
+    </section>
+
+    <section class="roi-calculator" data-roi-calculator>
+      <div class="roi-controls-card">
+        <div class="roi-controls-card__intro">
+          <p class="eyebrow">Inputs</p>
+          <h2>Set the assumptions</h2>
+          <p>You can move the sliders or type exact values. Every field stays synchronized.</p>
+        </div>
+
+        <div class="roi-controls">
+          <div class="roi-control">
+            <div class="roi-control__head">
+              <label for="roi-budget">Monthly lead-generation budget, $</label>
+              <strong data-roi-display="budget">$5,000</strong>
+            </div>
+            <div class="roi-control__fields">
+              <input id="roi-budget" type="range" min="1000" max="50000" step="500" value="5000" data-roi-budget aria-label="Monthly lead-generation budget" />
+              <input type="number" min="1000" max="50000" step="500" value="5000" inputmode="numeric" data-roi-budget-input aria-label="Exact monthly lead-generation budget" />
+            </div>
+            <div class="roi-control__range">
+              <span>$1,000</span>
+              <span>$50,000</span>
+            </div>
+          </div>
+
+          <div class="roi-control">
+            <div class="roi-control__head">
+              <label for="roi-meetings">Qualified meetings per month</label>
+              <strong data-roi-display="meetings">15</strong>
+            </div>
+            <div class="roi-control__fields">
+              <input id="roi-meetings" type="range" min="1" max="100" step="1" value="15" data-roi-meetings aria-label="Qualified meetings per month" />
+              <input type="number" min="1" max="100" step="1" value="15" inputmode="numeric" data-roi-meetings-input aria-label="Exact number of qualified meetings" />
+            </div>
+            <div class="roi-control__range">
+              <span>1</span>
+              <span>100</span>
+            </div>
+          </div>
+
+          <div class="roi-control">
+            <div class="roi-control__head">
+              <label for="roi-conversion">Meeting-to-customer conversion, %</label>
+              <strong data-roi-display="conversion">20%</strong>
+            </div>
+            <div class="roi-control__fields">
+              <input id="roi-conversion" type="range" min="1" max="70" step="1" value="20" data-roi-conversion aria-label="Meeting-to-customer conversion" />
+              <input type="number" min="1" max="70" step="1" value="20" inputmode="numeric" data-roi-conversion-input aria-label="Exact meeting-to-customer conversion" />
+            </div>
+            <div class="roi-control__range">
+              <span>1%</span>
+              <span>70%</span>
+            </div>
+          </div>
+
+          <div class="roi-control roi-control--metric">
+            <div class="roi-control__head">
+              <label for="roi-metric">Customer value metric</label>
+              <button class="roi-tooltip-button" type="button" aria-expanded="false" aria-controls="roi-metric-tooltip" data-roi-tooltip-trigger="metric">i</button>
+            </div>
+            <div class="roi-control__stack">
+              <select id="roi-metric" data-roi-metric aria-label="Customer value metric">
+                <option value="monthly">Average monthly revenue per customer</option>
+                <option value="year">First-year revenue</option>
+                <option value="ltv">Customer LTV</option>
+              </select>
+              <div class="roi-tooltip" id="roi-metric-tooltip" role="tooltip" hidden>
+                <p><strong>Average monthly revenue per customer</strong> - use this when one customer generates recurring monthly revenue.</p>
+                <p><strong>First-year revenue</strong> - use this when you estimate the first contract year or annual revenue.</p>
+                <p><strong>Customer LTV</strong> - use this when you calculate lifetime customer value in a long sales cycle.</p>
+              </div>
+            </div>
+            <div class="roi-control__head roi-control__head--value">
+              <label for="roi-value" data-roi-value-label>Customer LTV, $</label>
+              <strong data-roi-display="value">$7,000</strong>
+            </div>
+            <div class="roi-control__fields">
+              <input id="roi-value" type="range" min="500" max="100000" step="500" value="7000" data-roi-value aria-label="Customer value" />
+              <input type="number" min="500" max="100000" step="500" value="7000" inputmode="numeric" data-roi-value-input aria-label="Exact customer value" />
+            </div>
+            <div class="roi-control__range">
+              <span>$500</span>
+              <span>$100,000</span>
+            </div>
+          </div>
+
+          <div class="roi-control roi-control--target">
+            <div class="roi-control__head">
+              <label for="roi-target">Target CAC, $</label>
+              <button class="roi-tooltip-button" type="button" aria-expanded="false" aria-controls="roi-target-tooltip" data-roi-tooltip-trigger="target">i</button>
+            </div>
+            <div class="roi-control__stack">
+              <input id="roi-target" type="number" min="0" max="1000000" step="500" value="" inputmode="numeric" placeholder="Not set" data-roi-target-cac aria-label="Target CAC" />
+              <div class="roi-tooltip" id="roi-target-tooltip" role="tooltip" hidden>
+                <p>If you set a target CAC, the calculator will show whether the current result is below or above your target.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="roi-results-card">
+        <div class="roi-results">
+          <article class="roi-stat-card roi-stat-card--filled">
+            <div class="roi-stat-card__top">
+              <span>Projected customers</span>
+              <button class="roi-info-button" type="button" aria-expanded="false" aria-controls="roi-card-1-tip" data-roi-tip-trigger="card1">i</button>
+              <div class="roi-info-tip" id="roi-card-1-tip" role="tooltip" hidden>Customers = qualified meetings × conversion rate.</div>
+            </div>
+            <strong data-roi-value-output="customers">3</strong>
+            <p>Estimated number of customers at the selected conversion rate</p>
+          </article>
+
+          <article class="roi-stat-card">
+            <div class="roi-stat-card__top">
+              <span data-roi-card-title="revenue">Potential monthly revenue</span>
+              <button class="roi-info-button" type="button" aria-expanded="false" aria-controls="roi-card-2-tip" data-roi-tip-trigger="card2">i</button>
+              <div class="roi-info-tip" id="roi-card-2-tip" role="tooltip" hidden>Customer value = number of customers × customer value.</div>
+            </div>
+            <strong data-roi-value-output="revenue">$21,000</strong>
+            <p data-roi-card-copy="revenue">Combined value of projected customers</p>
+          </article>
+
+          <article class="roi-stat-card">
+            <div class="roi-stat-card__top">
+              <span>Cost per qualified meeting</span>
+              <button class="roi-info-button" type="button" aria-expanded="false" aria-controls="roi-card-3-tip" data-roi-tip-trigger="card3">i</button>
+              <div class="roi-info-tip" id="roi-card-3-tip" role="tooltip" hidden>Budget ÷ qualified meetings.</div>
+            </div>
+            <strong data-roi-value-output="cpm">$333.33</strong>
+            <p>Average cost of one qualified meeting</p>
+          </article>
+
+          <article class="roi-stat-card">
+            <div class="roi-stat-card__top">
+              <span>Projected CAC</span>
+              <button class="roi-info-button" type="button" aria-expanded="false" aria-controls="roi-card-4-tip" data-roi-tip-trigger="card4">i</button>
+              <div class="roi-info-tip" id="roi-card-4-tip" role="tooltip" hidden>Budget ÷ projected customers.</div>
+            </div>
+            <strong data-roi-value-output="cac">$1,666.67</strong>
+            <p>Estimated cost of acquiring one customer</p>
+            <div class="roi-status" data-roi-cac-status>Compare the result with your target CAC</div>
+          </article>
+
+          <article class="roi-stat-card roi-stat-card--wide">
+            <div class="roi-stat-card__top">
+              <span data-roi-card-title="roi">Projected monthly ROI</span>
+              <button class="roi-info-button" type="button" aria-expanded="false" aria-controls="roi-card-5-tip" data-roi-tip-trigger="card5">i</button>
+              <div class="roi-info-tip" id="roi-card-5-tip" role="tooltip" hidden>(Customer value generated − budget) ÷ budget × 100%.</div>
+            </div>
+            <strong data-roi-value-output="roi">320%</strong>
+            <p data-roi-card-copy="roi">Projected budget payback at the selected assumptions</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="roi-summary" aria-labelledby="roi-summary-title">
+      <div class="roi-summary__head">
+        <p class="eyebrow">How it is calculated</p>
+        <h2 id="roi-summary-title">How it is calculated</h2>
+      </div>
+      <div class="roi-summary__funnel" data-roi-funnel>
+        <div class="roi-summary__step">
+          <span>Budget</span>
+          <strong data-roi-summary-value="budget">$5,000</strong>
+        </div>
+        <div class="roi-summary__arrow" aria-hidden="true">→</div>
+        <div class="roi-summary__step">
+          <span>Qualified meetings</span>
+          <strong data-roi-summary-value="meetings">15 meetings</strong>
+        </div>
+        <div class="roi-summary__arrow" aria-hidden="true">→</div>
+        <div class="roi-summary__step">
+          <span>New customers</span>
+          <strong data-roi-summary-value="customers">3 customers</strong>
+        </div>
+        <div class="roi-summary__arrow" aria-hidden="true">→</div>
+        <div class="roi-summary__step">
+          <span>Customer value</span>
+          <strong data-roi-summary-value="value">$21,000 of value</strong>
+        </div>
+        <div class="roi-summary__arrow" aria-hidden="true">→</div>
+        <div class="roi-summary__step roi-summary__step--result">
+          <span>Projected ROI</span>
+          <strong data-roi-summary-value="roi">320% ROI</strong>
+        </div>
+      </div>
+    </section>
+
+    <p class="roi-disclaimer">This calculation is a forecast, not a guarantee of results. Actual economics depend on the market, data quality, offer, sales cycle length, meeting attendance rate, margins, and real conversion performance.</p>
+
+    <section class="roi-cta">
+      <div class="roi-cta__inner">
+        <p class="eyebrow">Next step</p>
+        <h2>Want to estimate the economics for your company?</h2>
+        <p>We will review the inputs, funnel, and realism of the forecast for your market.</p>
+        <div class="roi-cta__actions">
+          <button class="btn btn--primary" type="button" data-open-modal>Get a personalized estimate</button>
+          <a class="btn btn--outline" href="/index.html#contact">Discuss the funnel</a>
+          <button class="roi-share" type="button" data-roi-share>Copy link</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img class="footer__logo" src="../assets/logo-footer.svg" alt="Ligeniqo" />
+        <p>Use the ROI calculator to sanity-check budgets, conversion, and customer value before a campaign starts.</p>
+        <div class="footer__social">
+          <a class="footer__social-link footer__social-link--instagram" href="https://www.instagram.com/ligeniqo" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true">
+              <rect x="4.25" y="4.25" width="17.5" height="17.5" rx="5.25" fill="none" stroke="currentColor" stroke-width="2.2" />
+              <circle cx="13" cy="13" r="4.45" fill="none" stroke="currentColor" stroke-width="2.2" />
+              <circle cx="18.05" cy="7.95" r="1.35" fill="currentColor" />
+            </svg>
+          </a>
+          <a class="footer__social-link footer__social-link--linkedin" href="https://www.linkedin.com/company/ligeniqo" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true">
+              <path fill="currentColor" d="M7.45 10.25h3.25v9.85H7.45v-9.85Zm1.62-4.9c1.04 0 1.88.75 1.88 1.73 0 .99-.84 1.75-1.88 1.75-1.03 0-1.86-.76-1.86-1.75 0-.98.83-1.73 1.86-1.73Zm3.7 4.9h3.1v1.35h.04c.43-.78 1.48-1.62 3.05-1.62 3.26 0 3.86 2.03 3.86 4.67v5.45h-3.24v-4.83c0-1.15-.02-2.63-1.7-2.63-1.7 0-1.96 1.25-1.96 2.55v4.91h-3.15v-9.85Z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h3>Services</h3>
+        <a href="../services/lead-generation/index.html">GTM Engineering</a>
+        <a href="../services/copywriting/index.html">Copywriting</a>
+        <a href="../services/influencer-marketing-services/index.html">Creator &amp; Influencer Marketing</a>
+      </div>
+      <div class="footer__col">
+        <h3>Company</h3>
+        <a href="../index.html">Home</a>
+        <a href="../index.html#pricing">Pricing</a>
+        <a href="../faq/">FAQ's</a>
+        <a href="../roi-calculator/index.html?budget=5000&meetings=15&conversion=20&value=7000&metric=ltv">ROI Calculator</a>
+      </div>
+      <div class="footer__col">
+        <h3>Call Us</h3>
+        <a href="mailto:info@ligeniqo.com">info@ligeniqo.com</a>
+        <a href="tel:+19294565579">+ 1 929 456 55 79</a>
+        <button class="btn btn--primary" type="button" data-open-modal>Book a Call</button>
+      </div>
+    </div>
+    <div class="footer__bottom" id="privacy">
+      <span>2024 Ligeniqo, All Rights Reserved</span>
+      <a href="#privacy">Privacy Policy</a>
+    </div>
+    <div class="footer__strip"></div>
+  </footer>
+
+  <div class="modal" data-modal aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <form class="modal__panel" id="lead-form">
+      <button class="modal__close" type="button" aria-label="Close" data-close-modal>Close</button>
+      <p class="eyebrow">Book a call</p>
+      <h2>Tell us where growth should start</h2>
+      <label>Name<input name="name" type="text" placeholder="Your name" required /></label>
+      <label>Email<input name="email" type="email" placeholder="you@company.com" required /></label>
+      <label>Phone Number<input name="phone" type="tel" placeholder="+1 (123) 456-7890" /></label>
+      <label>Message<textarea name="message" placeholder="What do you want to grow?"></textarea></label>
+      <button class="btn btn--primary" type="submit">Send</button>
+      <p class="form-note" data-form-note></p>
+    </form>
+  </div>
+
+  <script src="../script.js"></script>
+  <script type="module" src="./roi-calculator.js"></script>
+</body>
+</html>
