@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="refresh" content="0; url=../index.html#leadership" />
   <meta name="description" content="About Ligeniqo - a full-circle marketing partner helping companies stand out, grow, and scale with strategy and execution." />
   <title>About Company | Ligeniqo</title>
+  <script>window.location.replace('../index.html#leadership');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20" />
+  <link rel="stylesheet" href="../styles.css?v=53" />
 </head>
 <body>
   <header class="site-header" data-header>
     <a class="brand" href="../index.html" aria-label="Ligeniqo home">
-      <img src="../assets/logo-brand.png" alt="Ligeniqo" />
+      <img src="../assets/logo-ligeniqo-blue.svg" alt="Ligeniqo" />
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span></span><span></span>
@@ -22,7 +24,6 @@
       <a href="../index.html">Home</a>
       <a href="../services/index.html">Services</a>
       <a href="../about/index.html" class="is-active">About</a>
-      <a href="../index.html#pricing">Pricing</a>
       <a href="../index.html#faq">FAQ</a>
       <a href="../index.html#contact">Contact Us</a>
     </nav>
@@ -156,18 +157,55 @@
       </div>
     </section>
 
-    <section class="section about-team">
-      <div class="section__heading">
-        <p class="eyebrow">Team</p>
-        <h2>Real people behind the agency</h2>
-        <p>Just some of the great specialists we work with.</p>
+    <section class="section leadership" id="leadership" aria-labelledby="leadership-title">
+      <div class="leadership__intro">
+        <p class="eyebrow">Leadership</p>
+        <h2 id="leadership-title">The people shaping Ligeniqo.</h2>
+        <p>Direct access to the people responsible for the vision, decisions, and quality of delivery.</p>
       </div>
-      <div class="about-team__grid">
-        <article><strong>DMITRY PSHENIN</strong><span>CEO &amp; FOUNDER</span><p>Company leadership, strategy, and growth direction.</p></article>
-        <article><strong>IRINA PROTSKO</strong><span>CEO &amp; FOUNDER</span><p>Marketing strategy, positioning, and campaign execution.</p></article>
-        <article><strong>NOUR AL ROTIB</strong><span>HEAD OF LEAD GENERATION</span><p>Lead generation structure, training, and delivery.</p></article>
-        <article><strong>TALAL SALEH</strong><span>SDR</span><p>Outreach quality and meeting generation support.</p></article>
+
+      <div class="leadership__stage">
+        <article class="leadership-card leadership-card--founder">
+          <div class="leadership-card__topline">
+            <span class="leadership-card__number">01</span>
+            <span class="leadership-card__role">Founder</span>
+          </div>
+          <div class="leadership-card__monogram" aria-hidden="true">DP</div>
+          <div class="leadership-card__content">
+            <h3>Dmitrii Pshenin</h3>
+            <p>Agency direction, long-term vision, and strategic growth.</p>
+          </div>
+          <div class="leadership-card__tags" aria-label="Areas of responsibility">
+            <span>Vision</span><span>Strategy</span><span>Growth</span>
+          </div>
+        </article>
+
+        <div class="leadership__brand" aria-hidden="true">
+          <span>Built with</span>
+          <img src="../assets/logo-ligeniqo-white.svg" alt="" />
+          <strong>senior leadership</strong>
+        </div>
+
+        <article class="leadership-card leadership-card--ceo">
+          <div class="leadership-card__topline">
+            <span class="leadership-card__number">02</span>
+            <span class="leadership-card__role">CEO</span>
+          </div>
+          <div class="leadership-card__monogram" aria-hidden="true">AK</div>
+          <div class="leadership-card__content">
+            <h3>Anastasia Kaganyuk</h3>
+            <p>Team leadership, client delivery, and day-to-day execution.</p>
+          </div>
+          <div class="leadership-card__tags" aria-label="Areas of responsibility">
+            <span>Team</span><span>Delivery</span><span>Operations</span>
+          </div>
+        </article>
       </div>
+
+      <a class="leadership__cta" href="#about-contact">
+        <span>Talk directly with our leadership team</span>
+        <span aria-hidden="true">↗</span>
+      </a>
     </section>
 
     <section class="section about-results">
@@ -224,7 +262,7 @@
   <footer class="footer" id="contact">
     <div class="footer__grid">
       <div class="footer__brand">
-        <img class="footer__logo" src="../assets/logo-footer.svg" alt="Ligeniqo" />
+        <img class="footer__logo" src="../assets/logo-ligeniqo-white.svg" alt="Ligeniqo" />
         <p>See how we help clients improve lead generation, clarity, and ROI.</p>
         <div class="footer__social">
           <a href="https://www.instagram.com/ligeniqo" target="_blank" rel="noopener" aria-label="Instagram">
@@ -247,7 +285,6 @@
       <div class="footer__col">
         <h3>Company</h3>
         <a href="../about/index.html">About us</a>
-        <a href="../index.html#pricing">Pricing</a>
         <a href="../index.html#faq">FAQ's</a>
       </div>
       <div class="footer__col">

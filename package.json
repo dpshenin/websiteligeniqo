@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "start": "npx -y http-server -p 3000"
+  },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2"
   }

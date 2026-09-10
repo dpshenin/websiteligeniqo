@@ -32,3 +32,5 @@ tmp/
 
 # Logs
 *.log
+.vercel
+.vercel_backup/

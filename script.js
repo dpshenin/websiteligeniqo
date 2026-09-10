@@ -1,3 +1,26 @@
+const navigationEntry = performance.getEntriesByType("navigation")[0];
+
+if (navigationEntry?.type === "reload") {
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+  const resetPageToTop = () => {
+    if (window.location.hash) {
+      history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+    }
+    window.scrollTo(0, 0);
+  };
+
+  resetPageToTop();
+  window.addEventListener("DOMContentLoaded", resetPageToTop, { once: true });
+  window.addEventListener("load", () => {
+    requestAnimationFrame(() => {
+      resetPageToTop();
+      window.setTimeout(resetPageToTop, 80);
+    });
+  }, { once: true });
+  window.addEventListener("pageshow", resetPageToTop, { once: true });
+}
+
 const industries = {
   manufacturing: {
     image: "assets/industry-manufacturing.png",
@@ -30,38 +53,58 @@ const serviceDetail = {
   lead: {
     badge: "Most popular",
     title: "Lead Generation",
-    copy: "Strategically attracting your ideal customer using LinkedIn, Email, WhatsApp, Facebook and other channels. LeadGen includes curated databases, automated campaigns, and CRM integrations for seamless lead management.",
-    points: ["Curated databases", "Automated outbound campaigns", "CRM-connected lead management"],
+    copy: "We build outbound systems that turn the right accounts into qualified meetings. From curated prospect databases and multichannel outreach via LinkedIn, Email, WhatsApp, and cold calling to full CRM integration — every lead enters your pipeline and nothing falls through the cracks.",
+    points: ["Curated prospect databases", "Multichannel outreach", "CRM integration"],
+    cases: ["Statum Capital — 170+ meetings in 8 months across MENA and South Asia", "Dapio — 120+ meetings, 25% of UK POS vendors covered", "KILDE — 150+ meetings, lead gen system and CRM automation built"],
   },
   demand: {
     badge: "Pipeline awareness",
     title: "Demand Generation",
-    copy: "A set of marketing strategies designed to create awareness, interest, and demand through content marketing, SEO, paid media, and audience engagement.",
-    points: ["Content and SEO", "Paid advertising", "Awareness-to-demand strategy"],
+    copy: "We create demand for your product before prospects even start searching. Content strategy, campaigns, and the right channel mix work together so your audience discovers you, builds trust, and comes to you. Built for long-term growth, not one-off spikes.",
+    points: ["Content strategy", "Campaign and channel mix", "Long-term demand"],
+    cases: ["Organic Mix — 100+ posts, inbound funnel via personal branding, growing inquiries", "CRM Magnetics — 1,100 messages sent, 117 replies, validated demand for CRM audits", "Kinestex — 13 qualified leads through a new email marketing channel"],
   },
   consulting: {
     badge: "Strategy support",
     title: "Consultancy and Training",
-    copy: "Empowering businesses with knowledge, strategy, and operating systems needed to navigate challenges, grow sustainably, and compete more efficiently.",
-    points: ["Market and competitor analysis", "Go-to-market planning", "Team training"],
+    copy: "We audit your current marketing strategy, find the gaps, and build a clear growth roadmap. Through workshops and hands-on training, we make sure the knowledge stays inside your team. We work on positioning, channel selection, and budget prioritization.",
+    points: ["Strategy audit", "Positioning and channel selection", "Workshops and training"],
+    cases: ["Platinum Fund — 15 hours of training, team now runs lead gen systems independently", "Smart & Talented — ICP, outreach scripts, and multichannel process built from scratch", "Duck Fund — in-house processes implemented across LinkedIn, Email, WhatsApp, and Cold Calling"],
   },
   automation: {
     badge: "Systems",
     title: "Marketing Automation",
-    copy: "Using software platforms to build omnichannel systems, automate repetitive workflows, set up dashboards, and track customer behavior.",
-    points: ["CRM setup", "Dashboards", "Omnichannel workflows"],
+    copy: "We connect your CRM, email platform, ads, and analytics into one system that runs without manual work. Automated follow-ups, lead scoring, trigger sequences, and dashboards — you see the numbers and manage growth, not routine tasks.",
+    points: ["CRM, email, ads and analytics", "Lead scoring and triggers", "Dashboards and reporting"],
+    cases: ["KILDE — CRM automation and high-net-worth investor database built", "Duck Fund — lead gen processes optimized and scaled", "CRM Magnetics — outbound campaigns automated: 1,100 messages with zero manual effort"],
   },
   brand: {
     badge: "Identity",
     title: "Brand Developing",
-    copy: "Creating and nurturing a brand identity, from brandbook to PR, to establish a strong and distinctive presence in the specified market.",
-    points: ["Brandbook and guidelines", "Rebranding", "Landing pages"],
+    copy: "We shape your positioning, visual identity, and key messaging to set you apart from competitors. From brand strategy to guidelines and digital touchpoints — everything is built so your audience remembers and chooses you.",
+    points: ["Positioning and identity", "Brand guidelines", "Digital touchpoints"],
+    cases: ["Organic Mix — founder's personal brand built, inbound inquiries growing through content", "KP Pay — Instagram and Facebook launched, 300+ followers in the first month", "Statum Capital — 2 events hosted (online + offline) to strengthen brand presence"],
   },
   influencer: {
     badge: "Coming soon",
     title: "Influencer Marketing",
-    copy: "A strategy where businesses advertise through influential leaders, social platforms, and communities to reach a target market with stronger trust.",
-    points: ["Influencer channels", "Community placements", "Campaign coordination"],
+    copy: "We find the right creators and build partnerships that drive real reach and trust — not just tags. Full cycle: from discovery and negotiations to performance tracking and scaling successful collaborations.",
+    points: ["Creator discovery", "Partnership negotiations", "Performance tracking"],
+    cases: ["KP Pay — fintech blogger collaborations, audience grown from zero to 300+", "TOTACHI — SMM processes and content partnerships for MENA market entry", "Organic Mix — 100+ pieces of content through agro-niche opinion leaders"],
+  },
+  paid: {
+    badge: "Performance",
+    title: "Paid Advertising",
+    copy: "We launch and optimize campaigns across Google, Meta, LinkedIn, and other platforms with a focus on conversions and ROI. We test creatives, audiences, and bids so every dollar you invest delivers measurable results.",
+    points: ["Google, Meta and LinkedIn", "Creative and audience testing", "Conversion and ROI reporting"],
+    cases: ["EYRENE — targeted campaigns, 15+ meetings with Coca-Cola, Pepsi, Henkel", "4 Clubs — email campaign to 1,000 recipients, increased brand exposure", "FinCEN Guidance — campaign to 1,000 legal firms, rapid market validation"],
+  },
+  website: {
+    badge: "Digital experience",
+    title: "Website Development",
+    copy: "We build websites and landing pages that convert visitors into customers. Smart structure, fast load times, SEO foundation, and integrations with your systems — everything is built for commercial results, not just aesthetics.",
+    points: ["Conversion-focused structure", "Fast, SEO-ready builds", "System integrations"],
+    cases: ["Immtech — immtech.us platform for immigration services with lead gen integration", "Codevelopment — website + funnel, 50+ potential leads in 6 months", "Saga Houses — sagahouses.com launched for European glamping market entry"],
   },
 };
 
@@ -110,11 +153,88 @@ const serviceHighlights = {
   },
 };
 
+const caseStudies = {
+  statum: {
+    index: "01 / 03",
+    client: "Statum Capital",
+    sector: "Wealthtech & Cybersecurity",
+    title: "Statum Capital — Wealthtech & Cybersecurity",
+    task: "Statum Capital was entering the UAE and broader Asia markets with a wealthtech and cybersecurity offering — a niche that demands deep trust from wealth advisors and financial institutions. Senior decision-makers in wealth management rarely respond to cold outreach and rely heavily on referrals and personal connections. The company needed both volume and credibility — fast.",
+    solution: "We designed a dual-track growth system: high-volume LinkedIn outreach for pipeline, combined with proprietary events for authority and trust-building. Targeted campaigns reached wealth advisors, family offices, and financial institutions across MENA and South Asia. In parallel, we organized two branded events — one online and one offline — to turn cold prospects into warm relationships.",
+    result: "Over 170 meetings were booked in 8 months with wealth advisors and institutional contacts. The two events attracted key stakeholders, generated high-value connections, and reinforced Statum Capital's positioning in the region. The company gained a strong foothold in MENA and South Asia with an active pipeline that continues to grow.",
+    channels: "LinkedIn outreach · Proprietary online and offline events",
+    timeline: "8 months",
+    tags: ["170+ qualified meetings", "2 events", "MENA & South Asia"],
+    logo: "assets/statum-logo.svg",
+    visuals: [
+      { src: "assets/cases/statum/performance-dashboard.avif", alt: "Statum Capital lead generation performance dashboard", label: "Campaign dashboard · August 2025" },
+      { src: "assets/cases/statum/campaign-performance.avif", alt: "Statum Capital campaign conversion report", label: "Campaign performance breakdown" },
+      { src: "assets/cases/statum/qualified-meetings.avif", alt: "Redacted Statum Capital qualified meetings report", label: "Qualified meetings · names shown in source report" },
+    ],
+  },
+  organic: {
+    index: "02 / 03",
+    client: "Organic Mix",
+    sector: "Organic Fertilizers & Agro Consulting",
+    title: "Organic Mix — Organic Fertilizers & Agro Consulting",
+    task: "Organic Mix wanted to enter the UAE market. In a region where the brand was unknown and the niche was highly specialized, traditional outbound was not the right fit. The founder needed to become a recognized voice in sustainable agriculture, build trust with local distributors and farm operators, and generate inbound interest without a massive ad budget.",
+    solution: "We built the founder's personal brand on LinkedIn as the primary growth channel. The content strategy focused on sustainable agriculture, soil health, and organic farming practices relevant to the Gulf region. More than 100 educational posts, behind-the-scenes insights, and market commentaries were published to attract decision-makers and funnel attention toward direct conversations.",
+    result: "The strategy turned a cold market into warm inbound flow. Organic Mix went from zero presence in the UAE to a steady stream of inquiries and networking opportunities. The founder became a recognized expert, opening doors to partnerships, consulting engagements, and distribution conversations.",
+    channels: "LinkedIn founder content · Educational posts · Market commentary",
+    timeline: "Ongoing market-entry program",
+    tags: ["100+ content pieces", "LinkedIn", "UAE market"],
+    logoText: "Organic Mix",
+    visuals: [
+      { src: "assets/cases/organic/linkedin-performance.avif", alt: "Organic Mix LinkedIn reach and engagement report", label: "LinkedIn performance · May–June 2026" },
+      { src: "assets/cases/organic/top-posts.avif", alt: "Organic Mix top-performing LinkedIn publications", label: "Top-performing publications" },
+      { src: "assets/cases/organic/content-library.avif", alt: "Organic Mix LinkedIn content library", label: "Published content library" },
+    ],
+  },
+  kilde: {
+    index: "03 / 03",
+    client: "KILDE",
+    sector: "Regulated Alternative Investment Platform",
+    title: "KILDE — Regulated Alternative Investment Platform",
+    task: "KILDE needed to build a pipeline of wealthy individual investors and institutional partners across South Asia and Singapore. The regulated private-debt product required reaching family offices, accredited investors, and wealth managers in markets with complex trust barriers. Every touchpoint had to feel personal, credible, and compliant.",
+    solution: "We built a full multichannel outbound system across LinkedIn, Email, WhatsApp, and cold calling. A curated database of high-net-worth individuals and institutional contacts was segmented by geography, investment profile, and ticket size. Personalized automated sequences and CRM automation ensured every response was tracked, scored, and followed up on time.",
+    result: "Over 150 meetings were booked with qualified private investors and institutional partners. A fully automated lead generation and CRM system was built and handed over, enabling the team to scale outreach independently and continue growing its investor network across the region.",
+    channels: "LinkedIn · Email · WhatsApp · Calling · CRM automation",
+    timeline: "Always-on pipeline program",
+    tags: ["150+ qualified meetings", "HNWIs", "South Asia & Singapore"],
+    logoText: "KILDE",
+    visuals: [
+      { src: "assets/cases/kilde/redacted-prospect-workspace.avif", alt: "Redacted KILDE prospect qualification workspace", label: "Prospect qualification workspace · redacted" },
+      { src: "assets/cases/kilde/redacted-prospect-workspace-002.avif", alt: "Redacted KILDE outreach contact workflow", label: "Outreach contact workflow · redacted" },
+      { src: "assets/cases/kilde/redacted-prospect-workspace-003.avif", alt: "Redacted KILDE investor outreach database", label: "Investor outreach database · redacted" },
+    ],
+  },
+};
+
 const faqs = [
-  { question: "Who are our clients?", answer: "Mostly B2B and B2C teams that need structured marketing support." },
-  { question: "Where do we operate?", answer: "We work globally, with projects across the US, Europe, MENA, and Asia." },
-  { question: "How much do the services cost?", answer: "Pricing depends on scope, market, and growth goals." },
-  { question: "What does full-cycle mean?", answer: "Strategy, execution, measurement, and optimization under one roof." },
+  {
+    question: "Can you work with our internal team?",
+    answer: "Yes. We can plug into your marketing, sales, or revenue team, own specific channels or projects, and work through shared goals, workflows, and reporting.",
+  },
+  {
+    question: "How quickly do projects start?",
+    answer: "Most projects can start within one to two weeks once the scope is agreed and the required access is ready. Timing depends on the complexity of the work.",
+  },
+  {
+    question: "Do you work on retainers only?",
+    answer: "No. We support audits, campaign launches, focused projects, and ongoing retainers. You only pay for the scope and support you need.",
+  },
+  {
+    question: "Who will I communicate with?",
+    answer: "You work directly with the strategists and specialists building the work. There are no junior account managers between you and the people making decisions.",
+  },
+  {
+    question: "How do you measure success?",
+    answer: "We define success before launch and connect reporting to commercial goals such as qualified opportunities, pipeline, conversion rates, acquisition cost, and revenue.",
+  },
+  {
+    question: "How do you use AI?",
+    answer: "We use AI where it saves time: research, personalization, automation, routing, and reporting. People still lead the strategy, review the output, and handle the conversations that matter.",
+  },
 ];
 
 const header = document.querySelector("[data-header]");
@@ -130,23 +250,169 @@ const industryImage = document.querySelector("[data-industry-image]");
 const processButtons = document.querySelectorAll("[data-step]");
 const processTrack = document.querySelector("[data-process-track]");
 const processSlides = document.querySelectorAll(".process-slide");
-const processPrev = document.querySelector("[data-process-prev]");
-const processNext = document.querySelector("[data-process-next]");
 const faqList = document.querySelector("[data-faq]");
+const faqPrev = document.querySelector("[data-faq-prev]");
+const faqNext = document.querySelector("[data-faq-next]");
+const faqPagination = document.querySelector("[data-faq-pagination]");
 const leadgenTabs = document.querySelector("[data-leadgen-tabs]");
 const leadgenCalculator = document.querySelector("[data-leadgen-calculator]");
 const modal = document.querySelector("[data-modal]");
+const serviceModal = document.querySelector("[data-service-modal]");
+const homeServiceCards = document.querySelectorAll("[data-service-dialog]");
+const caseModal = document.querySelector("[data-case-modal]");
+const caseCards = document.querySelectorAll("[data-case]");
 const form = document.querySelector("#lead-form");
 let activeProcessStep = 0;
+let processOffset = 0;
+let processWheelEndTimer;
+let processWheelStartStep = 0;
+let processWheelDirection = 1;
+let activeFaqIndex = 0;
 let lastModalTrigger = null;
+let lastServiceModalTrigger = null;
+let lastCaseModalTrigger = null;
 let lastSearchTrigger = null;
 
 function syncBodyLock() {
   document.body.classList.toggle(
     "is-locked",
-    Boolean(document.querySelector(".modal.is-open, .search-panel.is-open, .site-header.is-open")),
+    Boolean(document.querySelector(".modal.is-open, .home-service-modal.is-open, .case-modal.is-open, .search-panel.is-open, .site-header.is-open")),
   );
 }
+
+function closeServiceModal() {
+  if (!serviceModal) return;
+  serviceModal.classList.remove("is-open");
+  serviceModal.setAttribute("aria-hidden", "true");
+  syncBodyLock();
+  if (lastServiceModalTrigger && typeof lastServiceModalTrigger.focus === "function") {
+    lastServiceModalTrigger.focus();
+  }
+}
+
+homeServiceCards.forEach((card, index) => {
+  card.addEventListener("click", () => {
+    const detail = serviceDetail[card.dataset.serviceDialog];
+    if (!detail || !serviceModal) return;
+    lastServiceModalTrigger = card;
+    serviceModal.querySelector("[data-service-modal-index]").textContent = String(index + 1).padStart(2, "0");
+    serviceModal.querySelector("[data-service-modal-badge]").textContent = detail.badge;
+    serviceModal.querySelector("[data-service-modal-title]").textContent = detail.title;
+    serviceModal.querySelector("[data-service-modal-copy]").textContent = detail.copy;
+    serviceModal.querySelector("[data-service-modal-points]").innerHTML = detail.points.map((point) => `<span>${point}</span>`).join("");
+    serviceModal.querySelector("[data-service-modal-cases]").innerHTML = detail.cases.map((item, caseIndex) => `
+      <div class="home-service-modal__case">
+        <span>${String(caseIndex + 1).padStart(2, "0")}</span>
+        <p>${item}</p>
+      </div>
+    `).join("");
+    serviceModal.classList.add("is-open");
+    serviceModal.setAttribute("aria-hidden", "false");
+    const panel = serviceModal.querySelector(".home-service-modal__panel");
+    if (panel) panel.scrollTop = 0;
+    syncBodyLock();
+    serviceModal.querySelector("[data-close-service-modal]")?.focus();
+  });
+});
+
+document.querySelectorAll("[data-close-service-modal]").forEach((button) => {
+  button.addEventListener("click", closeServiceModal);
+});
+
+function closeCaseModal() {
+  if (!caseModal) return;
+  caseModal.classList.remove("is-open");
+  caseModal.setAttribute("aria-hidden", "true");
+  syncBodyLock();
+  if (lastCaseModalTrigger) {
+    lastCaseModalTrigger.classList.remove("is-flipped");
+    const detail = caseStudies[lastCaseModalTrigger.dataset.case];
+    lastCaseModalTrigger.setAttribute("aria-label", `Open ${detail?.client || "client"} case study`);
+  }
+  if (lastCaseModalTrigger && typeof lastCaseModalTrigger.focus === "function") {
+    lastCaseModalTrigger.focus();
+  }
+}
+
+caseCards.forEach((card) => {
+  card.addEventListener("click", (event) => {
+    const usesPreviewTap = window.innerWidth <= 900 || !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (usesPreviewTap && !card.classList.contains("is-flipped")) {
+      event.preventDefault();
+      caseCards.forEach((otherCard) => otherCard.classList.toggle("is-flipped", otherCard === card));
+      card.setAttribute("aria-label", `Open ${caseStudies[card.dataset.case]?.client || "client"} case study; tap again to open`);
+      return;
+    }
+
+    const detail = caseStudies[card.dataset.case];
+    if (!detail || !caseModal) return;
+    lastCaseModalTrigger = card;
+    caseModal.querySelector("[data-case-modal-index]").textContent = detail.index;
+    caseModal.querySelector("[data-case-modal-client]").textContent = detail.client;
+    caseModal.querySelector("[data-case-modal-sector]").textContent = detail.sector;
+    caseModal.querySelector("[data-case-modal-title]").textContent = detail.title;
+    caseModal.querySelector("[data-case-modal-task]").textContent = detail.task;
+    caseModal.querySelector("[data-case-modal-solution]").textContent = detail.solution;
+    caseModal.querySelector("[data-case-modal-channels]").textContent = detail.channels;
+    caseModal.querySelector("[data-case-modal-timeline]").textContent = detail.timeline;
+    caseModal.querySelector("[data-case-modal-result]").textContent = detail.result;
+    const quote = caseModal.querySelector("[data-case-modal-quote]");
+    quote.hidden = !detail.quote;
+    quote.textContent = detail.quote || "";
+    caseModal.querySelector("[data-case-modal-tags]").innerHTML = detail.tags.map((tag) => `<span>${tag}</span>`).join("");
+    const logo = caseModal.querySelector("[data-case-modal-logo]");
+    logo.innerHTML = "";
+    logo.className = "case-modal__brandmark";
+    if (detail.logo) {
+      const image = document.createElement("img");
+      image.src = detail.logo;
+      image.alt = `${detail.client} logo`;
+      logo.append(image);
+    } else if (detail.logoClass) {
+      const mark = document.createElement("span");
+      mark.className = `partner-logo ${detail.logoClass}`;
+      mark.setAttribute("role", "img");
+      mark.setAttribute("aria-label", `${detail.client} logo`);
+      logo.append(mark);
+    } else if (detail.logoText) {
+      logo.textContent = detail.logoText;
+      logo.classList.add("case-modal__brandmark--text");
+    }
+    const gallery = caseModal.querySelector("[data-case-modal-gallery]");
+    gallery.innerHTML = "";
+    detail.visuals.forEach((visual, index) => {
+      const figure = document.createElement("figure");
+      figure.className = `case-modal__visual case-modal__visual--${index + 1}`;
+      const image = document.createElement("img");
+      image.src = visual.src;
+      image.alt = visual.alt;
+      image.loading = index === 0 ? "eager" : "lazy";
+      image.decoding = "async";
+      figure.append(image);
+      if (visual.label) {
+        const caption = document.createElement("figcaption");
+        caption.textContent = visual.label;
+        figure.append(caption);
+      }
+      gallery.append(figure);
+    });
+    caseModal.classList.add("is-open");
+    caseModal.setAttribute("aria-hidden", "false");
+    const panel = caseModal.querySelector(".case-modal__panel");
+    if (panel) panel.scrollTop = 0;
+    syncBodyLock();
+    caseModal.querySelector("[data-close-case-modal]")?.focus();
+  });
+});
+
+document.querySelectorAll("[data-close-case-modal]").forEach((button) => {
+  button.addEventListener("click", closeCaseModal);
+});
+
+document.querySelector("[data-case-modal-talk]")?.addEventListener("click", () => {
+  closeCaseModal();
+  document.querySelector("[data-open-modal]")?.click();
+});
 
 function renderServiceHighlight(key) {
   const highlight = serviceHighlights[key] || serviceHighlights.lead;
@@ -166,7 +432,6 @@ const searchItems = [
   { title: "Marketing Automation", url: "/services/marketing-automation/", description: "CRM setup, dashboards and omnichannel systems." },
   { title: "Brand Developing", url: "/services/brand-developing/", description: "Brandbook, rebranding, SEO, landing pages and websites." },
   { title: "About Ligeniqo", url: "/about/", description: "Company, values, team and achievements." },
-  { title: "Pricing", url: "/#pricing", description: "Flexible pricing by scope and growth goals." },
   { title: "FAQ", url: "/#faq", description: "Common questions about services and process." },
 ];
 
@@ -192,25 +457,107 @@ function renderIndustries(key) {
 function renderStep(index) {
   activeProcessStep = (index + processSlides.length) % processSlides.length;
   processButtons.forEach((button) => {
-    button.classList.toggle("is-active", Number(button.dataset.step) === activeProcessStep);
+    const isActive = Number(button.dataset.step) === activeProcessStep;
+    button.classList.toggle("is-active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
   });
-  processTrack.style.transform = `translateX(-${processSlides[activeProcessStep].offsetLeft}px)`;
+  const viewport = processTrack.parentElement;
+  const requestedOffset = processSlides[activeProcessStep].offsetLeft;
+  const maxOffset = Math.max(0, processTrack.scrollWidth - viewport.clientWidth);
+  const safeOffset = Math.min(requestedOffset, maxOffset);
+  processOffset = safeOffset;
+  processTrack.style.transform = `translateX(-${safeOffset}px)`;
+}
+
+function setProcessOffset(nextOffset) {
+  const viewport = processTrack.parentElement;
+  const maxOffset = Math.max(0, processTrack.scrollWidth - viewport.clientWidth);
+  processOffset = Math.max(0, Math.min(nextOffset, maxOffset));
+  processTrack.style.transform = `translateX(-${processOffset}px)`;
+
+  let nearestStep = 0;
+  if (processOffset >= maxOffset - 1) {
+    nearestStep = processSlides.length - 1;
+  } else {
+    let nearestDistance = Number.POSITIVE_INFINITY;
+    processSlides.forEach((slide, index) => {
+      const distance = Math.abs(Math.min(slide.offsetLeft, maxOffset) - processOffset);
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearestStep = index;
+      }
+    });
+  }
+
+  activeProcessStep = nearestStep;
+  processButtons.forEach((button) => {
+    const isActive = Number(button.dataset.step) === activeProcessStep;
+    button.classList.toggle("is-active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+  });
 }
 
 function renderFaqs() {
   faqList.innerHTML = faqs
     .map(
       (faq, index) => `
-        <article class="faq-item ${index === 0 ? "is-open" : ""}">
-          <button class="faq-question" type="button">
-            <span>${faq.question}</span>
-            <span>${index === 0 ? "−" : "+"}</span>
+        <article class="faq-card" data-faq-card data-faq-index="${index}">
+          <button class="faq-card__select" type="button" aria-label="Read answer: ${faq.question}" aria-pressed="false">
+            <span class="faq-card__topline"><span>FAQ / ${String(index + 1).padStart(2, "0")}</span><span>Ligeniqo</span></span>
+            <span class="faq-card__body">
+              <span class="faq-card__label">Question</span>
+              <strong>${faq.question}</strong>
+              <span class="faq-card__rule"></span>
+              <span class="faq-card__label">Answer</span>
+              <span class="faq-card__answer">${faq.answer}</span>
+            </span>
+            <span class="faq-card__foot"><span>${String(index + 1).padStart(2, "0")} — ${String(faqs.length).padStart(2, "0")}</span><span data-faq-card-action>Pull to read ↗</span></span>
           </button>
-          <div class="faq-answer">${faq.answer}</div>
         </article>
       `,
     )
     .join("");
+
+  if (faqPagination) {
+    faqPagination.innerHTML = faqs
+      .map((faq, index) => `<button type="button" data-faq-dot="${index}" aria-label="Open question ${index + 1}: ${faq.question}">${String(index + 1).padStart(2, "0")}</button>`)
+      .join("");
+  }
+
+  setFaqCard(0, false);
+}
+
+function setFaqCard(index, animate = true) {
+  if (!faqList) return;
+  const cards = [...faqList.querySelectorAll("[data-faq-card]")];
+  const total = cards.length;
+  if (!total) return;
+  activeFaqIndex = (index + total) % total;
+
+  cards.forEach((card, cardIndex) => {
+    let offset = cardIndex - activeFaqIndex;
+    if (offset > total / 2) offset -= total;
+    if (offset < -total / 2) offset += total;
+    const distance = Math.abs(offset);
+    card.classList.toggle("is-active", cardIndex === activeFaqIndex);
+    card.classList.toggle("is-instant", !animate);
+    card.style.setProperty("--faq-x", `${offset * 46}px`);
+    card.style.setProperty("--faq-y", `${distance * 17}px`);
+    card.style.setProperty("--faq-rotate", `${offset * 2.6}deg`);
+    card.style.setProperty("--faq-scale", String(1 - Math.min(distance, 3) * 0.035));
+    card.style.zIndex = String(total - distance);
+    const select = card.querySelector(".faq-card__select");
+    const action = card.querySelector("[data-faq-card-action]");
+    select?.setAttribute("aria-pressed", String(cardIndex === activeFaqIndex));
+    if (action) action.textContent = cardIndex === activeFaqIndex ? "Now reading" : "Pull to read ↗";
+  });
+
+  faqPagination?.querySelectorAll("[data-faq-dot]").forEach((dot, dotIndex) => {
+    dot.classList.toggle("is-active", dotIndex === activeFaqIndex);
+    dot.setAttribute("aria-current", dotIndex === activeFaqIndex ? "true" : "false");
+  });
+
+  if (!animate) requestAnimationFrame(() => cards.forEach((card) => card.classList.remove("is-instant")));
 }
 
 menuToggle.addEventListener("click", () => {
@@ -232,8 +579,12 @@ renderServiceHighlight(document.querySelector(".service-card.is-active")?.datase
 
 industryButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    industryButtons.forEach((item) => item.classList.remove("is-active"));
+    industryButtons.forEach((item) => {
+      item.classList.remove("is-active");
+      item.setAttribute("aria-pressed", "false");
+    });
     button.classList.add("is-active");
+    button.setAttribute("aria-pressed", "true");
     renderIndustries(button.dataset.industry);
   });
 });
@@ -244,14 +595,34 @@ processButtons.forEach((button) => {
   });
 });
 
-if (processPrev && processNext) {
-  processPrev.addEventListener("click", () => {
-    renderStep(activeProcessStep - 1);
-  });
+if (processTrack && processSlides.length) {
+  const processViewport = processTrack.parentElement;
 
-  processNext.addEventListener("click", () => {
-    renderStep(activeProcessStep + 1);
-  });
+  processViewport.addEventListener("wheel", (event) => {
+    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    if (!delta) return;
+
+    const maxOffset = Math.max(0, processTrack.scrollWidth - processViewport.clientWidth);
+    const isAtStart = processOffset <= 1 && delta < 0;
+    const isAtEnd = processOffset >= maxOffset - 1 && delta > 0;
+    if (isAtStart || isAtEnd) return;
+
+    event.preventDefault();
+    if (!processWheelEndTimer) processWheelStartStep = activeProcessStep;
+    processWheelDirection = delta > 0 ? 1 : -1;
+    processTrack.classList.add("is-wheel-scrolling");
+    setProcessOffset(processOffset + delta * 1.35);
+
+    window.clearTimeout(processWheelEndTimer);
+    processWheelEndTimer = window.setTimeout(() => {
+      processTrack.classList.remove("is-wheel-scrolling");
+      const nextStep = activeProcessStep === processWheelStartStep
+        ? Math.max(0, Math.min(processSlides.length - 1, processWheelStartStep + processWheelDirection))
+        : activeProcessStep;
+      processWheelEndTimer = undefined;
+      renderStep(nextStep);
+    }, 120);
+  }, { passive: false });
 
   window.addEventListener("resize", () => {
     renderStep(activeProcessStep);
@@ -260,22 +631,18 @@ if (processPrev && processNext) {
 
 if (faqList) {
   faqList.addEventListener("click", (event) => {
-    const question = event.target.closest(".faq-question");
-    if (!question) return;
-    const item = question.closest(".faq-item");
-    const wasOpen = item.classList.contains("is-open");
-    document.querySelectorAll(".faq-item").forEach((faq) => {
-      faq.classList.remove("is-open");
-      const marker = faq.querySelector(".faq-question span:last-child");
-      if (marker) marker.textContent = "+";
-    });
-    if (!wasOpen) {
-      item.classList.add("is-open");
-      const marker = question.querySelector("span:last-child");
-      if (marker) marker.textContent = "−";
-    }
+    const card = event.target.closest("[data-faq-card]");
+    if (!card) return;
+    setFaqCard(Number(card.dataset.faqIndex));
   });
 }
+
+faqPrev?.addEventListener("click", () => setFaqCard(activeFaqIndex - 1));
+faqNext?.addEventListener("click", () => setFaqCard(activeFaqIndex + 1));
+faqPagination?.addEventListener("click", (event) => {
+  const dot = event.target.closest("[data-faq-dot]");
+  if (dot) setFaqCard(Number(dot.dataset.faqDot));
+});
 
 if (leadgenTabs) {
   const tabButtons = leadgenTabs.querySelectorAll("[data-leadgen-tab]");
@@ -454,6 +821,12 @@ document.querySelectorAll("form").forEach((formEl) => {
 
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
+  if (caseModal?.classList.contains("is-open")) {
+    closeCaseModal();
+  }
+  if (serviceModal?.classList.contains("is-open")) {
+    closeServiceModal();
+  }
   if (modal?.classList.contains("is-open")) {
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
@@ -482,6 +855,58 @@ if (processTrack && processSlides.length && processButtons.length) {
 
 if (faqList) {
   renderFaqs();
+}
+
+const revealBlocks = document.querySelectorAll("main > section, body > footer");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (revealBlocks.length) {
+  revealBlocks.forEach((block) => block.classList.add("page-reveal"));
+
+  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    revealBlocks.forEach((block) => block.classList.add("is-revealed"));
+  } else {
+    document.documentElement.classList.add("reveal-motion-ready");
+
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-revealed");
+          observer.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.08,
+        rootMargin: "0px 0px -7% 0px",
+      },
+    );
+
+    revealBlocks.forEach((block) => revealObserver.observe(block));
+  }
+}
+
+const motionBlocks = document.querySelectorAll(
+  ".logo-intro, .hero, .partner-strip, .agency-story, .process, .team-band, .cases-showcase, .faq-deck-section",
+);
+
+if (motionBlocks.length) {
+  motionBlocks.forEach((block) => block.classList.add("motion-managed"));
+
+  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    motionBlocks.forEach((block) => block.classList.add("is-motion-active"));
+  } else {
+    const motionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle("is-motion-active", entry.isIntersecting);
+        });
+      },
+      { threshold: 0.01, rootMargin: "18% 0px 18% 0px" },
+    );
+
+    motionBlocks.forEach((block) => motionObserver.observe(block));
+  }
 }
 
 /* ── Globe markets section ── */
