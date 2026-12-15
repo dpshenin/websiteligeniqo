@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
+  <rect width="1200" height="700" fill="#f7f8fc"/>
+  <rect width="220" height="700" fill="#191b3a"/>
+  <text x="36" y="52" fill="#fff" font-family="Arial" font-size="24" font-weight="700">ligeniqo</text>
+  <text x="36" y="122" fill="#aeb3d3" font-family="Arial" font-size="14">GTM SYSTEM</text>
+  <text x="36" y="164" fill="#fff" font-family="Arial" font-size="16">Overview</text>
+  <text x="36" y="207" fill="#aeb3d3" font-family="Arial" font-size="16">Market signals</text>
+  <text x="36" y="250" fill="#aeb3d3" font-family="Arial" font-size="16">Activation</text>
+  <text x="36" y="293" fill="#aeb3d3" font-family="Arial" font-size="16">Pipeline</text>
+  <rect x="260" y="38" width="880" height="76" rx="16" fill="#fff"/>
+  <text x="292" y="72" fill="#777b92" font-family="Arial" font-size="13">INTERNATIONAL B2B / Q3</text>
+  <text x="292" y="97" fill="#191b3a" font-family="Arial" font-size="23" font-weight="700">Growth operating system</text>
+  <rect x="260" y="142" width="205" height="122" rx="14" fill="#fff"/><rect x="484" y="142" width="205" height="122" rx="14" fill="#fff"/><rect x="708" y="142" width="205" height="122" rx="14" fill="#fff"/><rect x="932" y="142" width="208" height="122" rx="14" fill="#fff"/>
+  <text x="282" y="173" fill="#777b92" font-family="Arial" font-size="13">QUALIFIED ACCOUNTS</text><text x="282" y="224" fill="#191b3a" font-family="Arial" font-size="34" font-weight="700">248</text>
+  <text x="506" y="173" fill="#777b92" font-family="Arial" font-size="13">ACTIVE SIGNALS</text><text x="506" y="224" fill="#191b3a" font-family="Arial" font-size="34" font-weight="700">1,426</text>
+  <text x="730" y="173" fill="#777b92" font-family="Arial" font-size="13">PIPELINE CREATED</text><text x="730" y="224" fill="#191b3a" font-family="Arial" font-size="34" font-weight="700">$184k</text>
+  <text x="954" y="173" fill="#777b92" font-family="Arial" font-size="13">MARKETS LIVE</text><text x="954" y="224" fill="#191b3a" font-family="Arial" font-size="34" font-weight="700">12</text>
+  <rect x="260" y="290" width="540" height="330" rx="16" fill="#fff"/><text x="290" y="330" fill="#191b3a" font-family="Arial" font-size="18" font-weight="700">Pipeline by market</text>
+  <path d="M300 550 C380 500 420 520 480 450 S570 490 630 405 S720 430 760 365" fill="none" stroke="#5d62d9" stroke-width="6"/><path d="M300 550 C380 540 430 550 490 515 S590 540 650 500 S720 520 760 470" fill="none" stroke="#f0a34b" stroke-width="4"/>
+  <line x1="300" y1="570" x2="760" y2="570" stroke="#e5e7ef"/><line x1="300" y1="380" x2="300" y2="570" stroke="#e5e7ef"/>
+  <rect x="824" y="290" width="316" height="330" rx="16" fill="#fff"/><text x="854" y="330" fill="#191b3a" font-family="Arial" font-size="18" font-weight="700">System health</text>
+  <circle cx="884" cy="390" r="9" fill="#56b88a"/><text x="910" y="396" fill="#191b3a" font-family="Arial" font-size="15">Market strategy</text><text x="1060" y="396" fill="#777b92" font-family="Arial" font-size="13">Ready</text>
+  <circle cx="884" cy="445" r="9" fill="#56b88a"/><text x="910" y="451" fill="#191b3a" font-family="Arial" font-size="15">Demand activation</text><text x="1060" y="451" fill="#777b92" font-family="Arial" font-size="13">Live</text>
+  <circle cx="884" cy="500" r="9" fill="#f0a34b"/><text x="910" y="506" fill="#191b3a" font-family="Arial" font-size="15">Qualification</text><text x="1060" y="506" fill="#777b92" font-family="Arial" font-size="13">Review</text>
+</svg>

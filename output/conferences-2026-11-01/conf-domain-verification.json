@@ -1,0 +1,109 @@
+{
+  "domain": "conf.ligeniqo.com",
+  "tls": "validated by curl; no insecure flag",
+  "resolver_note": "public Google and Cloudflare DNS resolve the CNAME; local resolver still caches NXDOMAIN",
+  "results": [
+    {
+      "path": "/",
+      "http": "200",
+      "ok": true,
+      "error": null
+    },
+    {
+      "path": "/styles.css?v=20261101-collage",
+      "http": "200",
+      "ok": true,
+      "error": null
+    },
+    {
+      "path": "/script.js?v=20261101",
+      "http": "200",
+      "ok": true,
+      "error": null
+    },
+    {
+      "path": "/robots.txt",
+      "http": "200",
+      "ok": true,
+      "error": null
+    },
+    {
+      "path": "/sitemap.xml",
+      "http": "200",
+      "ok": true,
+      "error": null
+    },
+    {
+      "path": "/llms.txt",
+      "http": "200",
+      "ok": true,
+      "error": null
+    },
+    {
+      "path": "/assets/collages/06-represent-company.webp",
+      "http": "200",
+      "ok": true,
+      "error": null
+    },
+    {
+      "path": "/assets/collages/01-hero-presence.webp",
+      "http": "200",
+      "ok": true,
+      "error": null
+    },
+    {
+      "path": "/assets/collages/03-event-preparation.webp",
+      "http": "200",
+      "ok": true,
+      "error": null
+    },
+    {
+      "path": "/assets/collages/09-event-deliverables.webp",
+      "http": "200",
+      "ok": true,
+      "error": null
+    },
+    {
+      "path": "/assets/collages/10-plan-next-event.webp",
+      "http": "200",
+      "ok": true,
+      "error": null
+    },
+    {
+      "path": "/assets/collages/02-market-opportunity.webp",
+      "http": "200",
+      "ok": true,
+      "error": null
+    },
+    {
+      "path": "/assets/collages/08-activate-contacts.webp",
+      "http": "200",
+      "ok": true,
+      "error": null
+    },
+    {
+      "path": "/assets/collages/07-extend-team.webp",
+      "http": "200",
+      "ok": true,
+      "error": null
+    },
+    {
+      "path": "/assets/collages/04-on-site-meetings.webp",
+      "http": "200",
+      "ok": true,
+      "error": null
+    },
+    {
+      "path": "/assets/collages/05-post-event-followup.webp",
+      "http": "200",
+      "ok": true,
+      "error": null
+    },
+    {
+      "path": "/assets/collages/11-conference-engine.webp",
+      "http": "200",
+      "ok": true,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,429 @@
+{
+  "checked": "2026-11-01",
+  "through": "2026-12-31",
+  "cities": {
+    "hong-kong": {
+      "name": "Hong Kong",
+      "country": "Hong Kong SAR",
+      "region": "Asia",
+      "lat": 22.32,
+      "lon": 114.17
+    },
+    "dubai": {
+      "name": "Dubai",
+      "country": "UAE",
+      "region": "Middle East",
+      "lat": 25.2,
+      "lon": 55.27
+    },
+    "santiago": {
+      "name": "Santiago",
+      "country": "Chile",
+      "region": "Latin America",
+      "lat": -33.45,
+      "lon": -70.67
+    },
+    "riyadh": {
+      "name": "Riyadh",
+      "country": "Saudi Arabia",
+      "region": "Middle East",
+      "lat": 24.71,
+      "lon": 46.68
+    },
+    "london": {
+      "name": "London",
+      "country": "UK",
+      "region": "Europe",
+      "lat": 51.51,
+      "lon": -0.13
+    },
+    "austin": {
+      "name": "Austin",
+      "country": "USA",
+      "region": "North America",
+      "lat": 30.27,
+      "lon": -97.74
+    },
+    "gold-coast": {
+      "name": "Gold Coast",
+      "country": "Australia",
+      "region": "Oceania",
+      "lat": -27.92,
+      "lon": 153.4
+    },
+    "sydney": {
+      "name": "Sydney",
+      "country": "Australia",
+      "region": "Oceania",
+      "lat": -33.87,
+      "lon": 151.21
+    },
+    "miami": {
+      "name": "Miami Beach",
+      "country": "USA",
+      "region": "North America",
+      "lat": 25.79,
+      "lon": -80.13
+    },
+    "mumbai": {
+      "name": "Mumbai",
+      "country": "India",
+      "region": "Asia",
+      "lat": 19.08,
+      "lon": 72.88
+    },
+    "singapore": {
+      "name": "Singapore",
+      "country": "Singapore",
+      "region": "Asia",
+      "lat": 1.35,
+      "lon": 103.82
+    },
+    "kigali": {
+      "name": "Kigali",
+      "country": "Rwanda",
+      "region": "Africa",
+      "lat": -1.94,
+      "lon": 30.06
+    },
+    "limassol": {
+      "name": "Limassol",
+      "country": "Cyprus",
+      "region": "Europe",
+      "lat": 34.68,
+      "lon": 33.04
+    },
+    "seoul": {
+      "name": "Seoul",
+      "country": "South Korea",
+      "region": "Asia",
+      "lat": 37.57,
+      "lon": 126.98
+    },
+    "cartagena": {
+      "name": "Cartagena",
+      "country": "Colombia",
+      "region": "Latin America",
+      "lat": 10.39,
+      "lon": -75.48
+    },
+    "dublin": {
+      "name": "Dublin",
+      "country": "Ireland",
+      "region": "Europe",
+      "lat": 53.35,
+      "lon": -6.26
+    },
+    "brussels": {
+      "name": "Brussels",
+      "country": "Belgium",
+      "region": "Europe",
+      "lat": 50.85,
+      "lon": 4.35
+    },
+    "abu-dhabi": {
+      "name": "Abu Dhabi",
+      "country": "UAE",
+      "region": "Middle East",
+      "lat": 24.45,
+      "lon": 54.38
+    },
+    "atlanta": {
+      "name": "Atlanta",
+      "country": "USA",
+      "region": "North America",
+      "lat": 33.75,
+      "lon": -84.39
+    }
+  },
+  "events": [
+    {
+      "id": "dfs",
+      "name": "Dubai FinTech Summit",
+      "city": "dubai",
+      "start": "2026-11-02",
+      "end": "2026-11-03",
+      "topic": "Fintech",
+      "venue": "Madinat Jumeirah",
+      "url": "https://dubaifintechsummit.com/",
+      "note": "Digital banking, payments, financial technology and investment.",
+      "source": "https://dubaifintechsummit.com/"
+    },
+    {
+      "id": "hkfw",
+      "name": "Hong Kong FinTech Week × StartmeupHK",
+      "city": "hong-kong",
+      "start": "2026-11-02",
+      "end": "2026-11-06",
+      "topic": "Fintech",
+      "venue": "HKCEC & multiple venues",
+      "url": "https://www.fintechweek.hk/",
+      "note": "Main conference 2–3 November; city-wide programme 2–6 November.",
+      "source": "https://www.investhk.gov.hk/en/events/hong-kong-fintech-week-x-startmeuphk-2026/"
+    },
+    {
+      "id": "digitalbank",
+      "name": "Digital Bank & Finance",
+      "city": "santiago",
+      "start": "2026-11-03",
+      "end": "2026-11-03",
+      "topic": "Digital banking",
+      "venue": "Nido Lucía",
+      "url": "https://www.digitalbankla.com/",
+      "note": "Banking innovation and financial-sector transformation in Latin America.",
+      "source": "https://www.digitalbankla.com/"
+    },
+    {
+      "id": "ptw",
+      "name": "PayTech Women Leadership Summit",
+      "city": "atlanta",
+      "start": "2026-11-03",
+      "end": "2026-11-04",
+      "topic": "Payments",
+      "venue": "Atlanta, Georgia",
+      "url": "https://www.paytechwomen.org/events/event_list.asp",
+      "note": "Payments-industry leadership, professional development and networking.",
+      "source": "https://www.paytechwomen.org/events/event_list.asp"
+    },
+    {
+      "id": "frs-saudi",
+      "name": "Fintech Revolution Summit — Saudi Arabia",
+      "city": "riyadh",
+      "start": "2026-11-04",
+      "end": "2026-11-04",
+      "topic": "Fintech",
+      "venue": "Radisson Blu Convention Center, Riyadh Minhal",
+      "url": "https://fintechrevolutionseries.com/saudi/",
+      "note": "Digital payments, banking technology and financial innovation.",
+      "source": "https://fintechrevolutionseries.com/saudi/"
+    },
+    {
+      "id": "ftt",
+      "name": "FTT Fintech Festival",
+      "city": "london",
+      "start": "2026-11-09",
+      "end": "2026-11-10",
+      "topic": "Fintech",
+      "venue": "The Brewery",
+      "url": "https://www.fintechtalents.com/events/europe/festival-london/",
+      "note": "Embedded finance, payments, AI, identity and financial crime.",
+      "source": "https://www.fintechtalents.com/events/europe/festival-london/"
+    },
+    {
+      "id": "arca",
+      "name": "Arca Credit Summit",
+      "city": "gold-coast",
+      "start": "2026-11-10",
+      "end": "2026-11-12",
+      "topic": "Credit & data",
+      "venue": "InterContinental Sanctuary Cove Resort",
+      "url": "https://www.arcacreditsummit.com.au/",
+      "note": "Credit reporting, data technology, risk and compliance.",
+      "source": "https://www.arcacreditsummit.com.au/"
+    },
+    {
+      "id": "npf-austin",
+      "name": "26th NextGen Payments & RegTech Forum",
+      "city": "austin",
+      "start": "2026-11-10",
+      "end": "2026-11-10",
+      "topic": "Payments & RegTech",
+      "venue": "W Hotel",
+      "url": "https://www.qubevents.com/nextgen-payments-regtech-austin",
+      "note": "US payments, open finance and regulatory technology.",
+      "source": "https://www.qubevents.com/nextgen-payments-regtech-austin"
+    },
+    {
+      "id": "wif",
+      "name": "Women in Finance Summit",
+      "city": "sydney",
+      "start": "2026-11-13",
+      "end": "2026-11-13",
+      "topic": "Financial services",
+      "venue": "Hyatt Regency Sydney",
+      "url": "https://womeninfinancesummit.com.au/",
+      "note": "Leadership and connections across banking, lending and fintech.",
+      "source": "https://womeninfinancesummit.com.au/"
+    },
+    {
+      "id": "crosstech",
+      "name": "CrossTech World",
+      "city": "miami",
+      "start": "2026-11-16",
+      "end": "2026-11-19",
+      "topic": "Cross-border payments",
+      "venue": "Nobu Hotel Miami Beach",
+      "url": "https://crosstechpayments.com/crosstech-world-2026/",
+      "note": "Pre-conference 16 November; main conference 17–19 November.",
+      "source": "https://crosstechpayments.com/crosstech-world-2026/"
+    },
+    {
+      "id": "asic",
+      "name": "ASIC Annual Forum",
+      "city": "sydney",
+      "start": "2026-11-17",
+      "end": "2026-11-18",
+      "topic": "Regulation",
+      "venue": "ICC Sydney",
+      "url": "https://www.asic.gov.au/about-asic/asic-events/asic-annual-forum-2026",
+      "note": "Financial regulation, market integrity and technological change.",
+      "source": "https://www.asic.gov.au/about-asic/asic-events/asic-annual-forum-2026"
+    },
+    {
+      "id": "afts",
+      "name": "Africa Fintech Summit",
+      "city": "kigali",
+      "start": "2026-11-18",
+      "end": "2026-11-20",
+      "topic": "Fintech",
+      "venue": "Kigali Convention Centre",
+      "url": "https://africafintechsummit.com/",
+      "note": "African fintech, cross-border payments and financial inclusion.",
+      "source": "https://africafintechsummit.com/"
+    },
+    {
+      "id": "frs-india",
+      "name": "Fintech Revolution Summit — India",
+      "city": "mumbai",
+      "start": "2026-11-18",
+      "end": "2026-11-18",
+      "topic": "Fintech",
+      "venue": "Maharashtra Urban Coop Banks Federation",
+      "url": "https://fintechrevolutionseries.com/india/",
+      "note": "Banking innovation, payments and digital financial services.",
+      "source": "https://fintechrevolutionseries.com/india/"
+    },
+    {
+      "id": "sff",
+      "name": "Singapore FinTech Festival",
+      "city": "singapore",
+      "start": "2026-11-18",
+      "end": "2026-11-20",
+      "topic": "Fintech",
+      "venue": "Singapore EXPO",
+      "url": "https://www.fintechfestival.sg/",
+      "note": "Global financial technology, policy, payments and investment.",
+      "source": "https://www.fintechfestival.sg/"
+    },
+    {
+      "id": "eftsure",
+      "name": "Eftsure Summit — On the Defense",
+      "city": "sydney",
+      "start": "2026-11-19",
+      "end": "2026-11-19",
+      "topic": "Payment security",
+      "venue": "Ilumina Sydney",
+      "url": "https://summit.eftsure.com/",
+      "note": "Payment controls, fraud prevention and finance technology.",
+      "source": "https://summit.eftsure.com/"
+    },
+    {
+      "id": "npf-cyprus",
+      "name": "27th NextGen Payments & RegTech Forum",
+      "city": "limassol",
+      "start": "2026-11-19",
+      "end": "2026-11-19",
+      "topic": "Payments & RegTech",
+      "venue": "Four Seasons Hotel",
+      "url": "https://www.qubevents.com/nextgen-payments-regtech-cyprus",
+      "note": "Payments, compliance, digital money and open finance.",
+      "source": "https://www.qubevents.com/nextgen-payments-regtech-cyprus"
+    },
+    {
+      "id": "kfw",
+      "name": "Korea Fintech Week",
+      "city": "seoul",
+      "start": "2026-11-25",
+      "end": "2026-11-27",
+      "topic": "Fintech",
+      "venue": "aT Center",
+      "url": "https://www.fintechweek.or.kr/en/i1.php?s=11",
+      "note": "Financial technology, AI, digital assets and payments.",
+      "source": "https://www.fintechweek.or.kr/en/i1.php?s=11"
+    },
+    {
+      "id": "safe",
+      "name": "19° Congreso SAFE",
+      "city": "cartagena",
+      "start": "2026-11-25",
+      "end": "2026-11-27",
+      "topic": "Financial security",
+      "venue": "Centro de Convenciones Las Américas",
+      "url": "https://www.asobancaria.com/eventos/",
+      "note": "Financial-sector security, cyber threats and fraud prevention.",
+      "source": "https://www.asobancaria.com/eventos/"
+    },
+    {
+      "id": "ireland",
+      "name": "Fintech Ireland Summit",
+      "city": "dublin",
+      "start": "2026-11-26",
+      "end": "2026-11-26",
+      "topic": "Fintech",
+      "venue": "Clayton Hotel Cardiff Lane",
+      "url": "https://www.fintechirelandsummit.com/",
+      "note": "Digital finance, payments, regulation and fintech growth.",
+      "source": "https://www.fintechirelandsummit.com/"
+    },
+    {
+      "id": "mymoney",
+      "name": "MyMoney Expo",
+      "city": "sydney",
+      "start": "2026-11-28",
+      "end": "2026-11-29",
+      "topic": "Investing & fintech",
+      "venue": "ICC Sydney",
+      "url": "https://iccsydney.com.au/events/mymoney-expo/",
+      "note": "Finance and investing exhibition including fintech and digital assets.",
+      "source": "https://iccsydney.com.au/events/mymoney-expo/"
+    },
+    {
+      "id": "blockchain",
+      "name": "Blockchain Life",
+      "city": "dubai",
+      "start": "2026-12-01",
+      "end": "2026-12-02",
+      "topic": "Digital assets",
+      "venue": "Festival Arena",
+      "url": "https://www.blockchain-life.com/",
+      "note": "Crypto, blockchain, Web3 and digital-asset infrastructure.",
+      "source": "https://www.blockchain-life.com/"
+    },
+    {
+      "id": "connect",
+      "name": "FinTech Connect",
+      "city": "london",
+      "start": "2026-12-01",
+      "end": "2026-12-02",
+      "topic": "Fintech",
+      "venue": "Excel London",
+      "url": "https://www.fintechconnect.com/",
+      "note": "Financial innovation, business banking and embedded finance.",
+      "source": "https://www.fintechconnect.com/"
+    },
+    {
+      "id": "digitalfinance",
+      "name": "Digital Finance Summit",
+      "city": "brussels",
+      "start": "2026-12-03",
+      "end": "2026-12-03",
+      "topic": "Digital finance",
+      "venue": "Hotel nhow Brussels Bloom",
+      "url": "https://www.digitalfinancesummit.com/",
+      "note": "Digital finance, AI, payments and financial innovation.",
+      "source": "https://www.digitalfinancesummit.com/"
+    },
+    {
+      "id": "adfw",
+      "name": "Abu Dhabi Finance Week",
+      "city": "abu-dhabi",
+      "start": "2026-12-07",
+      "end": "2026-12-10",
+      "topic": "Finance & fintech",
+      "venue": "ADGM, Al Maryah Island",
+      "url": "https://www.adfw.com/event/2026",
+      "note": "Finance-week programme includes Fintech Abu Dhabi.",
+      "source": "https://www.mediaoffice.abudhabi/en/economy/under-the-patronage-of-khaled-bin-mohamed-bin-zayed-5th-abu-dhabi-finance-week-to-take-place-in-december/"
+    }
+  ]
+}

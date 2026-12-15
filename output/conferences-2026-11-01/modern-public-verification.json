@@ -1,0 +1,80 @@
+[
+  {
+    "path": "/",
+    "status": "200",
+    "ok": true,
+    "error": null
+  },
+  {
+    "path": "/styles.css?v=20261101-modern",
+    "status": "200",
+    "ok": true,
+    "error": null
+  },
+  {
+    "path": "/assets/collages/06-represent-company-modern.webp",
+    "status": "200",
+    "ok": true,
+    "error": null
+  },
+  {
+    "path": "/assets/collages/02-market-opportunity-modern.webp",
+    "status": "200",
+    "ok": true,
+    "error": null
+  },
+  {
+    "path": "/assets/collages/04-on-site-meetings-modern.webp",
+    "status": "200",
+    "ok": true,
+    "error": null
+  },
+  {
+    "path": "/assets/collages/10-plan-next-event-modern.webp",
+    "status": "200",
+    "ok": true,
+    "error": null
+  },
+  {
+    "path": "/assets/collages/08-activate-contacts-modern.webp",
+    "status": "200",
+    "ok": true,
+    "error": null
+  },
+  {
+    "path": "/assets/collages/05-post-event-followup-modern.webp",
+    "status": "200",
+    "ok": true,
+    "error": null
+  },
+  {
+    "path": "/assets/collages/11-conference-engine-modern.webp",
+    "status": "200",
+    "ok": true,
+    "error": null
+  },
+  {
+    "path": "/assets/collages/03-event-preparation-modern.webp",
+    "status": "200",
+    "ok": true,
+    "error": null
+  },
+  {
+    "path": "/assets/collages/01-hero-presence-modern.webp",
+    "status": "200",
+    "ok": true,
+    "error": null
+  },
+  {
+    "path": "/assets/collages/07-extend-team-modern.webp",
+    "status": "200",
+    "ok": true,
+    "error": null
+  },
+  {
+    "path": "/assets/collages/09-event-deliverables-modern.webp",
+    "status": "200",
+    "ok": true,
+    "error": null
+  }
+]

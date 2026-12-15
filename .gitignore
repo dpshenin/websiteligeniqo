@@ -33,3 +33,6 @@ tmp/
 # Logs
 *.log
 .vercel
+.vercel_backup/
+.gstack/
+.site-build/

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://conf.ligeniqo.com/sitemap.xml

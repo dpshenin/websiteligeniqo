@@ -1,4 +1,8 @@
 {
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "start": "npx -y http-server -p 3000"
+  },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2"
   }

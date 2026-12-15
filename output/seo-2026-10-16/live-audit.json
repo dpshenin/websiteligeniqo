@@ -1,0 +1,278 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "bytes": 42063
+  },
+  {
+    "path": "/about/",
+    "status": 200,
+    "bytes": 15088
+  },
+  {
+    "path": "/faq/",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "path": "/pricing/",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "path": "/services/",
+    "status": 200,
+    "bytes": 11673
+  },
+  {
+    "path": "/services/brand-developing/",
+    "status": 200,
+    "bytes": 7551
+  },
+  {
+    "path": "/services/brand-developing/brand-development/",
+    "status": 200,
+    "bytes": 8662
+  },
+  {
+    "path": "/services/brand-developing/brandbook-and-guidelines-development/",
+    "status": 200,
+    "bytes": 8948
+  },
+  {
+    "path": "/services/brand-developing/landing-pages-design-services/",
+    "status": 200,
+    "bytes": 8814
+  },
+  {
+    "path": "/services/brand-developing/rebranding/",
+    "status": 200,
+    "bytes": 8603
+  },
+  {
+    "path": "/services/brand-developing/sem-service/",
+    "status": 200,
+    "bytes": 9028
+  },
+  {
+    "path": "/services/brand-developing/seo-search-engine-optimization/",
+    "status": 200,
+    "bytes": 8934
+  },
+  {
+    "path": "/services/brand-developing/seo-website-audit-service/",
+    "status": 200,
+    "bytes": 8948
+  },
+  {
+    "path": "/services/brand-developing/website-development-services/",
+    "status": 200,
+    "bytes": 8920
+  },
+  {
+    "path": "/services/consultancy-and-training/",
+    "status": 200,
+    "bytes": 7685
+  },
+  {
+    "path": "/services/consultancy-and-training/audit-services/",
+    "status": 200,
+    "bytes": 8796
+  },
+  {
+    "path": "/services/consultancy-and-training/competitor-analysis-services/",
+    "status": 200,
+    "bytes": 8981
+  },
+  {
+    "path": "/services/consultancy-and-training/consultancy-and-training-demand-generation/",
+    "status": 200,
+    "bytes": 9119
+  },
+  {
+    "path": "/services/consultancy-and-training/consultancy-and-training-lead-generation/",
+    "status": 200,
+    "bytes": 9166
+  },
+  {
+    "path": "/services/consultancy-and-training/customer-journey-mapping/",
+    "status": 200,
+    "bytes": 9006
+  },
+  {
+    "path": "/services/consultancy-and-training/go-to-market-strategy-management/",
+    "status": 200,
+    "bytes": 8880
+  },
+  {
+    "path": "/services/consultancy-and-training/hiring-and-recruitment-services/",
+    "status": 200,
+    "bytes": 9071
+  },
+  {
+    "path": "/services/consultancy-and-training/market-analysis/",
+    "status": 200,
+    "bytes": 8964
+  },
+  {
+    "path": "/services/consultancy-and-training/training-services-in-demand-generation/",
+    "status": 200,
+    "bytes": 9135
+  },
+  {
+    "path": "/services/copywriting/",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "path": "/services/demand-generation/",
+    "status": 200,
+    "bytes": 11288
+  },
+  {
+    "path": "/services/demand-generation/community-management/",
+    "status": 200,
+    "bytes": 8930
+  },
+  {
+    "path": "/services/demand-generation/email-marketing/",
+    "status": 200,
+    "bytes": 8907
+  },
+  {
+    "path": "/services/demand-generation/newsletters-service/",
+    "status": 200,
+    "bytes": 8891
+  },
+  {
+    "path": "/services/demand-generation/paid-advertising/",
+    "status": 200,
+    "bytes": 8962
+  },
+  {
+    "path": "/services/demand-generation/paid-advertising/google-ads-management-services/",
+    "status": 200,
+    "bytes": 9275
+  },
+  {
+    "path": "/services/demand-generation/paid-advertising/paid-social-media-advertising-services/",
+    "status": 200,
+    "bytes": 9202
+  },
+  {
+    "path": "/services/demand-generation/paid-advertising/ppc-management-services/",
+    "status": 200,
+    "bytes": 9046
+  },
+  {
+    "path": "/services/demand-generation/social-media-marketing-services/",
+    "status": 200,
+    "bytes": 9289
+  },
+  {
+    "path": "/services/demand-generation/webinars-support-service/",
+    "status": 200,
+    "bytes": 8905
+  },
+  {
+    "path": "/services/influencer-marketing-services/",
+    "status": 200,
+    "bytes": 8784
+  },
+  {
+    "path": "/services/lead-generation/",
+    "status": 200,
+    "bytes": 23263
+  },
+  {
+    "path": "/services/lead-generation/abm-marketing/",
+    "status": 200,
+    "bytes": 8765
+  },
+  {
+    "path": "/services/lead-generation/business-development-management/",
+    "status": 200,
+    "bytes": 9017
+  },
+  {
+    "path": "/services/lead-generation/call-script-development-management/",
+    "status": 200,
+    "bytes": 8580
+  },
+  {
+    "path": "/services/lead-generation/campaign-launching-management/",
+    "status": 200,
+    "bytes": 8991
+  },
+  {
+    "path": "/services/lead-generation/cold-calling-solutions/",
+    "status": 200,
+    "bytes": 9349
+  },
+  {
+    "path": "/services/lead-generation/cold-email-outreach-services/",
+    "status": 200,
+    "bytes": 8939
+  },
+  {
+    "path": "/services/lead-generation/cold-facebook-engagement/",
+    "status": 200,
+    "bytes": 8944
+  },
+  {
+    "path": "/services/lead-generation/cold-linkedin-outreach/",
+    "status": 200,
+    "bytes": 9239
+  },
+  {
+    "path": "/services/lead-generation/cold-whatsapp-engagement/",
+    "status": 200,
+    "bytes": 9093
+  },
+  {
+    "path": "/services/lead-generation/customer-development-management/",
+    "status": 200,
+    "bytes": 9536
+  },
+  {
+    "path": "/services/lead-generation/database-collecting-services/",
+    "status": 200,
+    "bytes": 8987
+  },
+  {
+    "path": "/services/lead-generation/leads-nurturing-services/",
+    "status": 200,
+    "bytes": 8930
+  },
+  {
+    "path": "/services/lead-generation/linkedin-optimization/",
+    "status": 200,
+    "bytes": 8699
+  },
+  {
+    "path": "/services/lead-generation/sequence-preparation-service/",
+    "status": 200,
+    "bytes": 8919
+  },
+  {
+    "path": "/services/marketing-automation/",
+    "status": 200,
+    "bytes": 7464
+  },
+  {
+    "path": "/services/marketing-automation/customer-relationship-management-crm-setup/",
+    "status": 200,
+    "bytes": 8877
+  },
+  {
+    "path": "/services/marketing-automation/dashboard-creation-services/",
+    "status": 200,
+    "bytes": 8727
+  },
+  {
+    "path": "/services/marketing-automation/omnichannel-system-development-services/",
+    "status": 200,
+    "bytes": 9127
+  },
+  {
+    "path": "/privacy/",
+    "error": "HTTP Error 404: Not Found"
+  }
+]

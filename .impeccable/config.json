@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "lato",
+        "files": [
+          "services/gtm-workspace/index.html"
+        ],
+        "createdAt": "2026-12-15T17:28:55.453Z",
+        "reason": "Existing Ligeniqo typeface defined in styles.css. Scope moved with the GTM Workspace page."
+      }
+    ]
+  }
+}

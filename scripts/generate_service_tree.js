@@ -125,7 +125,6 @@ function renderPage({ pathname, title, description, h1, paragraphs, images, rela
       <a href="/">Home</a>
       <a href="/services/" class="is-active">Services</a>
       <a href="/#about">About</a>
-      <a href="/#pricing">Pricing</a>
       <a href="/#blog">Blog</a>
       <a href="/#faq">FAQ</a>
       <a href="/#contact">Contact Us</a>
@@ -190,7 +189,6 @@ ${socialMarkup}
       <div class="footer__col">
         <h3>Company</h3>
         <a href="/#about">About us</a>
-        <a href="/#pricing">Pricing</a>
         <a href="/#faq">FAQ's</a>
       </div>
       <div class="footer__col">
@@ -292,6 +290,11 @@ async function crawl() {
           : `${new URL(link.href).pathname}/`,
       }));
 
+    // Preserve the reviewed local pages; import only missing routes.
+    if (fs.existsSync(outPath)) {
+      console.log(`Kept existing page: ${path.relative(ROOT, outPath)}`);
+      continue;
+    }
     fs.writeFileSync(
       outPath,
       renderPage({

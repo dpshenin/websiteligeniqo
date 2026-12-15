@@ -1,0 +1,58 @@
+{
+  "basePrompt": "Use case: stylized-concept. Asset: a standalone editorial collage illustration for a Ligeniqo B2B conference representation landing page. Match a refined analog cut-paper business collage aesthetic: meticulous 19th-century black-and-white copperplate engravings and halftone photographic cutouts, aged ivory/ochre paper maps and index cards, torn cobalt ultramarine paper circles (#0b0aa3), small lavender paper scraps, restrained bright cyan accent (#02d2fe), occasional tiny mustard paper fragments, slightly irregular hand-cut edges and fine paper grain. Sophisticated, tactile, surreal editorial composition; not cartoon, not 3D, not glossy stock imagery. Use a genuine transparent background around the whole centered collage, preserving the colored paper shapes as elements. Isolated complete silhouette with 7 percent clear margin on all sides, square aspect. Intricate objects, strong unified visual hierarchy, one main focal subject. No words, letters, numbers, headings, captions, logos, watermark, UI panels, readable maps or labels, or modern screen interfaces. Do not make a page or a contact sheet. This is ONE coherent image. Keep palette, engraving density, scale, cutout treatment, and shadow treatment coherent across the series. No human faces. Fingers anatomically plausible. Subject-specific brief: ",
+  "items": [
+    {
+      "id": "01-hero-presence",
+      "subject": "A commanding collage about being present at an international business conference: an elegant large engraved vintage architectural auditorium facade, two grayscale hands shaking in the foreground, a folded antique world map behind them, a small paper airplane traveling along an arcing drawn line, one large ultramarine circle framing the architecture and handshake. Rich but legible at hero size. The collage fills most of the canvas with no text.",
+      "path": "/Users/dpshenin/.codex/generated_images/01a1456e-5406-7753-a6ef-bc37853b8de7/exec-b2d4590b-d57e-402e-beae-482c04cc694a.png"
+    },
+    {
+      "id": "02-market-opportunity",
+      "subject": "An antique city street map cut into a large paper circle with an engraved magnifying glass focusing on an architectural building; a grayscale hand holding the magnifying glass entering from lower right, tiny simplified blank business contact cards and a compass needle, cobalt circular backdrop and cyan patterned paper crescent. Metaphor: finding the right people in a new market.",
+      "path": "/Users/dpshenin/.codex/generated_images/01a1456e-5406-7753-a6ef-bc37853b8de7/exec-11d4d90b-ff06-4a2c-b1e5-a45dffd5c807.png"
+    },
+    {
+      "id": "03-event-preparation",
+      "subject": "An open vintage wooden index-card drawer full of unmarked cream contact cards and a folded map; a grayscale hand writing with a fountain pen onto a blank event agenda; two small engraved brass gears behind the drawer and cobalt torn-paper circle. Metaphor: research, positioning and planning meetings before the conference.",
+      "path": "/Users/dpshenin/.codex/generated_images/01a1456e-5406-7753-a6ef-bc37853b8de7/exec-abfac6bb-d7d5-4b91-9626-ddefd9299802.png"
+    },
+    {
+      "id": "04-on-site-meetings",
+      "subject": "Two grayscale engraved hands shaking in the foreground, an engraved old-fashioned conference microphone on a small stand and a blank paper visitor badge hanging from a ribbon behind them. Fine architectural silhouettes of a conference hall; cobalt circle, cyan paper accent and lavender torn-paper strip. Metaphor: company representation and meaningful in-person meetings.",
+      "path": "/Users/dpshenin/.codex/generated_images/01a1456e-5406-7753-a6ef-bc37853b8de7/exec-53b494e0-2d9d-4699-a90f-adc81c7518e0.png"
+    },
+    {
+      "id": "05-post-event-followup",
+      "subject": "A beautiful vintage black metal typewriter with a blank cream letter emerging; an engraved hand inserting a blank business contact card, cream envelope flying outward, small brass clock mechanism, cobalt paper disk and lavender torn paper. Metaphor: personalized follow-up and orderly contact handoff after the event.",
+      "path": "/Users/dpshenin/.codex/generated_images/01a1456e-5406-7753-a6ef-bc37853b8de7/exec-7a052864-6106-4a45-b11f-4fc81e288574.png"
+    },
+    {
+      "id": "06-represent-company",
+      "subject": "An antique leather travel suitcase with a folded map and blank company dossier peeking out; a large engraved globe and a grayscale hand presenting a blank calling card. Cobalt circle and small cyan paper route line. Metaphor: a trusted representative travels on behalf of a company.",
+      "path": "/Users/dpshenin/.codex/generated_images/01a1456e-5406-7753-a6ef-bc37853b8de7/exec-9aa1e34b-dd70-494b-b398-a8f782481aae.png"
+    },
+    {
+      "id": "07-extend-team",
+      "subject": "An elegant collage of three grayscale hands from different edges bringing together blank paper contact cards and a small engraved pocket watch at a shared table, with two interlocking brass gears. Underlying cobalt paper circle and cream ledger scraps. Metaphor: extending the client team, coordinated introductions, shared effort. Hands must not form a handshake and avoid crowded tangled fingers.",
+      "path": "/Users/dpshenin/.codex/generated_images/01a1456e-5406-7753-a6ef-bc37853b8de7/exec-e01454d9-d478-47de-86ea-e93b24272f04.png"
+    },
+    {
+      "id": "08-activate-contacts",
+      "subject": "An ornate antique metal cash register paired with an organized fan of blank cream contact cards and an open envelope; a long blank paper receipt curls gently forward, small engraved gears and cobalt torn-paper circle with lavender and cyan scraps. Metaphor: turning overlooked event contacts into an organized commercial follow-up workflow. No amounts, money, symbols, letters or numerical guarantees.",
+      "path": "/Users/dpshenin/.codex/generated_images/01a1456e-5406-7753-a6ef-bc37853b8de7/exec-33ed9c26-b979-413d-8a35-bed01e417f2a.png"
+    },
+    {
+      "id": "09-event-deliverables",
+      "subject": "An open cream paper dossier with neatly stacked blank business contact cards, clipped notes, a folded city map, a large engraved fountain pen and a paperclip. An engraved hand places the final sheet into the dossier; cobalt circle with mustard and lavender torn paper. Metaphor: a concrete useful event playbook and handover, context behind each contact.",
+      "path": "/Users/dpshenin/.codex/generated_images/01a1456e-5406-7753-a6ef-bc37853b8de7/exec-45ecedac-87c8-447c-b4c1-3f9956a33e1e.png"
+    },
+    {
+      "id": "10-plan-next-event",
+      "subject": "A vintage rotary telephone beside a blank open desk calendar and folded travel invitation; an engraved grayscale hand holding a fountain pen poised over blank paper; a small compass and paper airplane; cobalt circle and restrained cyan and lavender paper accents. Metaphor: start a conversation and plan the next conference together.",
+      "path": "/Users/dpshenin/.codex/generated_images/01a1456e-5406-7753-a6ef-bc37853b8de7/exec-99d0662a-9d02-4b07-872d-d05371408806.png"
+    }
+  ],
+  "tool": "Built-in image_gen",
+  "transparentBackground": true,
+  "reference": "User supplied collage reference, 2026-11-01"
+}

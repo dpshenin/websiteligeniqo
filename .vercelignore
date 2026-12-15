@@ -1,0 +1,9 @@
+.backup-before-sync-*/
+.playwright-cli/
+.gstack/
+.site-build/
+dist/
+output/
+node_modules/
+.git/
+.env*

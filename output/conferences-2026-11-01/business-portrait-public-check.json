@@ -1,0 +1,17 @@
+[
+  {
+    "path": "/",
+    "status": "200",
+    "ok": true
+  },
+  {
+    "path": "/assets/leadership-dmitrii-business.webp",
+    "status": "200",
+    "ok": true
+  },
+  {
+    "path": "/assets/leadership-anastasia-business.webp",
+    "status": "200",
+    "ok": true
+  }
+]

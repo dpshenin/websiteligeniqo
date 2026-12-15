@@ -1,0 +1,62 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "bytes": 20924,
+    "type": "text/html; charset=utf-8"
+  },
+  {
+    "path": "/styles.css?v=20261101",
+    "status": 200,
+    "bytes": 17669,
+    "type": "text/css; charset=utf-8"
+  },
+  {
+    "path": "/script.js?v=20261101",
+    "status": 200,
+    "bytes": 2044,
+    "type": "application/javascript; charset=utf-8"
+  },
+  {
+    "path": "/robots.txt",
+    "status": 200,
+    "bytes": 71,
+    "type": "text/plain; charset=utf-8"
+  },
+  {
+    "path": "/sitemap.xml",
+    "status": 200,
+    "bytes": 157,
+    "type": "application/xml"
+  },
+  {
+    "path": "/llms.txt",
+    "status": 200,
+    "bytes": 476,
+    "type": "text/plain; charset=utf-8"
+  },
+  {
+    "path": "/assets/conference-auditorium.png",
+    "status": 200,
+    "bytes": 1868534,
+    "type": "image/png"
+  },
+  {
+    "path": "/assets/leadership-dmitrii.jpg",
+    "status": 200,
+    "bytes": 64653,
+    "type": "image/jpeg"
+  },
+  {
+    "path": "/assets/leadership-anastasia.jpg",
+    "status": 200,
+    "bytes": 113923,
+    "type": "image/jpeg"
+  },
+  {
+    "path": "/assets/logo-ligeniqo-blue.svg",
+    "status": 200,
+    "bytes": 4931,
+    "type": "image/svg+xml"
+  }
+]

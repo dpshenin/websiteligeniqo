@@ -1,0 +1,650 @@
+- generic [ref=e2]:
+  - navigation [ref=e3]:
+    - generic [ref=e5]:
+      - link [ref=e7] [cursor=pointer]:
+        - /url: /
+        - img "Jobbyo" [ref=e8]
+      - generic [ref=e9]:
+        - link "Find a Job" [ref=e11] [cursor=pointer]:
+          - /url: https://app.jobbyo.ai/login
+        - button "Features" [ref=e13] [cursor=pointer]
+        - link "Pricing" [ref=e18] [cursor=pointer]:
+          - /url: /pricing
+        - link "Results" [ref=e20] [cursor=pointer]:
+          - /url: /results
+        - link "Blog" [ref=e22] [cursor=pointer]:
+          - /url: /blog
+      - generic [ref=e23]:
+        - link "Sign in" [ref=e24] [cursor=pointer]:
+          - /url: https://app.jobbyo.ai/login
+        - link "Get started free" [ref=e25] [cursor=pointer]:
+          - /url: https://app.jobbyo.ai/login
+  - main [ref=e29]:
+    - generic [ref=e30]:
+      - generic [ref=e31]:
+        - generic [ref=e32]:
+          - generic [ref=e33]:
+            - paragraph [ref=e34]:
+              - generic [ref=e36]: 4x your callbacks
+            - heading "Accelerate your job hunt without the manual grind" [level=1] [ref=e37]
+            - paragraph [ref=e38]: Jobbyo places your application at the top of the recruiter pile. Guaranteeing more interviews in less time.
+            - generic [ref=e39]:
+              - button "Land your next interview in 30 days" [ref=e40] [cursor=pointer]
+              - generic [ref=e44]:
+                - generic [ref=e45]: Done-for-you
+                - generic [ref=e49]: Human team behind your search
+                - generic [ref=e53]: 30-day money-back guarantee
+          - generic [ref=e57]:
+            - paragraph [ref=e60]: Where our members got interviews
+            - generic [ref=e64]:
+              - generic [ref=e65]:
+                - generic [ref=e66]:
+                  - img "OpenAI logo" [ref=e68]
+                  - generic [ref=e69]: OpenAI
+                - generic [ref=e70]:
+                  - img "Notion logo" [ref=e72]
+                  - generic [ref=e73]: Notion
+                - generic [ref=e74]:
+                  - img "Databricks logo" [ref=e76]
+                  - generic [ref=e77]: Databricks
+                - generic [ref=e78]:
+                  - img "Atlassian logo" [ref=e80]
+                  - generic [ref=e81]: Atlassian
+                - generic [ref=e82]:
+                  - img "Target logo" [ref=e84]
+                  - generic [ref=e85]: Target
+                - generic [ref=e86]:
+                  - img "Wells Fargo logo" [ref=e88]
+                  - generic [ref=e89]: Wells Fargo
+                - generic [ref=e90]:
+                  - img "DoorDash logo" [ref=e92]
+                  - generic [ref=e93]: DoorDash
+                - generic [ref=e94]:
+                  - img "Palantir logo" [ref=e96]
+                  - generic [ref=e97]: Palantir
+                - generic [ref=e98]:
+                  - img "Morgan Stanley logo" [ref=e100]
+                  - generic [ref=e101]: Morgan Stanley
+                - generic [ref=e102]:
+                  - img "U.S. Bank logo" [ref=e104]
+                  - generic [ref=e105]: U.S. Bank
+                - generic [ref=e106]:
+                  - img "Macy's logo" [ref=e108]
+                  - generic [ref=e109]: Macy's
+                - generic [ref=e110]:
+                  - img "StockX logo" [ref=e112]
+                  - generic [ref=e113]: StockX
+                - generic [ref=e114]:
+                  - img "Cleveland Clinic Health System logo" [ref=e116]
+                  - generic [ref=e117]: Cleveland Clinic
+                - generic [ref=e118]:
+                  - generic [aria-hidden] [ref=e120]: SS
+                  - generic [ref=e121]: State Street
+                - generic [ref=e122]:
+                  - img "CDW logo" [ref=e124]
+                  - generic [ref=e125]: CDW
+                - generic [ref=e126]:
+                  - img "Automattic logo" [ref=e128]
+                  - generic [ref=e129]: Automattic
+              - generic [aria-hidden] [ref=e130]:
+                - generic [ref=e131]: OpenAI
+                - generic [ref=e135]: Notion
+                - generic [ref=e139]: Databricks
+                - generic [ref=e143]: Atlassian
+                - generic [ref=e147]: Target
+                - generic [ref=e151]: Wells Fargo
+                - generic [ref=e155]: DoorDash
+                - generic [ref=e159]: Palantir
+                - generic [ref=e163]: Morgan Stanley
+                - generic [ref=e167]: U.S. Bank
+                - generic [ref=e171]: Macy's
+                - generic [ref=e175]: StockX
+                - generic [ref=e179]: Cleveland Clinic
+                - generic [ref=e183]:
+                  - generic [aria-hidden] [ref=e185]: SS
+                  - generic [ref=e186]: State Street
+                - generic [ref=e187]: CDW
+                - generic [ref=e191]: Automattic
+        - generic [ref=e197]:
+          - heading "Your next career move shouldn't depend on how many hours you have to spend job hunting." [level=2] [ref=e198]
+          - paragraph [ref=e199]: 1 hour per application
+          - generic [ref=e200]:
+            - generic [ref=e201]:
+              - generic [ref=e202]:
+                - paragraph [ref=e203]: By hand
+                - paragraph [ref=e204]: Week 1
+              - img [aria-hidden] [ref=e205]:
+                - generic [ref=e206]: MON
+                - generic [ref=e207]: TUE
+                - generic [ref=e208]: WED
+                - generic [ref=e209]: THU
+                - generic [ref=e210]: FRI
+                - generic [ref=e211]: SAT
+                - generic [ref=e212]: SUN
+                - generic [ref=e213]: 8a
+                - generic [ref=e215]: 10a
+                - generic [ref=e217]: 12p
+                - generic [ref=e219]: 2p
+                - generic [ref=e221]: 4p
+                - generic [ref=e223]: 6p
+                - generic [ref=e225]: 8p
+                - generic [ref=e227]: 10p
+                - generic [ref=e234]:
+                  - generic [ref=e236]: Apply
+                  - generic [ref=e238]: Apply
+                  - generic [ref=e240]: Apply
+                  - generic [ref=e242]: Apply
+                  - generic [ref=e244]: Apply
+                  - generic [ref=e246]: Apply
+                  - generic [ref=e248]: Apply
+              - generic [ref=e249]:
+                - generic [ref=e250]:
+                  - paragraph [ref=e251]: 0h
+                  - paragraph [ref=e252]: Your hours
+                - generic [ref=e253]:
+                  - paragraph [ref=e254]: "0"
+                  - paragraph [ref=e255]: Applications
+                - generic [ref=e256]:
+                  - paragraph [ref=e257]: "0"
+                  - paragraph [ref=e258]: Interviews
+            - generic [ref=e259]:
+              - generic [ref=e260]:
+                - paragraph [ref=e261]: With Jobbyo
+                - paragraph [ref=e262]: Week 1
+              - img [aria-hidden] [ref=e263]:
+                - generic [ref=e264]: MON
+                - generic [ref=e265]: TUE
+                - generic [ref=e266]: WED
+                - generic [ref=e267]: THU
+                - generic [ref=e268]: FRI
+                - generic [ref=e269]: SAT
+                - generic [ref=e270]: SUN
+                - generic [ref=e271]: 8a
+                - generic [ref=e273]: 10a
+                - generic [ref=e275]: 12p
+                - generic [ref=e277]: 2p
+                - generic [ref=e279]: 4p
+                - generic [ref=e281]: 6p
+                - generic [ref=e283]: 8p
+                - generic [ref=e285]: 10p
+                - generic [ref=e292]:
+                  - generic [ref=e301]: Interview
+                  - generic [ref=e303]: Interview
+              - generic [ref=e304]:
+                - generic [ref=e305]:
+                  - paragraph [ref=e306]: 0m
+                  - paragraph [ref=e307]: Your hours
+                - generic [ref=e308]:
+                  - paragraph [ref=e309]: "0"
+                  - paragraph [ref=e310]: Applications
+                - generic [ref=e311]:
+                  - paragraph [ref=e312]: "0"
+                  - paragraph [ref=e313]: Interviews
+          - paragraph [ref=e314]: Jobbyo breaks the loop. You focus on the interview.
+        - generic [ref=e316]:
+          - generic [ref=e317]:
+            - paragraph [ref=e318]: How it works
+            - heading "Everything moves around one outcome." [level=2] [ref=e319]
+            - paragraph [ref=e320]: AI does the heavy lifting. Real people review, write and coach, so every step is done right.
+          - generic [ref=e321]:
+            - generic [ref=e322]:
+              - paragraph [ref=e323]: Job sources
+              - list [ref=e324]:
+                - listitem [ref=e325]:
+                  - generic [aria-hidden] [ref=e326]: W
+                  - text: Workday
+                - listitem [ref=e327]:
+                  - generic [aria-hidden] [ref=e328]: G
+                  - text: Greenhouse
+                - listitem [ref=e329]:
+                  - generic [aria-hidden] [ref=e330]: L
+                  - text: Lever
+                - listitem [ref=e331]:
+                  - generic [aria-hidden] [ref=e332]: i
+                  - text: iCIMS
+                - listitem [ref=e333]:
+                  - generic [aria-hidden] [ref=e334]: A
+                  - text: Ashby
+                - listitem [ref=e335]:
+                  - generic [aria-hidden] [ref=e336]: S
+                  - text: SmartRecruiters
+                - listitem [ref=e337]:
+                  - generic [aria-hidden] [ref=e338]: B
+                  - text: BambooHR
+                - listitem [ref=e339]:
+                  - generic [aria-hidden] [ref=e340]: P
+                  - text: Personio
+              - paragraph [ref=e341]: and thousands of career pages
+            - generic [ref=e361]:
+              - generic [ref=e362]:
+                - paragraph [ref=e363]: Jobbyo
+                - paragraph [ref=e364]: Running
+              - list [ref=e366]:
+                - listitem [ref=e367]:
+                  - generic [ref=e371]:
+                    - paragraph [ref=e372]:
+                      - generic [ref=e373]: AI crawls the web for jobs
+                      - generic [ref=e374]: AI
+                    - paragraph [ref=e375]: 4M+ active jobs in our library
+                - listitem [ref=e377]:
+                  - generic [ref=e381]:
+                    - paragraph [ref=e382]:
+                      - generic [ref=e383]: The best job match
+                      - generic [ref=e384]: AI + human
+                    - paragraph [ref=e385]: Only the roles worth your time reach you
+                - listitem [ref=e387]:
+                  - generic [ref=e391]:
+                    - paragraph [ref=e392]:
+                      - generic [ref=e393]: AI applies for you
+                      - generic [ref=e394]: Human reviewed
+                    - paragraph [ref=e395]: People review and write your resumes and cover letters
+                - listitem [ref=e397]:
+                  - generic [ref=e401]:
+                    - paragraph [ref=e402]:
+                      - generic [ref=e403]: 1:1 career coaching
+                      - generic [ref=e404]: Human
+                    - paragraph [ref=e405]: Calls with your own career coach
+              - paragraph [ref=e407]: Jobs · Matches · Resumes · Cover letters · Calls
+            - generic [ref=e412]:
+              - paragraph [ref=e413]: Results
+              - list [ref=e414]:
+                - listitem [ref=e415]:
+                  - paragraph [ref=e419]: Interviews
+                  - paragraph [ref=e420]: With real hiring teams
+              - link "See member results" [ref=e421] [cursor=pointer]:
+                - /url: /results
+        - generic [ref=e425]:
+          - generic [ref=e426]:
+            - paragraph [ref=e427]: Jobbyo is the friend you never had
+            - heading "Everything a headhunter does. At a fraction of the cost." [level=2] [ref=e428]
+            - paragraph [ref=e429]: Jobbyo combines AI automation with real human oversight. You get the scale of technology and the care of a personal service.
+          - generic [ref=e430]:
+            - generic [ref=e431]:
+              - paragraph [ref=e432]: "01"
+              - heading "Job Search on Autopilot" [level=3] [ref=e433]
+              - paragraph [ref=e434]: Stop wasting hours scrolling job boards. Wake up to a curated list of top-tier roles that fit your salary and remote preferences — ready for your quick nod.
+              - generic [ref=e435]:
+                - generic [ref=e436]:
+                  - generic [ref=e437]: New matches
+                  - generic [ref=e438]: today at 9:00am
+                - generic [ref=e439]:
+                  - generic [ref=e440]:
+                    - generic [ref=e441]:
+                      - paragraph [ref=e442]: Senior Product Designer
+                      - paragraph [ref=e443]: Stripe · Remote · $140-180k
+                    - generic [ref=e444]: 96%
+                  - generic [ref=e445]:
+                    - generic [ref=e446]:
+                      - paragraph [ref=e447]: Lead UX Engineer
+                      - paragraph [ref=e448]: Vercel · Remote · $150-200k
+                    - generic [ref=e449]: 93%
+                  - generic [ref=e450]:
+                    - generic [ref=e451]:
+                      - paragraph [ref=e452]: Staff Frontend Engineer
+                      - paragraph [ref=e453]: Linear · Remote · $160-210k
+                    - generic [ref=e454]: 91%
+            - generic [ref=e455]:
+              - paragraph [ref=e456]: "02"
+              - heading "Tailored Applications" [level=3] [ref=e457]
+              - paragraph [ref=e458]: Skyrocket your callback rate. Get fully personalized, high-converting applications submitted for you — bypassing ATS filters and catching the recruiter's eye.
+              - generic [ref=e459]:
+                - generic [ref=e460]:
+                  - generic [ref=e461]: Application ready
+                  - generic [ref=e462]: just now
+                - generic [ref=e463]:
+                  - generic [ref=e464]: Resume tailored to role
+                  - generic [ref=e468]: Cover letter written
+                  - generic [ref=e472]: Screening questions answered
+                  - generic [ref=e476]: ATS-optimized format
+                - generic [ref=e480]:
+                  - generic [ref=e481]: Confidence score
+                  - generic [ref=e482]: 87%
+            - generic [ref=e483]:
+              - paragraph [ref=e484]: "03"
+              - heading "You Review & Approve" [level=3] [ref=e485]
+              - paragraph [ref=e486]: Complete control with zero stress. Protect your professional reputation by approving every application with a single tap before it goes out.
+              - generic [ref=e487]:
+                - generic [ref=e489]:
+                  - generic [ref=e490]:
+                    - paragraph [ref=e491]: AI Engineer 93%
+                    - paragraph [ref=e492]: TEGNA Inc.
+                  - generic [ref=e493]:
+                    - button "👍" [ref=e494] [cursor=pointer]
+                    - button "👎" [ref=e495] [cursor=pointer]
+                - generic [ref=e497]:
+                  - generic [ref=e498]:
+                    - paragraph [ref=e499]: Senior ML Eng 91%
+                    - paragraph [ref=e500]: SmartAsset
+                  - generic [ref=e501]:
+                    - button "👍" [ref=e502] [cursor=pointer]
+                    - button "👎" [ref=e503] [cursor=pointer]
+                - generic [ref=e505]:
+                  - generic [ref=e506]:
+                    - paragraph [ref=e507]: Data Scientist 87%
+                    - paragraph [ref=e508]: Lemonade
+                  - generic [ref=e509]:
+                    - button "👍" [ref=e510] [cursor=pointer]
+                    - button "👎" [ref=e511] [cursor=pointer]
+            - generic [ref=e512]:
+              - paragraph [ref=e513]: "04"
+              - heading "AI Learns From You" [level=3] [ref=e514]
+              - paragraph [ref=e515]: An application process that gets easier every day. The more you use Jobbyo, the more precisely it mirrors your voice, career ambitions, and non-negotiables.
+              - generic [ref=e516]:
+                - paragraph [ref=e517]: Learning from your feedback
+                - generic [ref=e518]:
+                  - generic [ref=e520]:
+                    - generic [ref=e521]: Tone accuracy
+                    - generic [ref=e522]: 94%
+                  - generic [ref=e526]:
+                    - generic [ref=e527]: Role relevance
+                    - generic [ref=e528]: 91%
+                  - generic [ref=e532]:
+                    - generic [ref=e533]: Cover letter quality
+                    - generic [ref=e534]: 88%
+                - paragraph [ref=e537]: Based on 47 feedback signals
+            - generic [ref=e538]:
+              - paragraph [ref=e539]: "05"
+              - generic [ref=e540]:
+                - heading "1:1 Human Support" [level=3] [ref=e541]
+                - generic [ref=e542]: Max
+              - paragraph [ref=e543]: Never navigate a tough job market alone. Get an expert career strategist in your corner to optimize your positioning, hold you accountable, and land interviews faster.
+              - generic [ref=e544]:
+                - generic [ref=e545]:
+                  - generic [ref=e546]: T
+                  - generic [ref=e547]:
+                    - paragraph [ref=e548]: Adnan from Jobbyo
+                    - paragraph [ref=e549]: Your career strategist
+                - generic [ref=e550]:
+                  - generic [ref=e551]: Kickoff call — profile setup
+                  - generic [ref=e555]: Resume reviewed & optimized
+                  - generic [ref=e559]: Monthly strategy check-in
+            - generic [ref=e562]:
+              - paragraph [ref=e563]: "06"
+              - heading "Full Transparency" [level=3] [ref=e564]
+              - paragraph [ref=e565]: Absolute peace of mind. Know precisely how you're being presented to top hiring managers with a clear, open dashboard tracking every application sent on your behalf.
+              - generic [ref=e566]:
+                - paragraph [ref=e567]: Application to Notion — Senior PM
+                - generic [ref=e568]:
+                  - generic [ref=e569]:
+                    - generic [ref=e570]: Resume
+                    - generic [ref=e571]: View changes
+                  - generic [ref=e572]:
+                    - generic [ref=e573]: Cover letter
+                    - generic [ref=e574]: View draft
+          - button "Start sending 30 applications for free" [ref=e576] [cursor=pointer]
+        - generic [ref=e579]:
+          - generic [ref=e580]:
+            - generic [ref=e581]:
+              - paragraph [ref=e582]: Real results from real people
+              - heading "They landed jobs. You're next." [level=2] [ref=e584]
+              - paragraph [ref=e585]: Join thousands who stopped applying into the void and started getting interviews
+            - generic [ref=e586]:
+              - 'link "4.8/5 There''s an AI for That #17 Top Trending #24 Best Apps 2026 View reviews →" [ref=e587] [cursor=pointer]':
+                - /url: https://theresanaiforthat.com/ai/jobbyo/
+                - paragraph [ref=e600]: 4.8/5
+                - paragraph [ref=e601]: There's an AI for That
+                - generic [ref=e602]:
+                  - generic [ref=e603]: "#17 Top Trending"
+                  - generic [ref=e604]: "#24 Best Apps 2026"
+                - generic [ref=e605]: View reviews →
+              - link "4.2/5 Trustpilot View reviews →" [ref=e606] [cursor=pointer]:
+                - /url: https://www.trustpilot.com/review/jobbyo.ai
+                - paragraph [ref=e619]: 4.2/5
+                - paragraph [ref=e620]: Trustpilot
+                - generic [ref=e621]: View reviews →
+          - list [ref=e623]:
+            - listitem [ref=e624]:
+              - paragraph [ref=e636]: “Got laid off in March and was not looking forward to months of job hunting on top of everything else going on. Was interviewing within a week. Found roles I hadn't even seen posted anywhere else, at companies I wouldn't have thought to search for.”
+              - generic [ref=e637]:
+                - generic [ref=e638]: HN
+                - generic [ref=e639]:
+                  - paragraph [ref=e640]: Hannah Novak
+                  - paragraph [ref=e641]: Data Engineer
+            - listitem [ref=e642]:
+              - paragraph [ref=e654]: “0 interviews in 3 months on my own, 8 interviews in 3 weeks after switching. Not sure how the matching is this good.”
+              - generic [ref=e655]:
+                - generic [ref=e656]: JB
+                - generic [ref=e657]:
+                  - paragraph [ref=e658]: James Brooks
+                  - paragraph [ref=e659]: Cloud Architect
+            - listitem [ref=e660]:
+              - paragraph [ref=e672]: “Was sending the same resume everywhere for 4 months straight, 2% response rate, barely any callbacks. After customizing per application that jumped to 28%. Not exaggerating — I actually went back and checked the numbers because I didn't believe it either.”
+              - generic [ref=e673]:
+                - generic [ref=e674]: MY
+                - generic [ref=e675]:
+                  - paragraph [ref=e676]: Michelle Yang
+                  - paragraph [ref=e677]: Solutions Architect
+            - listitem [ref=e678]:
+              - paragraph [ref=e690]: “I used to spend entire evenings tailoring resumes after work, every single night, and it still barely moved the needle. Now it just happens while I sleep. Offer came in after 18 days, which still feels a little unreal.”
+              - generic [ref=e691]:
+                - generic [ref=e692]: KO
+                - generic [ref=e693]:
+                  - paragraph [ref=e694]: Kevin O'Brien
+                  - paragraph [ref=e695]: DevOps Engineer
+            - listitem [ref=e696]:
+              - paragraph [ref=e708]: “Switching industries felt like a long shot. It pulled out the transferable parts of my background well. Three fintech interviews in the first week.”
+              - generic [ref=e709]:
+                - generic [ref=e710]: LB
+                - generic [ref=e711]:
+                  - paragraph [ref=e712]: Laura Bennett
+                  - paragraph [ref=e713]: Finance Analyst
+            - listitem [ref=e714]:
+              - paragraph [ref=e726]: “Was getting mass rejected for months and it was genuinely wearing me down. Then I switched over and started getting callbacks within days — not weeks, days. Accepted an offer by week 3. Wish I hadn't wasted so much time doing it manually first.”
+              - generic [ref=e727]:
+                - generic [ref=e728]: EJ
+                - generic [ref=e729]:
+                  - paragraph [ref=e730]: Emma Johnson
+                  - paragraph [ref=e731]: Frontend Developer
+          - generic [ref=e733]:
+            - button "Start Landing Interviews" [ref=e734] [cursor=pointer]
+            - link "See all results" [ref=e737] [cursor=pointer]:
+              - /url: /results
+            - paragraph [ref=e740]: Free to start • No credit card required
+      - generic [ref=e742]:
+        - generic [ref=e743]:
+          - paragraph [ref=e744]: Simple pricing
+          - heading "Your next job, handled for you" [level=2] [ref=e745]
+          - paragraph [ref=e746]: Most users land their first interview within 2-3 weeks. Every plan starts with a free trial.
+        - generic [ref=e748]:
+          - generic [ref=e749] [cursor=pointer]: Weekly
+          - button "Toggle billing period" [ref=e750] [cursor=pointer]
+          - generic [ref=e752] [cursor=pointer]: Quarterly
+          - generic [ref=e753]: Save up to 34%
+        - generic [ref=e754]:
+          - generic [ref=e755]:
+            - generic [ref=e756]:
+              - paragraph [ref=e757]: Finder
+              - paragraph [ref=e758]: We find your best matches. You apply.
+              - generic [ref=e759]:
+                - generic [ref=e760]: $14
+                - generic [ref=e761]: /week
+              - paragraph [ref=e762]: $182 billed every 3 months
+            - button "Start free trial" [ref=e763] [cursor=pointer]
+            - generic [ref=e764]:
+              - paragraph [ref=e765]: Includes
+              - list [ref=e766]:
+                - listitem [ref=e767]:
+                  - generic [ref=e770]:
+                    - strong [ref=e771]: Up to 10 job discoveries per day
+                    - text: — AI finds matches every morning
+                - listitem [ref=e772]:
+                  - generic [ref=e775]:
+                    - strong [ref=e776]: Cover letter
+                    - text: prepared for each role
+                - listitem [ref=e777]:
+                  - generic [ref=e780]:
+                    - strong [ref=e781]: Resume tailored
+                    - text: per job description
+                - listitem [ref=e782]:
+                  - generic [ref=e785]: Niche + industry-specific boards
+                - listitem [ref=e786]:
+                  - generic [ref=e789]: Weekly progress report
+          - generic [ref=e790]:
+            - generic [ref=e791]:
+              - paragraph [ref=e792]: Applier
+              - paragraph [ref=e793]: We find the roles and send the applications for you.
+              - generic [ref=e794]:
+                - generic [ref=e795]: $21
+                - generic [ref=e796]: /week
+              - paragraph [ref=e797]: $278 billed every 3 months
+            - button "Start free trial" [ref=e798] [cursor=pointer]
+            - generic [ref=e799]:
+              - paragraph [ref=e800]: Everything in Finder, plus
+              - list [ref=e801]:
+                - listitem [ref=e802]:
+                  - generic [ref=e805]:
+                    - strong [ref=e806]: Up to 10 jobs applied per day
+                    - text: — AI finds and applies every morning
+                - listitem [ref=e807]:
+                  - generic [ref=e810]: AI handles applications on your behalf
+                - listitem [ref=e811]:
+                  - generic [ref=e814]: Screening questions answered
+                - listitem [ref=e815]:
+                  - generic [ref=e818]: ATS-optimized format
+                - listitem [ref=e819]:
+                  - generic [ref=e822]: AI learns from your feedback
+          - generic [ref=e823]:
+            - generic [ref=e824]: Recommended
+            - generic [ref=e825]:
+              - generic [ref=e826]:
+                - paragraph [ref=e827]: Executive
+                - generic [ref=e828]: Money-back
+              - paragraph [ref=e831]: A real person checks every application, plus weekly 1:1s.
+              - generic [ref=e832]:
+                - generic [ref=e833]: $39
+                - generic [ref=e834]: /week
+              - paragraph [ref=e835]: $509 billed every 3 months
+            - button "Start free trial" [ref=e836] [cursor=pointer]
+            - paragraph [ref=e838]: Interview within 30 days or your money back.
+            - generic [ref=e839]:
+              - paragraph [ref=e840]: Everything in Applier, plus
+              - list [ref=e841]:
+                - listitem [ref=e842]:
+                  - generic [ref=e845]:
+                    - strong [ref=e846]: Full control
+                    - text: — you review & approve every application
+                - listitem [ref=e847]:
+                  - generic [ref=e850]:
+                    - strong [ref=e851]: Priority apply
+                    - text: — your applications go out first
+                - listitem [ref=e852]:
+                  - generic [ref=e855]:
+                    - strong [ref=e856]: Human reviewing
+                    - text: — real person checks every application
+                - listitem [ref=e857]:
+                  - generic [ref=e860]:
+                    - strong [ref=e861]: Weekly 1:1
+                    - text: with Jobbyo team
+                - listitem [ref=e862]:
+                  - strong [ref=e866]: 30-day interview guarantee
+      - generic [ref=e868]:
+        - generic [ref=e869]:
+          - heading "Ready to accelerate to your next dream role?" [level=2] [ref=e870]
+          - paragraph [ref=e871]: We'd rather be a perfect fit for a few than a mediocre one for many. See where you land.
+        - generic [ref=e872]:
+          - generic [ref=e873]:
+            - heading "This is for you if" [level=3] [ref=e874]
+            - list [ref=e875]:
+              - listitem [ref=e876]: You're employed and job hunting discreetly with maybe 3 hours a week to spare.
+              - listitem [ref=e879]: You were laid off and every week without interviews makes the next one harder.
+              - listitem [ref=e882]: You've sent 40+ applications and gotten fewer than 3 replies.
+              - listitem [ref=e885]: You're switching industries and need someone to translate your background.
+              - listitem [ref=e888]: You're senior enough that the right role isn't posted where you're looking.
+          - generic [ref=e891]:
+            - heading "This is not for you if" [level=3] [ref=e892]
+            - list [ref=e893]:
+              - listitem [ref=e894]: You want one specific job at one specific company. Go network instead, it's cheaper.
+              - listitem [ref=e897]: You have no work history yet. We amplify a track record; we can't invent one.
+              - listitem [ref=e900]: You want a bot to fire off 500 junk applications under your name. We refuse those.
+              - listitem [ref=e903]: You're not actually going to reply to recruiters when they email you.
+      - generic [ref=e907]:
+        - generic [ref=e908]:
+          - paragraph [ref=e909]: FAQ
+          - heading "Questions? Answers." [level=2] [ref=e910]
+          - paragraph [ref=e911]:
+            - text: Still have questions?
+            - link "hello@jobbyo.ai" [ref=e912] [cursor=pointer]:
+              - /url: mailto:hello@jobbyo.ai
+        - generic [ref=e913]:
+          - generic [ref=e914]:
+            - button [ref=e915] [cursor=pointer]:
+              - heading "How is Jobbyo different from other job application tools?" [level=3] [ref=e916]
+            - paragraph [ref=e920]: Most tools blast generic applications. Jobbyo combines AI automation with real human oversight — you review matches, give feedback, and the AI learns your voice. That's why our users get 3x more callbacks.
+          - generic [ref=e921]:
+            - button [ref=e922] [cursor=pointer]:
+              - heading "How long until I get an interview?" [level=3] [ref=e923]
+            - paragraph [ref=e927]: Most users land their first interview within 2–3 weeks. On the Max plan, we guarantee an interview within 30 days or your money back.
+          - generic [ref=e928]:
+            - button [ref=e929] [cursor=pointer]:
+              - heading "Will recruiters know an AI applied for me?" [level=3] [ref=e930]
+            - paragraph [ref=e934]: No. Every application is tailored to the specific role — your resume is customized, the cover letter references the job description, and screening questions are answered in your voice. Recruiters can't tell the difference.
+          - generic [ref=e935]:
+            - button [ref=e936] [cursor=pointer]:
+              - heading "What plans do you offer?" [level=3] [ref=e937]
+            - paragraph [ref=e941]: "Three plans: Starter ($29/week) for automated applications, Premium ($59/week) with smarter matching and full control, and Max ($99/week) which adds a 1:1 kickoff call, dedicated support, and an interview guarantee."
+          - generic [ref=e942]:
+            - button [ref=e943] [cursor=pointer]:
+              - heading "What's the interview guarantee?" [level=3] [ref=e944]
+            - paragraph [ref=e948]: On the Max plan, if you don't land an interview within 30 days, you get a full refund. No questions asked. We're confident because the combination of AI + human support delivers real results.
+          - generic [ref=e949]:
+            - button [ref=e950] [cursor=pointer]:
+              - heading "Can I control which jobs Jobbyo applies to?" [level=3] [ref=e951]
+            - paragraph [ref=e955]: On Premium and Max, absolutely. You review every match and approve or reject before anything is sent. On Starter, Jobbyo handles applications for you based on your profile and preferences.
+          - generic [ref=e956]:
+            - button [ref=e957] [cursor=pointer]:
+              - heading "Do I need to upload my resume?" [level=3] [ref=e958]
+            - paragraph [ref=e962]: Yes, just once. Jobbyo uses it as a base and tailors it for each application — adjusting keywords, reordering sections, and highlighting the most relevant experience for each role.
+          - generic [ref=e963]:
+            - button [ref=e964] [cursor=pointer]:
+              - heading "Where do the job listings come from?" [level=3] [ref=e965]
+            - paragraph [ref=e969]: We source from official company career pages and major job boards. Premium and Max also cover niche, industry-specific boards. Suspicious listings are removed automatically.
+          - generic [ref=e970]:
+            - button [ref=e971] [cursor=pointer]:
+              - heading "Can I cancel anytime?" [level=3] [ref=e972]
+            - paragraph [ref=e976]: Yes. No contracts, no lock-in. All plans are billed weekly (or quarterly at up to 34% off). Cancel with one click whenever you want.
+          - generic [ref=e977]:
+            - button [ref=e978] [cursor=pointer]:
+              - heading "How secure is my data?" [level=3] [ref=e979]
+            - paragraph [ref=e983]: We use encrypted connections, regular security audits, and follow strict privacy standards. Your resume and personal information are never shared with third parties.
+      - generic [ref=e986]:
+        - paragraph [ref=e987]: Human + AI, working together
+        - heading "5 months is too long. Let's fix that." [level=2] [ref=e989]
+        - paragraph [ref=e990]: While you focus on what matters, Jobbyo finds, tailors, and applies — with you in the loop every step of the way.
+        - button "Start your free trial" [ref=e991] [cursor=pointer]
+        - generic [ref=e994]:
+          - generic [ref=e995]: 3-day free trial
+          - generic [ref=e999]: Interview guarantee available
+          - generic [ref=e1003]: Cancel anytime
+  - contentinfo [ref=e1007]:
+    - generic [ref=e1008]:
+      - generic [ref=e1010]:
+        - generic [ref=e1011]:
+          - heading "Features" [level=3] [ref=e1012]
+          - generic [ref=e1013]:
+            - link "Intelligent Job Search" [ref=e1014] [cursor=pointer]:
+              - /url: /features/job-matching
+            - link "Assisted Applications" [ref=e1015] [cursor=pointer]:
+              - /url: /features/assisted-applications
+        - generic [ref=e1016]:
+          - heading "Company" [level=3] [ref=e1017]
+          - generic [ref=e1018]:
+            - link "Pricing" [ref=e1019] [cursor=pointer]:
+              - /url: /pricing
+            - link "Scholarship Program" [ref=e1020] [cursor=pointer]:
+              - /url: /scholarship
+            - link "Contact Us" [ref=e1021] [cursor=pointer]:
+              - /url: /contact-us
+        - generic [ref=e1022]:
+          - heading "Get Started" [level=3] [ref=e1023]
+          - generic [ref=e1024]:
+            - link "Find Jobs" [ref=e1025] [cursor=pointer]:
+              - /url: https://app.jobbyo.ai/login
+            - link "Sign In" [ref=e1026] [cursor=pointer]:
+              - /url: https://app.jobbyo.ai/login
+      - generic [ref=e1028]:
+        - generic [ref=e1029]:
+          - link "Privacy Policy" [ref=e1030] [cursor=pointer]:
+            - /url: /privacy-policy
+          - link "Terms of Service" [ref=e1031] [cursor=pointer]:
+            - /url: /terms-of-service
+        - generic [ref=e1032]: © 2026 Jobbyo Inc. All rights reserved.
