@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/seofactory", "destination": "/api/seofactory" },
+    { "source": "/seofactory/", "destination": "/api/seofactory" }
+  ]
+}
