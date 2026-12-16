@@ -99,7 +99,7 @@ data as deindexation.
 
 ```sh
 node --test tests/seofactory.test.js
-node scripts/seofactory-preview.js > /tmp/seofactory-preview.html
+node scripts/seofactory-preview.js --standalone > /tmp/seofactory-preview.html
 ```
 Fixture uses synthetic Google results, clearly marked DEMO; URLs are the
 published candidate list. Real credentials, storage and property access must
