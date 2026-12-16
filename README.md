@@ -51,3 +51,14 @@ settings. Rotate the dashboard password by changing its hash and redeploying.
 The dashboard queries final Google web-search property totals for 28 days,
 ending four Pacific calendar days before today. Missing data or a failed
 connection is displayed on the relevant project card.
+
+### URL Inspection (draft patch; manual operation only)
+
+Index statistics are separate from the Search Analytics traffic cards. The
+dashboard only reads saved inspection results; opening or reloading it never
+calls the URL Inspection API. See [SEO Factory indexing runbook](docs/seofactory-indexing.md)
+for configuration of the dedicated Convex backend, supported inventory update workflow, LIG-201 acceptance
+criteria, quota and caching semantics, limitations, and preview tests.
+
+Do not merge or deploy this patch before the preview is approved. No cron or
+automatic indexing submission is included.

@@ -1,6 +1,20 @@
 {
   "rewrites": [
-    { "source": "/seofactory", "destination": "/api/seofactory" },
-    { "source": "/seofactory/", "destination": "/api/seofactory" }
-  ]
+    {
+      "source": "/seofactory",
+      "destination": "/api/seofactory"
+    },
+    {
+      "source": "/seofactory/",
+      "destination": "/api/seofactory"
+    }
+  ],
+  "functions": {
+    "api/seofactory.js": {
+      "maxDuration": 30
+    },
+    "api/seofactory-refresh.js": {
+      "maxDuration": 60
+    }
+  }
 }
