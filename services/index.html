@@ -1,273 +1,156 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description"
-    content="Ligeniqo services - Lead Generation, Demand Generation, Marketing Automation, Consultancy and Training, Brand Development, Influencer Marketing." />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Services | Ligeniqo</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=105" />
+  <meta name="description" content="Lead generation, demand generation, CRM automation, consulting, brand development and conference representation for B2B teams." />
+  <meta name="theme-color" content="#0b1959" />
+  <link rel="icon" href="/assets/logo-mark-blue.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/fonts/lato-900.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/lato.css" />
+  <link rel="stylesheet" href="/assets/home/home.css" />
+  <link rel="stylesheet" href="/assets/home/hub.css" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Services | Ligeniqo" />
-  <meta property="og:description" content="Services | Ligeniqo" />
-  <meta property="og:url" content="https://ligeniqo.com/services/" />
   <meta property="og:site_name" content="Ligeniqo" />
+  <meta property="og:title" content="Services | Ligeniqo" />
+  <meta property="og:description" content="Lead generation, demand generation, CRM automation, consulting, brand development and conference representation for B2B teams." />
   <meta name="twitter:card" content="summary" />
+  <script defer src="/assets/home/menu.js"></script>
 
   <link rel="canonical" href="https://ligeniqo.com/services/" />
+  <meta property="og:url" content="https://ligeniqo.com/services/" />
   <script id="ligeniqo-seo" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ligeniqo.com/#organization","name":"Ligeniqo","url":"https://ligeniqo.com/","email":"info@ligeniqo.com","description":"B2B marketing agency combining strategy, lead generation, content, and CRM automation.","logo":{"@type":"ImageObject","url":"https://ligeniqo.com/assets/logo-ligeniqo-blue.svg"}},{"@type":"WebSite","@id":"https://ligeniqo.com/#website","url":"https://ligeniqo.com/","name":"Ligeniqo","publisher":{"@id":"https://ligeniqo.com/#organization"}},{"@type":"WebPage","@id":"https://ligeniqo.com/services/#page","url":"https://ligeniqo.com/services/","name":"Services | Ligeniqo","isPartOf":{"@id":"https://ligeniqo.com/#website"},"inLanguage":"en","breadcrumb":{"@id":"https://ligeniqo.com/services/#breadcrumbs"}},{"@type":"BreadcrumbList","@id":"https://ligeniqo.com/services/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ligeniqo.com/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://ligeniqo.com/services/"}]}]}</script>
 </head>
-
-<body class="information-page">
-  <header class="site-header" data-header>
-    <a class="brand" href="../index.html" aria-label="Ligeniqo home">
-      <img width="1929" height="605" src="../assets/logo-ligeniqo-blue.svg" alt="Ligeniqo" />
-    </a>
-    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">
-      <span></span><span></span>
-    </button>
-    <nav class="site-nav" id="site-nav">
-<a href="../index.html">Home</a>
-<a href="index.html" class="is-active" aria-current="page">Services</a>
-<a href="../about/index.html">About</a>
-<a href="../pricing/index.html">Pricing</a>
-<a href="../faq/index.html">FAQ</a>
-<a href="../index.html#contact">Contact</a>
-</nav>
-    <div class="header-actions">
-      <button class="header-cta" type="button" data-open-modal><span>*</span> Discuss a project</button>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="replay" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.8 7M4 4v6h6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="top">
+    <div class="wrap masthead">
+      <a class="brand" href="/" aria-label="Ligeniqo home"><img src="/assets/logo-ligeniqo-white.svg" alt="" width="1929" height="605" /></a>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="/#cases">Client work</a>
+        <a href="/services/" aria-current="page">Services</a>
+        <a href="/#process">How we work</a>
+        <a href="/#leadership">Team</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
+      <a class="nav-cta" href="/#contact">Discuss a project <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+      <button class="menu" aria-label="Open menu" aria-controls="navigation" aria-expanded="false" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg>
+      </button>
     </div>
   </header>
 
-  <main>
-    <section class="services-hero">
-      <div class="services-hero__content">
-        <p class="eyebrow">What we do</p>
+  <main id="main">
+    <section class="hub-intro">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Services</span></nav>
         <h1>B2B sales and marketing services</h1>
-        <p class="services-hero__sub">Choose a single project or ask us to run an ongoing campaign with your team.</p>
+        <p>Choose a single project or ask us to run an ongoing campaign with your team.</p>
+        <a class="button" href="/#contact">Discuss a project <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
       </div>
     </section>
 
-    <section class="section services services--reference" id="services">
-      <div class="services__shell">
-        <span class="services__ornament services__ornament--tl" aria-hidden="true"></span>
-        <span class="services__ornament services__ornament--br" aria-hidden="true"></span>
-
-        <div class="section__heading section__heading--center services__heading">
-          <h2>Outreach, content and sales operations</h2>
-        </div>
-
-        <div class="services__grid">
-
-          <!-- Lead Generation -->
-          <a href="lead-generation/index.html" class="service-card service-card--lead">
-            <div class="service-card__head">
-              <span class="service-card__mark service-card__mark--lead" aria-hidden="true"></span>
-              <h3>Lead Generation</h3>
-            </div>
-            <p>We identify target companies, contact their buyers and book meetings for your sales team.</p>
-            <div class="service-card__list">
-              <span>Account-Based Marketing (ABM)</span>
-              <span>Cold LinkedIn Outreach</span>
-              <span>Cold Email Outreach Services</span>
-              <span>Cold WhatsApp Engagement</span>
-              <span>Cold Facebook Engagement</span>
-            </div>
-          </a>
-
-          <!-- Demand Generation (Demand Generation) -->
-          <a href="demand-generation/index.html" class="service-card service-card--demand">
-            <div class="service-card__head">
-              <span class="service-card__mark service-card__mark--demand" aria-hidden="true"></span>
-              <h3>Demand Generation</h3>
-            </div>
-            <p>We turn the questions buyers ask into articles, social posts, email campaigns and webinars.</p>
-            <div class="service-card__list service-card__list--two">
-              <span>SMM Management</span>
-              <span>Email Marketing</span>
-              <span>Community Management</span>
-              <span>Webinars Support Service</span>
-              <span>Paid Advertising</span>
-              <span>Chatbots Creation</span>
-            </div>
-          </a>
-
-          <!-- Consultancy and Training -->
-          <a href="consultancy-and-training/index.html" class="service-card service-card--consultancy">
-            <div class="service-card__head">
-              <span class="service-card__mark service-card__mark--consultancy" aria-hidden="true"></span>
-              <h3>Consultancy and Training</h3>
-            </div>
-            <p>Review your market and outreach with a strategist, then practise new approaches with your sales team.</p>
-            <div class="service-card__list">
-              <span>Market Analysis</span>
-              <span>Competitor Analysis Services</span>
-              <span>Strategy Development</span>
-              <span>Audit Services</span>
-              <span>Customer Journey Mapping</span>
-              <span>Training</span>
-            </div>
-          </a>
-
-          <!-- Marketing Automation -->
-          <a href="marketing-automation/index.html" class="service-card service-card--automation">
-            <div class="service-card__head">
-              <span class="service-card__mark service-card__mark--automation" aria-hidden="true"></span>
-              <h3>Marketing Automation</h3>
-            </div>
-            <p>Route enquiries, assign owners and track the follow-up in your CRM.</p>
-            <div class="service-card__list">
-              <span>CRM Setup</span>
-              <span>Dashboard Creation Services</span>
-              <span>Omnichannel System Development</span>
-            </div>
-          </a>
-
-          </div><h2 class="services-support-heading" id="supporting-services">Brand, media &amp; digital support</h2><div class="services__grid">
-          <!-- Brand Development -->
-          <a href="brand-developing/index.html" class="service-card service-card--brand">
-            <div class="service-card__head">
-              <span class="service-card__mark service-card__mark--brand" aria-hidden="true"></span>
-              <h3>Brand Development</h3>
-            </div>
-            <p>Define your message and visual identity, then use them across your website and sales materials.</p>
-            <div class="service-card__list">
-              <span>Search Engine Optimization</span>
-              <span>Website Development</span>
-              <span>Branding</span>
-            </div>
-          </a>
-
-          <!-- Influencer Marketing -->
-          <a href="influencer-marketing-services/index.html" class="service-card service-card--influencer">
-            <div class="service-card__head">
-              <span class="service-card__mark service-card__mark--influencer" aria-hidden="true"></span>
-              <h3>Influencer Marketing</h3>
-              
-            </div>
-            <p>Choose creators your buyers follow and track the results of each collaboration.</p>
-            <div class="service-card__list">
-              <span>Creator outreach</span>
-              <span>Campaign coordination</span>
-              <span>Platform mix planning</span>
-            </div>
-          </a>
-
-<a href="demand-generation/paid-advertising/" class="service-card"><div class="service-card__head"><h3>Paid Advertising</h3></div><p>Test paid search and social ads, then compare spend and cost per conversion.</p><span class="service-card__route">Explore Paid Advertising ↗</span></a><a href="brand-developing/website-development-services/" class="service-card"><div class="service-card__head"><h3>Website Development</h3></div><p>Websites and landing pages that communicate your offer and support conversion.</p><span class="service-card__route">Explore Website Development ↗</span></a>          <!-- Promo panel -->
-          <article class="services__promo">
-            <div class="services__promo-copy">
-              <p class="services__promo-kicker">Let's work together</p>
-              <h3>Which service fits your project?</h3>
-              <p>Tell us about your buyers and the work you need help with.</p>
-              <button class="btn btn--outline" type="button" data-open-modal>Discuss a project</button>
-            </div>
-            <img width="876" height="908" src="../assets/services-rup4.png" alt="Ligeniqo service illustration" />
-          </article>
-
-        </div>
-
-        <h2 class="services-support-heading" id="specialized-services">Specialized GTM services</h2>
-        <div class="services__grid" aria-labelledby="specialized-services">
-          <a href="/services/us-real-estate/" class="service-card">
-            <div class="service-card__head"><h3>US Real Estate</h3></div>
-            <p>Find commercial real estate opportunities through construction permits, property sales and financing records. See example signals and estimate pilot economics.</p>
-            <span class="service-card__route">Explore US Real Estate ↗</span>
-          </a>
-          <a href="/services/gtm-workspace/" class="service-card">
-            <div class="service-card__head"><h3>GTM Workspace</h3></div>
-            <p>Give your AI tools approved company context and set up one workflow your team can run and review. Explore the seven systems and a sample pilot handover.</p>
-            <span class="service-card__route">Explore GTM Workspace ↗</span>
-          </a>
-          <a href="https://conf.ligeniqo.com/" class="service-card">
-            <div class="service-card__head"><h3>Conference Representation</h3></div>
-            <p>We research attendees and book meetings before the event, represent your company on site and follow up with every contact in your CRM.</p>
-            <span class="service-card__route">Explore Conference Representation ↗</span>
-          </a>
-        </div>
+    <section class="wrap split hub-group">
+      <div class="section-head"><h2>Core services</h2><p>Each service can run on its own or as part of one campaign.</p></div>
+      <div class="service-list">
+            <a href="/services/lead-generation/">
+              <h3>Lead generation</h3><p>We agree a buyer profile with your sales team, build the contact list, reach buyers on LinkedIn, email, WhatsApp and phone, and book meetings on your calendar.</p>
+              <svg aria-hidden="true"><use href="#diagonal"/></svg>
+            </a>
+            <a href="/services/demand-generation/">
+              <h3>Demand generation</h3><p>We turn the questions your buyers ask into posts, newsletters, webinars and ads, then track which topics lead to enquiries.</p>
+              <svg aria-hidden="true"><use href="#diagonal"/></svg>
+            </a>
+            <a href="/services/marketing-automation/">
+              <h3>CRM and automation</h3><p>We set up your CRM so each reply is logged, assigned to a sales rep and followed up on time. Your team sees the numbers in one dashboard.</p>
+              <svg aria-hidden="true"><use href="#diagonal"/></svg>
+            </a>
+            <a href="/services/consultancy-and-training/">
+              <h3>Consulting and training</h3><p>We review your market, competitors and current outreach. Then we train your team on the buyer profile, scripts and tests to run next.</p>
+              <svg aria-hidden="true"><use href="#diagonal"/></svg>
+            </a>
+            <a href="/services/brand-developing/">
+              <h3>Brand development</h3><p>We define your message and visual identity, then apply them to your website, landing pages and search.</p>
+              <svg aria-hidden="true"><use href="#diagonal"/></svg>
+            </a>
       </div>
     </section>
-
-    <section class="section services-cta">
-      <div class="services-cta__inner">
-        <h2>Need a tailored solution?</h2>
-        <p>We can refine the strategy, channels, and execution plan for your specific market.</p>
-        <button class="btn btn--primary" type="button" data-open-modal>Discuss a project</button>
+    <section class="wrap split hub-group">
+      <div class="section-head"><h2>Specialised services</h2><p>Focused programmes for a specific market, event or channel.</p></div>
+      <div class="service-list">
+            <a href="https://conf.ligeniqo.com/">
+              <h3>Conference representation</h3><p>We research attendees and book meetings before the event, represent your company on site and follow up with every contact.</p>
+              <svg aria-hidden="true"><use href="#diagonal"/></svg>
+            </a>
+            <a href="/services/us-real-estate/">
+              <h3>US commercial real estate</h3><p>Find opportunities through construction permits, property sales and financing records.</p>
+              <svg aria-hidden="true"><use href="#diagonal"/></svg>
+            </a>
+            <a href="/services/gtm-workspace/">
+              <h3>GTM Workspace</h3><p>Give your AI tools approved company context and set up one workflow your team can run and review.</p>
+              <svg aria-hidden="true"><use href="#diagonal"/></svg>
+            </a>
+            <a href="/services/influencer-marketing-services/">
+              <h3>Creator partnerships</h3><p>Identify creators your buyers follow, agree on the content and track the response to each publication.</p>
+              <svg aria-hidden="true"><use href="#diagonal"/></svg>
+            </a>
+            <a href="/services/copywriting/">
+              <h3>Copywriting</h3><p>Write the website, outreach and sales copy that explains your offer in your buyers’ words.</p>
+              <svg aria-hidden="true"><use href="#diagonal"/></svg>
+            </a>
+      </div>
+    </section>
+    <section class="wrap hub-cases" aria-labelledby="hub-cases-title">
+      <h2 id="hub-cases-title">Client work</h2>
+      <div class="more-work">
+        <a href="/cases/statum-capital/">
+          <h3>Statum Capital <svg aria-hidden="true"><use href="#diagonal"/></svg></h3>
+          <p>Statum Capital booked 170+ meetings in 8 months with wealth advisors and institutional contacts across the Middle East, North Africa and South Asia.</p>
+        </a>
+        <a href="/cases/organic-mix/">
+          <h3>Organic Mix <svg aria-hidden="true"><use href="#diagonal"/></svg></h3>
+          <p>In May and June 2026, the founder’s LinkedIn posts reached 4,325 members and recorded 302 engagements.</p>
+        </a>
+        <a href="/cases/kilde/">
+          <h3>KILDE <svg aria-hidden="true"><use href="#diagonal"/></svg></h3>
+          <p>KILDE wanted to reach investors across South Asia and Singapore. We built a database and connected responses from four channels to its CRM.</p>
+        </a>
+        <a href="/cases/retailhub/">
+          <h3>Retailhub <svg aria-hidden="true"><use href="#diagonal"/></svg></h3>
+          <p>In three months, we arranged 32 meetings for Retailhub with UAE retailers, including Carrefour, Union Coop and Spinneys.</p>
+        </a>
+      </div>
+    </section>
+    <section class="hub-cta">
+      <div class="wrap">
+        <h2>Tell us who you want to reach.</h2>
+        <p>Share your market and what you need help with. We’ll reply within one business day with a suggested scope.</p>
+        <a class="button" href="/#contact">Discuss a project <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
       </div>
     </section>
   </main>
 
-  <footer class="footer" id="contact">
-    <div class="footer__grid">
-      <div class="footer__brand">
-        <img width="1929" height="605" class="footer__logo" src="../assets/logo-ligeniqo-white.svg" alt="Ligeniqo" />
-        <p>Check out how we help our clients elevate their lead generation and boost ROI.</p>
-        <div class="footer__social">
-          <a href="https://www.instagram.com/ligeniqo" target="_blank" rel="noopener" aria-label="Instagram">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.5" />
-              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5" />
-              <circle cx="17" cy="7" r="1" fill="currentColor" />
-            </svg>
-          </a>
-          <a href="https://www.linkedin.com/company/ligeniqo" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.5" />
-              <path
-                d="M8 11V17M8 8V8.01M12 17V13M16 17V13C16 11.3431 14.6569 10 13 10C12.4477 10 11.8954 10.2239 11.5 10.5M12 17V13"
-                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-            </svg>
-          </a>
-        </div>
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand" href="#top" aria-label="Ligeniqo, back to top"><img src="/assets/logo-ligeniqo-white.svg" alt="" width="1929" height="605" loading="lazy" /></a>
+        <nav aria-label="Company"><a href="/#industries">Industries</a><a href="/services/">Services</a><a href="https://conf.ligeniqo.com/">Conferences</a><a href="/about/">About</a><a href="/pricing/">Pricing</a><a href="/faq/">FAQ</a></nav>
+        <a href="tel:+19294565579">+1 929 456 55 79</a>
       </div>
-      <div class="footer__col">
-        <h3>Our Services</h3>
-        <a href="lead-generation/">Lead Generation</a>
-        <a href="demand-generation/">Demand Generation</a>
-        <a href="consultancy-and-training/">Consultancy and Training</a>
-        <a href="marketing-automation/">Marketing Automation</a>
-        <a href="brand-developing/">Brand Development</a>
-        <a href="influencer-marketing-services/">Influencer Marketing</a>
-      </div>
-      <div class="footer__col">
-        <h3>Company</h3>
-        <a href="../about/index.html">About us</a>
-        <a href="../faq/index.html">FAQ</a>
-      </div>
-      <div class="footer__col">
-        <h3>Call Us</h3>
-        <a href="mailto:info@ligeniqo.com">info@ligeniqo.com</a>
-        <a href="tel:+19294565579">+ 1 929 456 55 79</a>
-        <button class="btn btn--primary" type="button" data-open-modal>Discuss a project</button>
+      <div class="footer-bottom">
+        <span>© 2026 Ligeniqo</span><a id="privacy" href="/privacy/">Privacy &amp; enquiries</a>
+        <a href="https://www.linkedin.com/company/ligeniqo" rel="noopener" target="_blank">LinkedIn <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+        <a href="https://www.instagram.com/ligeniqo" rel="noopener" target="_blank">Instagram <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
       </div>
     </div>
-    <div class="footer__bottom" id="privacy">
-      <span>© 2026 Ligeniqo. All rights reserved.</span>
-      <a href="../privacy/index.html">Privacy &amp; enquiries</a>
-    </div>
-    <div class="footer__strip"></div>
   </footer>
-
-  <div class="modal" data-modal aria-hidden="true">
-    <div class="modal__backdrop" data-close-modal></div>
-    <form class="modal__panel" id="lead-form" role="dialog" aria-modal="true" aria-label="Growth enquiry">
-      <button class="modal__close" type="button" aria-label="Close" data-close-modal>Close</button>
-      <p class="eyebrow">Project enquiry</p>
-      <h2>Tell us where growth should start</h2>
-      <label>Name<input autocomplete="name" name="name" type="text" placeholder="Your name" required /></label>
-      <label>Email<input autocomplete="email" name="email" type="email" placeholder="you@company.com" required /></label>
-      <label>Phone Number<input autocomplete="tel" name="phone" type="tel" placeholder="+1 (123) 456-7890" /></label>
-      <label>Message<textarea name="message" placeholder="What do you want to grow?"></textarea></label>
-      <button class="btn btn--primary" type="submit">Open Email Draft</button>
-      <p class="form-note">This opens a draft to info@ligeniqo.com in your email app. Send it there to start the conversation. <a href="../privacy/index.html">How your enquiry works</a></p>
-      <p class="form-note" data-form-note></p>
-    </form>
-  </div>
-
-  <script src="../script.js?v=31"></script>
 </body>
-
 </html>

@@ -1,0 +1,21 @@
+.hub-intro, .hub-cta { background: var(--navy); color: white; }
+.hub-intro .wrap { padding-block: clamp(48px, 6vw, 92px) clamp(56px, 7vw, 104px); }
+.crumbs { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 28px; font-size: .95rem; color: #bdcdf3; }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: white; }
+.crumbs a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.crumbs > :is(span, a) { display: inline-flex; align-items: center; }
+.hub-intro h1 { max-width: 14em; font-size: clamp(2.6rem, 5.2vw, 4.6rem); }
+.hub-intro p { max-width: 34em; margin: 24px 0 34px; font-size: clamp(1.1rem, 1.5vw, 1.3rem); color: #d4e2ff; }
+.hub-group { padding-block: clamp(44px, 5vw, 72px) 0; }
+.hub-group + .hub-group { margin-top: clamp(8px, 2vw, 24px); border-top: 1px solid var(--line); }
+.hub-group .section-head h2 { font-size: clamp(1.8rem, 2.6vw, 2.5rem); }
+.hub-group .service-list > a:first-child > svg { top: 4px; }
+.hub-group .service-list > a:last-child { border-bottom: 0; }
+.hub-cases { padding-block: clamp(64px, 7vw, 104px) var(--space); }
+.hub-cases .more-work { margin-top: 30px; }
+.hub-cta .wrap { padding-block: var(--space); }
+.hub-cta p { max-width: 32em; margin: 18px 0 30px; color: #d4e2ff; }
+@media (max-width: 760px) {
+  .hub-group { padding-top: 40px; }
+  .hub-group .section-head p { margin-bottom: 0; }
+}

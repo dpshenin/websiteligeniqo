@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 
 // A curated static output prevents Vercel's automatic public/ directory detection
 // from publishing only discovery files or including drafts and local backups.
+execFileSync(process.execPath, ['scripts/service-hubs.mjs'], { stdio: 'inherit' });
 execFileSync(process.execPath, ['scripts/prepare-seo.mjs'], { stdio: 'inherit' });
 const output = path.resolve('.site-build');
 fs.mkdirSync(output, { recursive: true });
