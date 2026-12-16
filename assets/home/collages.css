@@ -1,0 +1,170 @@
+/* One control covers the animated map and the paper illustrations. */
+.motion-switch { position: absolute; bottom: 20px; left: 0; min-height: 44px; display: inline-flex; align-items: center; gap: 9px; color: #c9d8fa; font-weight: 700; font-size: .94rem; }
+.motion-switch svg { width: 21px; height: 21px; }
+.motion-switch:hover { color: white; }
+html[data-motion=off] :is(.markets, .report, .paper-art, .sector-art, #enquiry) *,
+html[data-motion=off] .report dl div::after,
+html[data-motion=off] #enquiry button::after {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-motion=off] :is(a, button, summary, details, svg) { transition: none !important; }
+html[data-motion=off] .questions details::details-content { transition: none !important; }
+html[data-motion=off] :is(.text-link, .service-list a, .more-work a):hover svg,
+html[data-motion=off] :is(.button, .nav-cta):active { transform: none; }
+
+/* Industry illustrations share the dimensions of the first scene so the
+   controls and following section stay still even on the wide cityscape. */
+.audience { border-top: 1px solid var(--line); grid-template-columns: .81fr 1.33fr; align-items: center; }
+.sector-tabs { margin-top: 34px; }
+.sector-tabs button { display: flex; gap: 12px; align-items: center; justify-content: space-between; min-height: 62px; width: 100%; padding: 14px 0; text-align: left; font-size: clamp(1.12rem, 1.55vw, 1.42rem); letter-spacing: -.02em; color: var(--body); font-weight: 700; border-bottom: 1px solid var(--line); }
+.sector-tabs svg { opacity: 0; width: 25px; height: 25px; }
+.sector-tabs button[aria-selected=true] { border-color: var(--blue); color: var(--blue); }
+.sector-tabs button[aria-selected=true] svg { opacity: 1; }
+.sector-tabs button:hover { color: var(--blue); }
+.sector-preview { min-width: 0; }
+.sector-art > figure { position: relative; width: 100%; }
+.sector-art > figure > img { width: 100%; height: auto; }
+.audience:has([role=tablist]) .sector-art { aspect-ratio: 618/315; display: grid; align-items: center; }
+.audience:has([role=tablist]) .sector-art > figure { grid-area: 1/1; }
+.sector-notes { display: flex; align-items: start; gap: 16px; justify-content: space-between; margin-top: 24px; }
+.sector-copy { display: grid; }
+.sector-copy p { font-size: clamp(1rem, 1.22vw, 1.1rem); }
+.sector-copy strong { display: block; color: var(--ink); margin-bottom: 3px; }
+.audience:has([role=tablist]) .sector-copy p { grid-area: 1/1; }
+.audience:has([role=tablist]) .sector-copy [hidden] { display: block !important; visibility: hidden; }
+.replay-scene { display: grid; place-items: center; width: 44px; flex: none; height: 44px; border: 1px solid #bdcbe5; border-radius: 50%; color: var(--blue); }
+.replay-scene:hover { background: var(--paper); border-color: var(--blue); }
+html:not([data-motion=off]) .sector-art > figure { cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .sector-tabs svg { transform: translateX(-6px); transition: opacity .16s ease, transform .2s var(--settle); }
+  .sector-tabs button[aria-selected=true] svg { transform: translateX(0); }
+  .sector-tabs button:focus-visible svg { transition: none; }
+}
+
+/* Source images are never resized in the files. Each SVG uses the original
+   pixel grid as its coordinate space and the image reserves the layout. */
+.paper-art { display: block; position: relative; user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.paper-art:disabled { opacity: 1; cursor: default; }
+.paper-art > img { width: 100%; }
+.paper-art > svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: none; overflow: hidden; visibility: hidden; }
+.paper-art.layered:is(.is-playing, .megaphone-art) > svg { visibility: visible; }
+.paper-art.layered:is(.is-playing, .megaphone-art) > img { visibility: hidden; }
+.paper-art .talk, .paper-art .ring-tone path, .paper-art .light-up, .start-wave, .trail, .plane-back { opacity: 0; }
+.growth-art { width: min(96%, 378px); margin: 35px 0 0 -3%; mix-blend-mode: multiply; }
+.phone-art { width: 100%; margin-top: 44px; }
+.launch-art { width: 100%; margin: 44px auto 0; }
+.contact .section-head { display: flex; flex-direction: column; align-items: flex-start; align-self: stretch; }
+.megaphone-art { width: min(80%, 310px); flex-shrink: 0; margin: auto 0 calc(-1 * var(--space)) 8%; color: var(--aqua); }
+.contact .section-head > .text-link { margin-bottom: 22px; }
+.megaphone-art > img { clip-path: polygon(36% 53%,38% 44%,46% 35%,60% 27%,70% 26%,71% 37%,99% 73%,98% 79%,89% 84%,80% 80%,63% 100%,49% 100%,56% 89%,54% 78%,65% 69%,49% 58%,38% 59%); }
+.megaphone-art > svg { overflow: visible; }
+.megaphone-art.layered { clip-path: inset(-30% -25% 0 -25%); }
+@media (max-width: 1100px) {
+  .audience { grid-template-columns: .8fr 1.24fr; }
+  .sector-tabs { margin-top: 20px; }
+  .sector-tabs button { min-height: 54px; }
+  .motion-switch { bottom: 11px; }
+}
+@media (max-width: 950px) {
+  .motion-switch { bottom: 5px; }
+  .sector-tabs button { min-height: 48px; padding: 11px 0; }
+  .footer-top nav { flex-wrap: wrap; column-gap: 16px; row-gap: 0; }
+  .footer-top > a { flex-shrink: 0; }
+}
+@media (max-width: 760px) {
+  .motion-switch { left: -9px; bottom: -60px; width: 44px; justify-content: center; }
+  .motion-switch svg { width: 25px; height: 25px; }
+  .motion-switch span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .audience { grid-template-columns: minmax(0,1fr); gap: 27px; }
+  .sector-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; }
+  .sector-tabs button { min-height: 50px; font-size: 1.02rem; gap: 4px; line-height: 1.24; }
+  .sector-tabs svg { width: 18px; height: 18px; }
+  .sector-notes { margin-top: 15px; gap: 10px; }
+  .growth-art { width: min(74%, 285px); margin: 16px auto 0; }
+  .launch-art { margin-top: 26px; }
+  .phone-art { max-width: 450px; margin: 20px auto 0; }
+  .contact .section-head { display: grid; grid-template-columns: minmax(0, 1fr) min(31%, 115px); column-gap: 8px; align-items: center; }
+  .contact .section-head p, .contact .section-head .text-link { grid-column: 1/-1; justify-self: start; }
+  .megaphone-art { grid-row: 1; grid-column: 2; width: 100%; margin: 0; }
+  .contact .section-head > .text-link { margin-bottom: 0; }
+  .megaphone-art > svg { overflow: hidden; }
+  .footer-top nav { column-gap: 14px; }
+}
+@media (max-width: 390px) {
+  .sector-tabs { column-gap: 12px; }
+  .sector-tabs button { font-size: .96rem; }
+  .sector-tabs svg { width: 15px; height: 15px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Grow from the rings towards the coin. The final relief catches the light. */
+  .is-playing .rise { animation: ink-rise .76s var(--settle) var(--delay) backwards; }
+  .is-playing .coin { animation: bloom 1.45s .54s cubic-bezier(.39,0,.2,1); }
+  .is-playing .glint { animation: polish-coin 1.05s .79s ease-in-out; }
+  @keyframes ink-rise { from { transform: translateY(var(--lift)); } to { transform: none; } }
+  @keyframes bloom { 0%, 100% { transform: scale(1); } 38% { transform: scale(1.14); } }
+  @keyframes polish-coin {
+    0% { opacity: 0; transform: translateX(0); }
+    30%, 64% { opacity: .8; }
+    100% { opacity: 0; transform: translateX(200px); }
+  }
+
+  /* Start button, flight path, paper plane, then the bulb. */
+  .is-playing .press-finger { animation: tap-start .86s var(--settle); }
+  .is-playing .start-wave { animation: press-wave .85s .29s ease-out; }
+  .is-playing .trail { stroke-dasharray: .05 1; animation: send-signal .88s .39s ease-in-out; }
+  .is-playing .plane-back { animation: clear-plane 1.45s .93s; }
+  .is-playing .travel { animation: take-off 1.45s .93s cubic-bezier(.44,0,.2,1); }
+  .is-playing .light-up { animation: switch-on 1.58s 1.66s ease; }
+  @keyframes tap-start {
+    0%,100% { transform: translateY(0); }
+    17% { transform: translateY(-13px); }
+    43% { transform: translateY(0); }
+    76% { transform: translateY(-2px); }
+  }
+  @keyframes press-wave { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.85); } }
+  @keyframes send-signal { 0% { stroke-dashoffset: .05; } 16%,86% { opacity: 1; } 100% { stroke-dashoffset: -.95; } }
+  @keyframes clear-plane { 0%,100% { opacity: 0; } 2%,98% { opacity: 1; } }
+  @keyframes take-off {
+    0%,100% { transform: translate(0,0) rotate(0); }
+    48% { transform: translate(17px,-14px) rotate(-5deg); }
+    75% { transform: translate(6px,-3px) rotate(1deg); }
+  }
+  @keyframes switch-on { 0%,100% { opacity: 0; } 12%,46% { opacity: 1; } 26% { opacity: .65; } }
+
+  /* The handset turns around the wrist. The speech bubbles answer the call. */
+  .is-playing .answer-call { animation: pick-up 1.36s ease-in-out; }
+  .is-playing .ring-tone path { animation: incoming .62s ease-out 2; }
+  .is-playing .ring-tone path:nth-child(2) { animation-delay: .09s; }
+  .is-playing .ring-tone path:nth-child(3) { animation-delay: .18s; }
+  .is-playing .bubbles { animation: speech 1s .75s var(--settle) backwards; }
+  .is-playing .talk { animation: speaking .73s 1.18s ease-in-out 2; }
+  .is-playing .talk:nth-child(2) { animation-delay: 1.34s; }
+  .is-playing .talk:nth-child(3) { animation-delay: 1.50s; }
+  @keyframes pick-up {
+    0%,100% { transform: rotate(0); }
+    15%,45% { transform: rotate(2.4deg); }
+    29%,64% { transform: rotate(-2.2deg); }
+    78% { transform: rotate(1.1deg); }
+  }
+  @keyframes incoming { 0%,100% { opacity: 0; } 47% { opacity: .92; } }
+  @keyframes speech { from { transform: translateY(3px) scale(.96); opacity: .83; } to { transform: none; opacity: 1; } }
+  @keyframes speaking { 0%,100% { opacity: .05; } 50% { transform: translateY(-4px); opacity: 1; } }
+
+  /* Fan the original four sound lines out in two short bursts. */
+  .is-playing .amplify { animation: speak 2.3s cubic-bezier(.32,0,.2,1); }
+  .is-playing .sound path { stroke-dasharray: 1; animation: broadcast .91s .23s ease-out 2 backwards; }
+  .is-playing .sound path:nth-child(2) { animation-delay: .3s; }
+  .is-playing .sound path:nth-child(3) { animation-delay: .37s; }
+  .is-playing .sound path:nth-child(4) { animation-delay: .44s; }
+  @keyframes speak {
+    0%,100% { transform: rotate(0); }
+    18% { transform: rotate(-6deg); }
+    36% { transform: rotate(1deg); }
+    56% { transform: rotate(-4deg); }
+    85% { transform: rotate(.7deg); }
+  }
+  @keyframes broadcast { from { stroke-dashoffset: 1; } 62%,100% { stroke-dashoffset: 0; } }
+  .out-of-view.is-playing *, [data-art-hidden] .is-playing * { animation-play-state: paused !important; }
+}

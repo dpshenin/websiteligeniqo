@@ -1,0 +1,3 @@
+/* The image reserves the original space and remains the accessible fallback. */
+.markets .globe-live { position: absolute; inset: 0; width: 100%; height: auto; pointer-events: none; }
+.markets:has(.globe-live:not([hidden])) > img { opacity: 0; }

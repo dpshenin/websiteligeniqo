@@ -7,3 +7,8 @@ output/
 node_modules/
 .git/
 .env*
+assets/cases/statum/
+assets/cases/kilde/
+assets/cases/organic/content-library.*
+assets/cases/organic/top-posts.*
+assets/recommendation-card.svg
