@@ -136,7 +136,7 @@ test('render escapes Google-origin fields and keeps source metrics separate; non
  const html=renderDashboard({startDate:'2026-11-14',endDate:'2026-12-11'},cards,{project:'partizado',now:t});
  assert.doesNotMatch(html,/<script>x<\/script>/);assert.match(html,/&lt;script&gt;x&lt;\/script&gt;/);
  const b=analyticsBody({startDate:'2026-11-14',endDate:'2026-12-11'},entries.filter(x=>x.kind==='lig-201').map(x=>x.url));
- assert.equal(b.aggregationType,'byPage');assert.equal(b.dimensionFilterGroups[0].filters[1].operator,'excludingRegex');
+ assert.equal(b.aggregationType,'auto');assert.equal(b.dimensionFilterGroups[0].filters[1].operator,'excludingRegex');
  assert.equal(new RegExp(b.dimensionFilterGroups[0].filters[0].expression).test(url),true);
  assert.equal(new RegExp(b.dimensionFilterGroups[0].filters[0].expression).test('https://partizadoXcom/en/'),false);
 });
