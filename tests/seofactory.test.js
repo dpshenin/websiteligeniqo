@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
 const {projects,configuredInventory,inProperty,normalize,displayState,summarize,due,signature,runBatch,inspect,DAY,RETRY,BATCH,inventory}=require('../lib/seofactory/indexing');
-const {RedisStore,RESERVE,RECORD}=require('../lib/seofactory/store');
+const {ConvexStore}=require('../lib/seofactory/store');
 const {renderDashboard}=require('../lib/seofactory/dashboard');
 const {analyticsBody}=require('../lib/seofactory/google');
 const dashboard=require('../api/seofactory'),worker=require('../api/seofactory-refresh');
@@ -95,19 +95,20 @@ test('inspection uses correct endpoint and read-only bearer header; handles HTTP
  });
  await assert.rejects(()=>inspect(property,url,'fake',async()=>({ok:false,status:429,headers:{get:()=> '30'}})),e=>e.status===429&&e.retryMs===RETRY);
 });
-test('Redis uses shared atomic site and global reservations, finite lease, safe REST auth',async()=>{
- const commands=[];
- const s=new RedisStore({SEO_FACTORY_REDIS_URL:'https://redis.example/',SEO_FACTORY_REDIS_TOKEN:'redis-secret',SEO_FACTORY_STORAGE_NAMESPACE:'preview'},async(u,opts)=>{
-  assert.equal(u,'https://redis.example');assert.equal(opts.redirect,'error');
-  assert.equal(opts.headers.Authorization,'Bearer redis-secret');
-  commands.push(JSON.parse(opts.body));return {ok:true,json:async()=>({result:commands.length===1?'OK':'ok'})};
+test('Convex adapter uses scoped HTTPS RPC and fails closed on invalid replies',async()=>{
+ const commands=[],token='x'.repeat(43);
+ const s=new ConvexStore({SEO_FACTORY_CONVEX_SITE_URL:'https://seo-factory-123.convex.site/',SEO_FACTORY_CONVEX_TOKEN:token},async(u,opts)=>{
+  assert.equal(u,'https://seo-factory-123.convex.site/seofactory/store');assert.equal(opts.redirect,'error');
+  assert.equal(opts.headers.Authorization,'Bearer '+token);
+  commands.push(JSON.parse(opts.body));return {ok:true,json:async()=>({result:commands.length===1?true:commands.length===2?'ok':[null]})};
  });
  assert.equal(await s.lock(property,'lease'),true);assert.equal(await s.reserve(property,'lease','uuid'),'ok');
- assert.deepEqual(commands[0].slice(-4),['lease','NX','PX',90000]);
- const command=commands[1]; assert.equal(command[0],'EVAL');assert.equal(command[1],RESERVE);
- assert.equal(command[2],5);assert.match(command[6],/preview:app-quota$/);assert.match(command[7],/preview:app-cooldown$/);
- assert.deepEqual(command.slice(8),['lease','1000','60','2000','120','uuid']);
- assert.match(RESERVE,/redis.call\('TIME'\)/);assert.match(RECORD,/if event.success then rec.success=event.success end/);
+ assert.deepEqual(commands.slice(0,2),[{op:'lock',property,lease:'lease'},{op:'reserve',property,lease:'lease',id:'uuid'}]);
+ assert.deepEqual(Object.keys(await s.latest(property,[{url}])),[]);
+ assert.deepEqual(commands[2],{op:'latest',property,urls:[url]});
+ assert.throws(()=>new ConvexStore({SEO_FACTORY_CONVEX_SITE_URL:'https://evil.example',SEO_FACTORY_CONVEX_TOKEN:token}));
+ const fail=new ConvexStore({SEO_FACTORY_CONVEX_SITE_URL:'https://seo-factory-123.convex.site',SEO_FACTORY_CONVEX_TOKEN:token},async()=>({ok:false}));
+ await assert.rejects(()=>fail.reserve(property,'lease','uuid'),/storage-unavailable/);
 });
 test('dashboard authenticates before any store or Google call; HEAD never fetches; read has no inspection',async()=>{
  let calls=0;const handler=dashboard.createHandler({env,makeStore:()=>{calls++;return new MemoryStore();},loadMetrics:async()=>null,clock:()=>t});

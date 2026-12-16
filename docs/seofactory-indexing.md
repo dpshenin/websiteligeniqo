@@ -9,7 +9,7 @@ Acceptance: https://linear.app/ligeniqo/issue/LIG-201/partizado-seo-podtverdit-i
 - Denominator: exact URLs in the explicit article inventory, not Google's full property coverage. Each language URL counts once. Landing pages are not articles: the seven LIG-201 URLs have their own table and counts.
 - Fresh confirmation: a successful inspection at most 24 hours ago with Google's PASS verdict and no different Google canonical. A NEUTRAL/FAIL verdict or distinct Google-selected canonical is shown as excluded / not independently confirmed. A different canonical is a conservative application interpretation; the raw verdict and Google coverage reason remain visible. PARTIAL / unspecified / missing values are not positives. Never-inspected, transport/API errors and expired results are distinct from confirmed exclusions. On failure show the last verified result with its own timestamp; when expired it becomes stale rather than a fresh confirmation. Missing canonicals are shown as unknown (not guessed).
 - Capture verdict, coverageState, both canonical fields, last crawl, fetch, robots and noindex state; all are Google indexed-version observations, not a live HTML test.
-- Trend: previous versus current observed fresh index count, same inventory signature, 14 recent displayed batch snapshots; changes in checked coverage and age can change this count without a real Google reindex. No historical status is invented. Keep up to 90 attempts per URL and 90 project snapshots; data persists in Redis across cold starts. No history before installation.
+- Trend: previous versus current observed fresh index count, same inventory signature, 14 recent displayed batch snapshots; changes in checked coverage and age can change this count without a real Google reindex. No historical status is invented. Keep up to 90 attempts per URL and 90 project snapshots; data persists in Convex across cold starts. No history before installation.
 - The non-brand section displays up to ten visible Search Analytics queries for the exact seven LIG-201 URLs, excluding a brand regex; it is not a comprehensive query total, not the first-ever impressions, and relevance requires review. Canonical/redirect changes may require correcting the cohort's page filter after checking the original URLs. Anonymous queries are unavailable.
 
 ## Inventory and new articles
@@ -37,12 +37,34 @@ New server-only preview env vars:
 
 | Variable | Purpose |
 | --- | --- |
-| SEO_FACTORY_REDIS_URL | HTTPS REST URL of a dedicated Upstash Redis-compatible database |
-| SEO_FACTORY_REDIS_TOKEN | Redis REST write credential, server-side only |
-| SEO_FACTORY_STORAGE_NAMESPACE | Unique lowercase namespace, e.g. preview; do not use prod data |
+| SEO_FACTORY_CONVEX_SITE_URL | HTTPS HTTP-action origin of the dedicated SEO Factory Convex deployment, e.g. https://your-dev-deployment.convex.site |
+| SEO_FACTORY_CONVEX_TOKEN | Dedicated server-to-server random 32+ character base64url token; not a Convex admin/deploy key |
 | SEO_FACTORY_REFRESH_TOKEN_SHA256 | SHA-256 hex of a separate randomly generated 32+ character base64url token |
 
-Use a durable, non-evicting Redis database supporting EVAL, TIME, sorted sets, hash and lists. Isolate preview and production credentials/database. Shared quota namespace must be the same for every instance using the same shared budget. Do not reset it during active calls; a namespace change or independent external tool bypasses our counters. Limit access to the database (dedicated credential, no secrets in repository, frontend, logs or URL parameters). Use HTTPS and Vercel preview protection; direct Basic auth dashboard also fails closed. Use a unique 32+ character random Basic password and rate-limit/edge-protect the private dashboard for defense in depth. The refresh token must be different from the dashboard password (store only its hash in Vercel). The service account has the `webmasters.readonly` OAuth scope; enable GSC API and grant the minimum property access that supports read-only inspection. Verify access to both properties in preview before a release; don't elevate over 403 without confirming permissions. No credentials were added or rotated by the patch.
+### Dedicated Convex backend
+
+The database lives in `backend/seo-factory/convex/`, not in the existing Partizado application. Create a **separate SEO Factory project and dev deployment** in the owner’s Convex account; never run the backend against the existing Partizado deployment. Install and configure from the isolated directory:
+
+```sh
+cd backend/seo-factory
+npm ci
+# Link ONLY to the new SEO Factory development project; do not deploy production.
+npx convex dev
+```
+
+Set these variables in the **new Convex dev deployment**, not in client JavaScript:
+
+| Variable | Value |
+| --- | --- |
+| SEO_FACTORY_CONVEX_TOKEN_SHA256 | Lowercase SHA-256 hex of the dedicated server-to-server token |
+| SEO_FACTORY_AUTOMO_PROPERTY | Exact allowed AUTOMO property, matching Vercel Preview |
+| SEO_FACTORY_PARTIZADO_PROPERTY | Exact allowed Partizado property, matching Vercel Preview |
+
+Generate the token locally with a secure random generator (for example `openssl rand -hex 32`) and store the raw token in the Vercel Preview secret environment only. Put its hash in Convex. Do not pass a Convex admin/deploy key to the Vercel runtime, paste tokens into chat/logs, or expose anything via a public environment variable. The only database RPC is a scoped, bearer-authenticated POST HTTP action; all queries/mutations are internal, the property allowlist is deployment-side, URL scope is checked, and invalid credentials or storage failures fail closed.
+
+All Vercel instances in the same budget must use the same dedicated Convex deployment. The budget is shared in a bounded transactional Quota document; concurrent transactions serialize and preserve site/app limits. Do not switch deployments during checks or reuse a production database in Preview. Separate dev and future production deployments have independent budgets; when they inspect the same Google properties, account for both and external clients when planning limits. Database tables: seoLatest, seoHistory, seoSnapshots, seoControls, seoQuota. The current draft previously had a Redis adapter only; no deployed Redis data or migration was observed.
+
+Use HTTPS and Vercel preview protection; direct Basic auth dashboard also fails closed. Use a unique 32+ character random Basic password and rate-limit/edge-protect the private dashboard. The refresh token must be different from the dashboard password and the storage token (store only its hash in Vercel). The Google service account has the `webmasters.readonly` OAuth scope; enable GSC API and grant the minimum property access that supports read-only inspection. Verify access to both properties in Preview before release; don't elevate over 403 without confirming permissions. No cloud credentials were configured by this patch.
 
 Operator command (after preview configuration and explicit approval to perform live checks):
 ```sh
@@ -65,14 +87,14 @@ Google documents per-property limits of 2,000 requests/day and 600/minute,
 and per-Google-project limits of 10,000,000/day and 15,000/minute. This patch
 sets deliberately lower budgets, shared across cold starts and concurrent
 requests: **1,000 rolling 24h and 60 rolling min per property**, **2,000 rolling
-24h and 120 rolling min across the two projects in the configured namespace**.
-Atomically reserve quota in Redis before each outgoing inspection, including
+24h and 120 rolling min across the two projects in the configured Convex deployment**.
+Atomically reserve quota via a Convex mutation before each outgoing inspection, including
 failed/uncertain requests. One renewable-by-reinvocation lease per property
 (90 seconds, longer than the 60s maximum invocation), max 5 attempts per
-invocation, 6s Google timeout, bounded Redis timeouts, no in-process retry.
-If Redis is inaccessible, fail closed before spending quota. A Google 429 or
+invocation, 6s Google timeout, bounded Convex RPC timeouts, no in-process retry.
+If Convex is inaccessible, fail closed before spending quota. A Google 429 or
 403 stops the batch and sets a property cooldown (429 also pauses the
-shared namespace conservatively because the quota may be project-wide; at least 1h, up to 24h; honors
+shared deployment conservatively because the quota may be project-wide; at least 1h, up to 24h; honors
 bounded Retry-After when provided). Google 401/5xx stop the batch and pause the property for 1h, no immediate
 retry of the failed URL; other failures retry no sooner than 1h on manual runs.
 External clients consume Google's quota outside these local counters; consult
@@ -80,7 +102,7 @@ Google Cloud quotas before increasing traffic. The dashboard shows app usage,
 not authoritative Google usage. Successful observations are reused for 24h;
 never-inspected URLs and LIG-201 are prioritized. Traffic and access token
 have a best-effort in-memory TTL cache; index results, history and quota
-are durable. Redis failure is explicitly shown; the UI never treats missing
+are durable. Convex failure is explicitly shown; the UI never treats missing
 data as deindexation.
 
 ## Preserve LIG-201 acceptance
@@ -104,11 +126,18 @@ node scripts/seofactory-preview.js --standalone > /tmp/seofactory-preview.html
 Fixture uses synthetic Google results, clearly marked DEMO; URLs are the
 published candidate list. Real credentials, storage and property access must
 be verified in a protected preview with a small authorized batch before launch.
-No actual Google inspection, datastore provisioning, merge or production deploy
-performed.
+No actual Google inspection, cloud datastore provisioning, merge or production deploy
+performed. Local tests use the in-memory Convex test engine, not a cloud deployment.
+
+Backend checks: `cd backend/seo-factory && npm ci && npm run typecheck && npm test`.
+Convex deployment/codegen must be verified against the separate development project before enabling the real Preview worker.
 
 Official API docs:
 - https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect
 - https://developers.google.com/webmaster-tools/v1/urlInspection.index/UrlInspectionResult
 - https://developers.google.com/webmaster-tools/limits
 - https://developers.google.com/webmaster-tools/v1/searchanalytics/query
+
+Convex references:
+- https://docs.convex.dev/functions/http-actions
+- https://docs.convex.dev/cli/local-deployments

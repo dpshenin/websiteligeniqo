@@ -1,13 +1,13 @@
 'use strict';
 const { projects, inventory, configuredInventory } = require('../lib/seofactory/indexing');
-const { RedisStore } = require('../lib/seofactory/store');
+const { ConvexStore } = require('../lib/seofactory/store');
 const { reportingPeriod, metrics } = require('../lib/seofactory/google');
 const { authenticated, headers, validHash } = require('../lib/seofactory/auth');
 const { renderDashboard } = require('../lib/seofactory/dashboard');
 
 function getQuery(req) { return new URL(req.url || '/', 'https://internal.invalid').searchParams; }
 
-function createHandler({ env=process.env, makeStore=()=>new RedisStore(env), loadMetrics=metrics, clock=Date.now }={}) {
+function createHandler({ env=process.env, makeStore=()=>new ConvexStore(env), loadMetrics=metrics, clock=Date.now }={}) {
  return async function handler(req,res) {
   headers(res);
   if(req.method!=='GET'&&req.method!=='HEAD'){res.setHeader('Allow','GET, HEAD');res.statusCode=405;return res.end();}

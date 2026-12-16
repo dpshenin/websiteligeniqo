@@ -1,0 +1,2 @@
+# Convex is separately deployed; the static Vercel site needs only its HTTPS adapter.
+backend/seo-factory/

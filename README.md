@@ -57,7 +57,7 @@ connection is displayed on the relevant project card.
 Index statistics are separate from the Search Analytics traffic cards. The
 dashboard only reads saved inspection results; opening or reloading it never
 calls the URL Inspection API. See [SEO Factory indexing runbook](docs/seofactory-indexing.md)
-for configuration, supported inventory update workflow, LIG-201 acceptance
+for configuration of the dedicated Convex backend, supported inventory update workflow, LIG-201 acceptance
 criteria, quota and caching semantics, limitations, and preview tests.
 
 Do not merge or deploy this patch before the preview is approved. No cron or

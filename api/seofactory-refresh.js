@@ -1,11 +1,11 @@
 'use strict';
 const {projects,configuredInventory,runBatch} = require('../lib/seofactory/indexing');
-const {RedisStore} = require('../lib/seofactory/store');
+const {ConvexStore} = require('../lib/seofactory/store');
 const {accessToken} = require('../lib/seofactory/google');
 const {workerAuthenticated,headers,validHash} = require('../lib/seofactory/auth');
 // Separate bearer-authenticated POST. No ambient browser credentials, no arbitrary URL input,
 // no cron, no index-submission endpoint. Keep the worker token distinct from the dashboard password.
-function createHandler({env=process.env,makeStore=()=>new RedisStore(env),token=()=>accessToken(env.SEO_FACTORY_GSC_SERVICE_ACCOUNT),inspectUrl}={}) {
+function createHandler({env=process.env,makeStore=()=>new ConvexStore(env),token=()=>accessToken(env.SEO_FACTORY_GSC_SERVICE_ACCOUNT),inspectUrl}={}) {
  return async function handler(req,res){
   headers(res);
   if(req.method!=='POST'){res.setHeader('Allow','POST');res.statusCode=405;return res.end();}
