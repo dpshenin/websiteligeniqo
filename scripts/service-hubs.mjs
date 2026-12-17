@@ -222,6 +222,18 @@ const influencer = {
   ],
 };
 function standalone(slug, service, image, action) {
+  const detail = service.detail ? `
+    <section class="wrap split quote-factors hub-group">
+      <div class="section-head">
+        <h2>${esc(service.detail.title)}</h2>
+        <p>${esc(service.detail.lede)}</p>
+      </div>
+      <div>${service.detail.steps.map(([name, text]) => `
+        <h3>${esc(name)}</h3>
+        <p>${esc(text)}</p>`).join('')}
+        ${service.detail.value ? `<p class="detail-value">${esc(service.detail.value)}</p>` : ''}
+      </div>
+    </section>` : '';
   write(slug, page({
     title: service.title,
     description: service.lede,
@@ -239,7 +251,7 @@ function standalone(slug, service, image, action) {
         <h3>${esc(name)}</h3>
         <p>${esc(text)}</p>`).join('')}
       </div>
-    </section>
+    </section>${detail}
     <section class="wrap split hub-group">
       <div class="section-head"><h2>Works well with</h2></div>
       <div class="service-list">${service.related.map(([name, href, summary]) => link({ href, name, summary })).join('')}
@@ -274,10 +286,22 @@ const agentic = {
   steps: [
     ['Closed autonomous cycles', 'Beyond Zapier-style automation and chat assistants, we build agent chains that plan, execute and follow up on marketing tasks without restarting from scratch each time.'],
     ['Human-in-the-loop team', 'Your CMO sets goals and reviews outcomes. Specialised agents handle paid, SEO, content and CRM. People step in for analysis and the calls that change direction.'],
-    ['Versioned experiments', 'Like Git for marketing: we save context at each hypothesis. If a test fails or a setup breaks, you roll back to the last save and continue with a corrected scenario—without losing budget or context.'],
+    ['Versioned experiments', 'Like Git and game saves for marketing: checkpoints before each hypothesis, rollback when a test fails, then continue with a corrected scenario.'],
     ['Shared marketing memory', 'Agents read one company dataset that joins analytics, CRM and ad accounts. That memory holds goals, context and launch history so performance and brand work can run in parallel.'],
     ['Agent-to-agent handoffs', 'As buyers use their own AI agents, product and campaign information must be clear to people and to machines. We structure content and data for both.'],
   ],
+  detail: {
+    title: 'Versioning for marketing agents',
+    lede: 'When AI agents manage data and ad spend, one mistake is expensive and often shows up late. Versioning brings Git-style control and game-style saves into marketing, so you can experiment without losing context or budget.',
+    steps: [
+      ['Record every state and action', 'The system continuously logs agent prompts, tool results, actions and the context they used—so you always know what ran and why.'],
+      ['Set checkpoints', 'At key moments—new hypotheses, a HADI cycle, or before a live test—we create a fixed save of the marketing state.'],
+      ['Run the hypothesis', 'The chain starts from that saved context and is tested in real conditions, not in a vacuum.'],
+      ['Roll back when needed', 'If a content cluster fails or ad attribution breaks, you do not rebuild the process by hand. You restore the last checkpoint instead of holding the whole brief in memory.'],
+      ['Continue on a new branch', 'From the save, work continues on an alternative scenario with cleaned and corrected context—without carrying old errors forward.'],
+    ],
+    value: 'The payoff: no lost context, less wasted time and media spend, and safe parallel experiments inside one marketing memory. We apply this to content, CRM and paid media when we scope your agent swarm.',
+  },
   related: [
     ['Ligeniqo AI Lab', 'https://ailab.ligeniqo.com/', 'Spin off products, internal tools and new services from the same AI capability.'],
     ['GTM Workspace', '/services/gtm-workspace/', 'Approved company context and one workflow your team can run and review.'],
