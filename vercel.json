@@ -5,6 +5,12 @@
   "framework": null,
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "ailab.ligeniqo.com" }],
+      "destination": "/services/ai-lab/",
+      "permanent": false
+    },
+    {
       "source": "/industries/real-estate/:path*",
       "destination": "/services/us-real-estate/:path*",
       "permanent": true
@@ -13,13 +19,6 @@
       "source": "/products/gtm-workspace/:path*",
       "destination": "/services/gtm-workspace/:path*",
       "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/",
-      "has": [{ "type": "host", "value": "ailab.ligeniqo.com" }],
-      "destination": "/services/ai-lab/"
     }
   ]
 }
