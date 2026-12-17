@@ -115,7 +115,7 @@ const searchItems = [
   { title: "Brand Development", url: "/services/brand-developing/", description: "Brandbook, rebranding, SEO, landing pages and websites." },
   { title: "About Ligeniqo", url: "/about/", description: "Company, values, team and achievements." },
   { title: "Influencer Marketing", url: "/services/influencer-marketing-services/", description: "Creator selection, campaign planning and measurement." },
-  { title: "Agentic marketing", url: "/services/agentic-marketing/", description: "AI agent loops with human control, marketing memory and versioned experiments." },
+  { title: "Agentic marketing", url: "/services/agentic-marketing/", description: "Autonomous agent systems with human-in-the-loop control, versioning and marketing memory." },
   { title: "Ligeniqo AI Lab", url: "https://ailab.ligeniqo.com/", description: "AI lab for spin-off products, internal tools and new services." },
   { title: "Paid Advertising", url: "/services/demand-generation/paid-advertising/", description: "Paid search, social campaigns and conversion tracking." },
   { title: "Website Development", url: "/services/brand-developing/website-development-services/", description: "Responsive websites and landing pages." },

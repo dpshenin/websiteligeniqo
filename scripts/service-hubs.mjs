@@ -101,7 +101,7 @@ const hubs = {
 };
 
 const specialised = [
-  ['Agentic marketing', '/services/agentic-marketing/', 'AI agents run closed marketing loops under human control, with shared memory, versioned experiments and agent-to-agent handoffs.'],
+  ['Agentic marketing', '/services/agentic-marketing/', 'From isolated tools to autonomous agent systems: closed loops, human-in-the-loop control, Git-style saves and one marketing memory.'],
   ['Ligeniqo AI Lab', 'https://ailab.ligeniqo.com/', 'An AI lab for business: we turn ideas into spin-off products, internal tools and new services your team can run.'],
   ['Conference representation', 'https://conf.ligeniqo.com/', 'We research attendees and book meetings before the event, represent your company on site and follow up with every contact.'],
   ['US commercial real estate', '/services/us-real-estate/', 'Find opportunities through construction permits, property sales and financing records.'],
@@ -221,19 +221,27 @@ const influencer = {
     ['Paid advertising', '/services/demand-generation/paid-advertising/', 'Promote the best creator content to the audiences that responded.'],
   ],
 };
-function standalone(slug, service, image, action) {
-  const detail = service.detail ? `
+function factorBlock({ title, lede, steps, value, image }) {
+  return `
     <section class="wrap split quote-factors hub-group">
       <div class="section-head">
-        <h2>${esc(service.detail.title)}</h2>
-        <p>${esc(service.detail.lede)}</p>
+        <h2>${esc(title)}</h2>
+        ${lede ? `<p>${esc(lede)}</p>` : ''}
+        ${image ? `<img src="${esc(image)}" width="668" height="571" alt="" />` : ''}
       </div>
-      <div>${service.detail.steps.map(([name, text]) => `
+      <div>${steps.map(([name, text]) => `
         <h3>${esc(name)}</h3>
         <p>${esc(text)}</p>`).join('')}
-        ${service.detail.value ? `<p class="detail-value">${esc(service.detail.value)}</p>` : ''}
+        ${value ? `<p class="detail-value">${esc(value)}</p>` : ''}
       </div>
-    </section>` : '';
+    </section>`;
+}
+
+function standalone(slug, service, image, action) {
+  const blocks = [
+    factorBlock({ title: 'What we do', steps: service.steps, image }),
+    ...(service.sections || []).map(factorBlock),
+  ].join('');
   write(slug, page({
     title: service.title,
     description: service.lede,
@@ -241,17 +249,7 @@ function standalone(slug, service, image, action) {
     heading: service.heading,
     lede: service.lede,
     action,
-    body: `
-    <section class="wrap split quote-factors">
-      <div class="section-head">
-        <h2>What we do</h2>
-        <img src="${esc(image)}" width="668" height="571" alt="" />
-      </div>
-      <div>${service.steps.map(([name, text]) => `
-        <h3>${esc(name)}</h3>
-        <p>${esc(text)}</p>`).join('')}
-      </div>
-    </section>${detail}
+    body: `${blocks}
     <section class="wrap split hub-group">
       <div class="section-head"><h2>Works well with</h2></div>
       <div class="service-list">${service.related.map(([name, href, summary]) => link({ href, name, summary })).join('')}
@@ -281,27 +279,61 @@ standalone('ai-lab', aiLab, '/assets/home/art/tech.jpg', 'Discuss a lab project'
 
 const agentic = {
   title: 'Agentic marketing',
-  heading: 'Marketing that runs as a closed agent loop.',
-  lede: 'We design AI agents that carry marketing work end to end, while your team stays in control of goals, saves and the decisions that matter.',
+  heading: 'The end of familiar marketing.',
+  lede: 'Agentic marketing moves you from isolated tools to autonomous systems: closed agent loops, human control of goals, versioned experiments and one marketing memory for the company.',
   steps: [
-    ['Closed autonomous cycles', 'Beyond Zapier-style automation and chat assistants, we build agent chains that plan, execute and follow up on marketing tasks without restarting from scratch each time.'],
-    ['Human-in-the-loop team', 'Your CMO sets goals and reviews outcomes. Specialised agents handle paid, SEO, content and CRM. People step in for analysis and the calls that change direction.'],
-    ['Versioned experiments', 'Like Git and game saves for marketing: checkpoints before each hypothesis, rollback when a test fails, then continue with a corrected scenario.'],
-    ['Shared marketing memory', 'Agents read one company dataset that joins analytics, CRM and ad accounts. That memory holds goals, context and launch history so performance and brand work can run in parallel.'],
+    ['From tools to systems', 'Marketing evolved from manual work to Zapier-style automation and AI assistants. Assistants alone are not a closed system. Agentic marketing adds AI agents and continuous chains that can run full marketing tasks end to end.'],
+    ['Human-in-the-loop control', 'Your CMO sets goals and reviews outcomes. Specialised agents cover paid, SEO, content and CRM. People join for analysis and the decisions that change direction.'],
+    ['Versioned experiments', 'Like Git and game saves: checkpoints before each hypothesis, rollback when a test fails, then continue with a corrected scenario—without losing budget or context.'],
+    ['Shared marketing memory', 'Agents read one company dataset that joins analytics, CRM and ad accounts. That memory holds goals, context and launch history so performance, brand and growth can run in parallel.'],
     ['Agent-to-agent handoffs', 'As buyers use their own AI agents, product and campaign information must be clear to people and to machines. We structure content and data for both.'],
   ],
-  detail: {
-    title: 'Versioning for marketing agents',
-    lede: 'When AI agents manage data and ad spend, one mistake is expensive and often shows up late. Versioning brings Git-style control and game-style saves into marketing, so you can experiment without losing context or budget.',
-    steps: [
-      ['Record every state and action', 'The system continuously logs agent prompts, tool results, actions and the context they used—so you always know what ran and why.'],
-      ['Set checkpoints', 'At key moments—new hypotheses, a HADI cycle, or before a live test—we create a fixed save of the marketing state.'],
-      ['Run the hypothesis', 'The chain starts from that saved context and is tested in real conditions, not in a vacuum.'],
-      ['Roll back when needed', 'If a content cluster fails or ad attribution breaks, you do not rebuild the process by hand. You restore the last checkpoint instead of holding the whole brief in memory.'],
-      ['Continue on a new branch', 'From the save, work continues on an alternative scenario with cleaned and corrected context—without carrying old errors forward.'],
-    ],
-    value: 'The payoff: no lost context, less wasted time and media spend, and safe parallel experiments inside one marketing memory. We apply this to content, CRM and paid media when we scope your agent swarm.',
-  },
+  sections: [
+    {
+      title: 'How marketing systems evolved',
+      lede: 'Four steps from hand-run work to full agent autonomy—and why the last step needs saves.',
+      steps: [
+        ['1. Manual work', 'People analyse data, decide and execute every action by hand.'],
+        ['2. Automation', 'Tools like Zapier speed up processes, but the logic stays rigid and human-designed.'],
+        ['3. AI assistants', 'GPT and Gemini help with generation. The system is still not a closed loop.'],
+        ['4. AI agents (now)', 'Closed chains that can run every stage turnkey, without constant human involvement—and with real budget and CRM risk if something goes wrong.'],
+      ],
+      value: 'High autonomy plus large budgets makes lost context and late errors unacceptable. That is why we add versioning before agents go live.',
+    },
+    {
+      title: 'Versioning for marketing agents',
+      lede: 'When AI agents manage data and ad spend, one mistake is expensive and often shows up late. Versioning brings Git-style control and game-style saves into marketing.',
+      steps: [
+        ['Record every state and action', 'Continuously log agent prompts, tool results, actions and the context they used—so you always know what ran and why.'],
+        ['Set checkpoints', 'At key moments—new hypotheses, a HADI cycle, or before a live test—create a fixed save of the marketing state.'],
+        ['Run the hypothesis', 'Start the chain from that saved context and test it in real conditions, not in a vacuum.'],
+        ['Roll back when needed', 'If a content cluster fails or ad attribution breaks, restore the last checkpoint instead of rebuilding the process by hand.'],
+        ['Continue on a new branch', 'From the save, continue on an alternative scenario with cleaned context—without carrying old errors forward.'],
+      ],
+      value: 'No lost context, less wasted time and media spend, and safe parallel experiments inside one marketing memory.',
+    },
+    {
+      title: 'Where rollbacks pay off',
+      lede: 'Typical scenarios where a checkpoint saves budget and context.',
+      steps: [
+        ['Paid media', 'Attribution anomalies or a cluster hypothesis that fails. Instant rollback instead of holding a failed brief in someone’s head; the agent keeps the detail and starts a new layer.'],
+        ['Content and YouTube', 'Complex retention graphs and many variables. Isolate covers, structure and other parameters through save points before the next test.'],
+        ['CRM funnels', 'Conversion shifts when a new product or promo launches. Restore the funnel to the state before the failed campaign using the agent’s history.'],
+      ],
+    },
+    {
+      title: 'How the team is structured',
+      lede: 'A swarm of specialised agents under CMO control, with checkpoints and launch history for each agent.',
+      steps: [
+        ['CMO as goal controller', 'Sets objectives and validates results. Does not micromanage every tool click.'],
+        ['Specialised agents', 'Paid, SEO, content, CRM and related lanes run as agents with their own save points and launch histories.'],
+        ['Three decision layers', 'Layer 1: raw analytics, ads and CRM data, loaded when decisions are made. Layer 2: agent state, sessions, hypotheses and saves. Layer 3: human-in-the-loop review of anomalies and outcomes before the next cycle.'],
+        ['One marketing memory', 'Business goals, successful and failed tests, control points and the recorded reasoning of each run. Failed tests stay as valuable as wins.'],
+        ['Three strategies from one dataset', 'Performance, brand and growth share the same saved states—different metrics, one memory.'],
+      ],
+      value: 'We can map this architecture to your product, tools and risk points—including Chronica-style versioning where ad spend is highest.',
+    },
+  ],
   related: [
     ['Ligeniqo AI Lab', 'https://ailab.ligeniqo.com/', 'Spin off products, internal tools and new services from the same AI capability.'],
     ['GTM Workspace', '/services/gtm-workspace/', 'Approved company context and one workflow your team can run and review.'],
