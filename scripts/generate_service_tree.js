@@ -194,7 +194,7 @@ ${socialMarkup}
       <div class="footer__col">
         <h3>Call Us</h3>
         <a href="mailto:info@ligeniqo.com">info@ligeniqo.com</a>
-        <a href="tel:+19294565579">+ 1 929 456 55 79</a>
+        <a href="tel:+19292010398">+1 (929) 201-0398</a>
         <button class="btn btn--primary" type="button" data-open-modal>Book a Call</button>
       </div>
     </div>
