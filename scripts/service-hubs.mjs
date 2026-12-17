@@ -101,6 +101,7 @@ const hubs = {
 };
 
 const specialised = [
+  ['Ligeniqo AI Lab', '/services/ai-lab/', 'An AI lab for business: we turn ideas into spin-off products, internal tools and new services your team can run.'],
   ['Conference representation', 'https://conf.ligeniqo.com/', 'We research attendees and book meetings before the event, represent your company on site and follow up with every contact.'],
   ['US commercial real estate', '/services/us-real-estate/', 'Find opportunities through construction permits, property sales and financing records.'],
   ['GTM Workspace', '/services/gtm-workspace/', 'Give your AI tools approved company context and set up one workflow your team can run and review.'],
@@ -185,7 +186,11 @@ function caseList(keys) {
     </section>`;
 }
 
-const write = (dir, html) => fs.writeFileSync(path.join(root, 'services', dir, 'index.html'), html);
+const write = (dir, html) => {
+  const folder = path.join(root, 'services', dir);
+  fs.mkdirSync(folder, { recursive: true });
+  fs.writeFileSync(path.join(folder, 'index.html'), html);
+};
 
 for (const [dir, hub] of Object.entries(hubs)) {
   const groups = hub.groups.map(([name, slugs]) => `
@@ -215,30 +220,51 @@ const influencer = {
     ['Paid advertising', '/services/demand-generation/paid-advertising/', 'Promote the best creator content to the audiences that responded.'],
   ],
 };
-write('influencer-marketing-services', page({
-  title: influencer.title,
-  description: influencer.lede,
-  crumbs: [['Services', '/services/'], [influencer.title]],
-  heading: influencer.heading,
-  lede: influencer.lede,
-  action: 'Discuss a campaign',
-  body: `
+function standalone(slug, service, image, action) {
+  write(slug, page({
+    title: service.title,
+    description: service.lede,
+    crumbs: [['Services', '/services/'], [service.title]],
+    heading: service.heading,
+    lede: service.lede,
+    action,
+    body: `
     <section class="wrap split quote-factors">
       <div class="section-head">
         <h2>What we do</h2>
-        <img src="/assets/home/art/megaphone.jpg" width="668" height="571" alt="" />
+        <img src="${esc(image)}" width="668" height="571" alt="" />
       </div>
-      <div>${influencer.steps.map(([name, text]) => `
+      <div>${service.steps.map(([name, text]) => `
         <h3>${esc(name)}</h3>
         <p>${esc(text)}</p>`).join('')}
       </div>
     </section>
     <section class="wrap split hub-group">
       <div class="section-head"><h2>Works well with</h2></div>
-      <div class="service-list">${influencer.related.map(([name, href, summary]) => link({ href, name, summary })).join('')}
+      <div class="service-list">${service.related.map(([name, href, summary]) => link({ href, name, summary })).join('')}
       </div>
     </section>`,
-}));
+  }));
+}
+
+standalone('influencer-marketing-services', influencer, '/assets/home/art/megaphone.jpg', 'Discuss a campaign');
+
+const aiLab = {
+  title: 'Ligeniqo AI Lab',
+  heading: 'An AI lab for your business.',
+  lede: 'We find where AI can create value in your company, then build spin-off products, internal tools and new services your team can run and grow.',
+  steps: [
+    ['Find the opportunities', 'We review your operations, customer journeys and data. Together we pick a shortlist of AI use cases: spin-offs, internal projects or new services with a clear owner and outcome.'],
+    ['Build and test', 'We prototype the workflow, connect the tools and data you already use, and run a limited pilot with your team. You see what works before you commit to a full build.'],
+    ['Launch and hand over', 'We ship the product or service, document how it runs and train your team. You keep the asset; we stay on for the next experiment if you want.'],
+  ],
+  related: [
+    ['GTM Workspace', '/services/gtm-workspace/', 'Give your AI tools approved company context and one workflow your team can run.'],
+    ['CRM and automation', '/services/marketing-automation/', 'Route replies, log conversations and schedule follow-up in your CRM.'],
+    ['Consulting and training', '/services/consultancy-and-training/', 'Leave with a plan, buyer profile and tests your team can run.'],
+  ],
+};
+standalone('ai-lab', aiLab, '/assets/home/art/tech.jpg', 'Discuss a lab project');
 
 const core = ['lead-generation', 'demand-generation', 'marketing-automation', 'influencer-marketing-services', 'consultancy-and-training', 'brand-developing'];
 const coreInfo = dir => hubs[dir] || influencer;
@@ -261,7 +287,7 @@ write('.', page({
   lede: 'Choose a single project or ask us to run an ongoing campaign with your team.',
   body: overview,
 }));
-console.log(`Service hubs generated: ${Object.keys(hubs).length + 2}`);
+console.log(`Service hubs generated: ${Object.keys(hubs).length + 3}`);
 
 const scopes = {
   'lead-generation': [
