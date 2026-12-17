@@ -13,7 +13,7 @@ const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 test('each homepage service links to an existing page and is selectable in the enquiry', () => {
   const section = home.split('id="services"')[1].split('</section>')[0];
   const services = [...section.matchAll(/<a href="(\/services\/.+?\/)">\s*<h3>([^<]+)<\/h3>/g)];
-  assert.equal(services.length, 8);
+  assert.equal(services.length, 9);
   assert.equal(new Set(services.map(([, url]) => url)).size, services.length);
   for (const [, url, title] of services) {
     assert.ok(fs.existsSync(path.join(root, url, 'index.html')), url);

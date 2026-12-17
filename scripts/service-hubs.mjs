@@ -101,6 +101,7 @@ const hubs = {
 };
 
 const specialised = [
+  ['Agentic marketing', '/services/agentic-marketing/', 'AI agents run closed marketing loops under human control, with shared memory, versioned experiments and agent-to-agent handoffs.'],
   ['Ligeniqo AI Lab', 'https://ailab.ligeniqo.com/', 'An AI lab for business: we turn ideas into spin-off products, internal tools and new services your team can run.'],
   ['Conference representation', 'https://conf.ligeniqo.com/', 'We research attendees and book meetings before the event, represent your company on site and follow up with every contact.'],
   ['US commercial real estate', '/services/us-real-estate/', 'Find opportunities through construction permits, property sales and financing records.'],
@@ -259,12 +260,31 @@ const aiLab = {
     ['Launch and hand over', 'We ship the product or service, document how it runs and train your team. You keep the asset; we stay on for the next experiment if you want.'],
   ],
   related: [
+    ['Agentic marketing', '/services/agentic-marketing/', 'Build the agent swarm, marketing memory and versioned loops your team can control.'],
     ['GTM Workspace', '/services/gtm-workspace/', 'Give your AI tools approved company context and one workflow your team can run.'],
     ['CRM and automation', '/services/marketing-automation/', 'Route replies, log conversations and schedule follow-up in your CRM.'],
-    ['Consulting and training', '/services/consultancy-and-training/', 'Leave with a plan, buyer profile and tests your team can run.'],
   ],
 };
 standalone('ai-lab', aiLab, '/assets/home/art/tech.jpg', 'Discuss a lab project');
+
+const agentic = {
+  title: 'Agentic marketing',
+  heading: 'Marketing that runs as a closed agent loop.',
+  lede: 'We design AI agents that carry marketing work end to end, while your team stays in control of goals, saves and the decisions that matter.',
+  steps: [
+    ['Closed autonomous cycles', 'Beyond Zapier-style automation and chat assistants, we build agent chains that plan, execute and follow up on marketing tasks without restarting from scratch each time.'],
+    ['Human-in-the-loop team', 'Your CMO sets goals and reviews outcomes. Specialised agents handle paid, SEO, content and CRM. People step in for analysis and the calls that change direction.'],
+    ['Versioned experiments', 'Like Git for marketing: we save context at each hypothesis. If a test fails or a setup breaks, you roll back to the last save and continue with a corrected scenario—without losing budget or context.'],
+    ['Shared marketing memory', 'Agents read one company dataset that joins analytics, CRM and ad accounts. That memory holds goals, context and launch history so performance and brand work can run in parallel.'],
+    ['Agent-to-agent handoffs', 'As buyers use their own AI agents, product and campaign information must be clear to people and to machines. We structure content and data for both.'],
+  ],
+  related: [
+    ['Ligeniqo AI Lab', 'https://ailab.ligeniqo.com/', 'Spin off products, internal tools and new services from the same AI capability.'],
+    ['GTM Workspace', '/services/gtm-workspace/', 'Approved company context and one workflow your team can run and review.'],
+    ['CRM and automation', '/services/marketing-automation/', 'Keep replies, ownership and follow-up inside your CRM.'],
+  ],
+};
+standalone('agentic-marketing', agentic, '/assets/home/art/launch.jpg', 'Discuss agentic marketing');
 
 const core = ['lead-generation', 'demand-generation', 'marketing-automation', 'influencer-marketing-services', 'consultancy-and-training', 'brand-developing'];
 const coreInfo = dir => hubs[dir] || influencer;
@@ -287,7 +307,7 @@ write('.', page({
   lede: 'Choose a single project or ask us to run an ongoing campaign with your team.',
   body: overview,
 }));
-console.log(`Service hubs generated: ${Object.keys(hubs).length + 3}`);
+console.log(`Service hubs generated: ${Object.keys(hubs).length + 4}`);
 
 const scopes = {
   'lead-generation': [
