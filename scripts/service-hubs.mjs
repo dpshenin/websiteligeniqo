@@ -101,7 +101,7 @@ const hubs = {
 };
 
 const specialised = [
-  ['Ligeniqo AI Lab', '/services/ai-lab/', 'An AI lab for business: we turn ideas into spin-off products, internal tools and new services your team can run.'],
+  ['Ligeniqo AI Lab', 'https://ailab.ligeniqo.com/', 'An AI lab for business: we turn ideas into spin-off products, internal tools and new services your team can run.'],
   ['Conference representation', 'https://conf.ligeniqo.com/', 'We research attendees and book meetings before the event, represent your company on site and follow up with every contact.'],
   ['US commercial real estate', '/services/us-real-estate/', 'Find opportunities through construction permits, property sales and financing records.'],
   ['GTM Workspace', '/services/gtm-workspace/', 'Give your AI tools approved company context and set up one workflow your team can run and review.'],

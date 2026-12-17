@@ -14,5 +14,12 @@
       "destination": "/services/gtm-workspace/:path*",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "ailab.ligeniqo.com" }],
+      "destination": "/services/ai-lab/"
+    }
   ]
 }
