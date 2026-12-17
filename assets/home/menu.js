@@ -23,5 +23,5 @@
       menu.focus();
     }
   });
-  matchMedia('(min-width: 951px)').addEventListener('change', () => setMenu(false));
+  matchMedia('(min-width: 1101px)').addEventListener('change', () => setMenu(false));
 })();
