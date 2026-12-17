@@ -14,6 +14,7 @@ const source = fileURLToPath(new URL('../', import.meta.url));
 if (path.resolve(source) !== root) {
   const resources = [
     'assets/cases/case.css', 'assets/fonts', 'assets/logo-mark-blue.svg', 'assets/logo-ligeniqo-blue.svg',
+    ...Object.values(cases).map(item => item.mark.slice(1)),
     ...Object.values(cases).filter(item => item.report.source).map(item => item.report.source.path.slice(1)),
   ];
   for (const resource of resources) {
@@ -64,6 +65,7 @@ for (const [key, item] of Object.entries(cases)) {
   <main>
     <article class="wrap">
       <header class="intro">
+        <img class="client-mark" src="${esc(item.mark)}" alt="" width="60" height="60" />
         <h1>${esc(item.title)}</h1>
         <p>${esc(item.summary)}</p>
       </header>${story}
@@ -81,16 +83,13 @@ for (const [key, item] of Object.entries(cases)) {
         <a class="contact" href="${enquiry}">Discuss a similar project</a>
         <a href="${esc(item.service.path)}">${esc(item.service.name)} services</a>
       </div>
-    </article>
-  </main>
-  <footer>
-    <div class="wrap">
-      <nav aria-label="Other case studies">
+      <nav class="more-cases" aria-label="Other case studies">
         <strong>More cases</strong>
         ${otherCases}
       </nav>
-      <a href="mailto:info@ligeniqo.com">info@ligeniqo.com</a>
-    </div>
+    </article>
+  </main>
+  <footer>
   </footer>
 </body>
 </html>\n`;

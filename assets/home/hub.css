@@ -12,10 +12,19 @@
 .hub-group .service-list > a:first-child > svg { top: 4px; }
 .hub-group .service-list > a:last-child { border-bottom: 0; }
 .hub-cases { padding-block: clamp(64px, 7vw, 104px) var(--space); }
-.hub-cases .more-work { margin-top: 30px; }
+.hub-cases .more-work { margin-top: 30px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
+.hub-cases .more-work a:only-child { max-width: 62ch; }
 .hub-cta .wrap { padding-block: var(--space); }
 .hub-cta p { max-width: 32em; margin: 18px 0 30px; color: #d4e2ff; }
+.quote-factors img { width: min(68%, 280px); margin-top: 32px; }
+.quote-factors h3 { margin-bottom: 10px; }
+.quote-factors p + h3 { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+.quote-items { margin: 14px 0 0; padding-left: 1.15em; font-size: 1.0625rem; color: var(--body); }
+.quote-items li::marker { color: var(--blue); }
+.quote-items + .text-link { margin-top: 6px; }
+.service-list a:hover .text-link { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 760px) {
+  .quote-factors img { display: none; }
   .hub-group { padding-top: 40px; }
   .hub-group .section-head p { margin-bottom: 0; }
 }

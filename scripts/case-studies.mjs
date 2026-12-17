@@ -1,6 +1,7 @@
 export default {
   statum: {
     client: "Statum Capital",
+    mark: "/assets/clients/statum-mark.svg",
     title: "How Statum Capital reached wealth advisors",
     summary: "Statum Capital booked 170+ meetings in 8 months with wealth advisors and institutional contacts across the Middle East, North Africa and South Asia.",
     sections: [
@@ -27,6 +28,7 @@ export default {
   },
   organic: {
     client: "Organic Mix",
+    mark: "/assets/clients/organic-mix-mark.png",
     title: "Organic Mix’s LinkedIn campaign for UAE growers",
     summary: "In May and June 2026, the founder’s LinkedIn posts reached 4,325 members and recorded 302 engagements.",
     sections: [
@@ -53,6 +55,7 @@ export default {
   },
   kilde: {
     client: "KILDE",
+    mark: "/assets/clients/kilde-mark.png",
     title: "How KILDE organized investor outreach in its CRM",
     summary: "KILDE wanted to reach investors across South Asia and Singapore. We built a database and connected responses from four channels to its CRM.",
     sections: [
@@ -79,6 +82,7 @@ export default {
   },
   retailhub: {
     client: "Retailhub",
+    mark: "/assets/clients/retailhub-mark.png",
     title: "How Retailhub met UAE grocery chains",
     summary: "In three months, we arranged 32 meetings for Retailhub with UAE retailers, including Carrefour, Union Coop and Spinneys.",
     sections: [

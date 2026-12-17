@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 // from publishing only discovery files or including drafts and local backups.
 execFileSync(process.execPath, ['scripts/service-hubs.mjs'], { stdio: 'inherit' });
 execFileSync(process.execPath, ['scripts/prepare-seo.mjs'], { stdio: 'inherit' });
+execFileSync(process.execPath, ['scripts/unify-chrome.mjs'], { stdio: 'inherit' });
 const output = path.resolve('.site-build');
 fs.mkdirSync(output, { recursive: true });
 const files = ['index.html', 'services.html', 'styles.css', 'script.js', 'robots.txt', 'sitemap.xml', 'llms.txt'];

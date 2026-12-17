@@ -36,6 +36,7 @@ body > header nav a { color: var(--ink); font-weight: 700; text-decoration: none
 body > header nav a:hover { color: var(--blue); text-decoration: underline; }
 
 .intro { padding-block: clamp(40px, 6vw, 78px); }
+.client-mark { display: block; margin-bottom: 20px; object-fit: contain; }
 h1, h2 { font-weight: 900; line-height: 1.12; text-wrap: balance; }
 h1 { max-width: 24ch; font-size: clamp(2.15rem, 5vw, 4.25rem); letter-spacing: -.035em; }
 h2 { font-size: clamp(1.38rem, 2.2vw, 1.75rem); letter-spacing: -.02em; }
@@ -59,7 +60,7 @@ th { padding-right: 20px; }
 .figures td { color: var(--blue); font-weight: 900; text-align: right; font-variant-numeric: tabular-nums; }
 .note { margin-top: 20px; font-size: 1rem; }
 .source { display: inline-block; padding-block: 10px; }
-.actions { padding-bottom: clamp(44px, 6vw, 80px); font-weight: 700; }
+.actions { padding-bottom: clamp(32px, 4vw, 48px); font-weight: 700; }
 .contact {
   background: var(--blue);
   color: var(--paper);
@@ -70,9 +71,7 @@ th { padding-right: 20px; }
 }
 .contact:hover { background: var(--ink); }
 .contact:focus-visible { outline-color: var(--blue); }
-footer { background: var(--ink); color: var(--paper); }
-footer .wrap { padding-block: 32px; }
-footer a { color: var(--paper); }
+.more-cases { padding-block: 24px clamp(44px, 6vw, 80px); border-top: 1px solid var(--rule); }
 
 @media (max-width: 760px) {
   section { grid-template-columns: minmax(0, 1fr); }
@@ -84,7 +83,6 @@ footer a { color: var(--paper); }
   body > header nav { column-gap: 14px; }
   .deliverables th { padding-right: 14px; }
   .actions { flex-direction: column; align-items: stretch; text-align: center; }
-  footer .wrap { padding-block: 20px; gap: 6px; }
 }
 @media (max-width: 370px) {
   .brand img { width: 84px; }

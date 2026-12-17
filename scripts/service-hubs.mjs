@@ -21,8 +21,8 @@ const pick = pattern => {
 };
 const symbols = pick(/<svg class="symbols"[\s\S]*?<\/svg>/);
 const header = pick(/<header id="top">[\s\S]*?<\/header>/)
-  .replace('<a href="/#services">Services</a>', '<a href="/services/" aria-current="page">Services</a>');
-const footer = pick(/<footer>[\s\S]*?<\/footer>/);
+  .replace('href="/#services"', 'href="/services/"');
+const footer = pick(/<footer id="site-footer">[\s\S]*?<\/footer>/);
 
 function subService(dir, slug, override = {}) {
   const file = path.join(root, 'services', dir, slug, 'index.html');
@@ -39,6 +39,7 @@ function subService(dir, slug, override = {}) {
 const hubs = {
   'lead-generation': {
     title: 'Lead generation',
+    calendar: true,
     heading: 'Meetings with the buyers you choose.',
     lede: 'We agree a buyer profile with your sales team, build the contact list, reach buyers on LinkedIn, email, WhatsApp and phone, and book meetings on your calendar.',
     groups: [
@@ -103,7 +104,6 @@ const specialised = [
   ['Conference representation', 'https://conf.ligeniqo.com/', 'We research attendees and book meetings before the event, represent your company on site and follow up with every contact.'],
   ['US commercial real estate', '/services/us-real-estate/', 'Find opportunities through construction permits, property sales and financing records.'],
   ['GTM Workspace', '/services/gtm-workspace/', 'Give your AI tools approved company context and set up one workflow your team can run and review.'],
-  ['Creator partnerships', '/services/influencer-marketing-services/', 'Identify creators your buyers follow, agree on the content and track the response to each publication.'],
   ['Copywriting', '/services/copywriting/', 'Write the website, outreach and sales copy that explains your offer in your buyers’ words.'],
 ];
 
@@ -113,8 +113,10 @@ const link = ({ href, name, summary }) => `
               <svg aria-hidden="true"><use href="#diagonal"/></svg>
             </a>`;
 
-function page({ title, description, crumbs, heading, lede, body }) {
+function page({ title, description, crumbs, heading, lede, body, calendar = false, active = '/services/', action = 'Discuss a project', contact = '/#contact' }) {
   const trail = crumbs.map(([name, href]) => href ? `<a href="${href}">${esc(name)}</a>` : `<span aria-current="page">${esc(name)}</span>`).join('<span aria-hidden="true">/</span>');
+  const navigation = header.replace(`href="${active}"`, `href="${active}" aria-current="page"`);
+  const button = `<a class="button" href="${contact}">${esc(action)} <svg aria-hidden="true"><use href="#diagonal"/></svg></a>`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -127,7 +129,11 @@ function page({ title, description, crumbs, heading, lede, body }) {
   <link rel="preload" href="/assets/fonts/lato-900.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/fonts/lato.css" />
   <link rel="stylesheet" href="/assets/home/home.css" />
-  <link rel="stylesheet" href="/assets/home/hub.css" />
+  <link rel="stylesheet" href="/assets/home/hub.css" />${calendar ? `
+  <link rel="stylesheet" href="/assets/motion/growth.css" />
+  <script defer src="/assets/vendor/gsap/gsap.min.js"></script>
+  <script defer src="/assets/vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="/assets/motion/growth.js"></script>` : ''}
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Ligeniqo" />
   <meta property="og:title" content="${esc(title)} | Ligeniqo" />
@@ -138,7 +144,7 @@ function page({ title, description, crumbs, heading, lede, body }) {
 <body>
   ${symbols}
   <a class="skip" href="#main">Skip to content</a>
-  ${header}
+  ${navigation}
 
   <main id="main">
     <section class="hub-intro">
@@ -146,15 +152,15 @@ function page({ title, description, crumbs, heading, lede, body }) {
         <nav class="crumbs" aria-label="Breadcrumb">${trail}</nav>
         <h1>${esc(heading)}</h1>
         <p>${esc(lede)}</p>
-        <a class="button" href="/#contact">Discuss a project <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+        ${button}
       </div>
-    </section>
+    </section>${calendar ? '\n' + fs.readFileSync(new URL('./lead-calendar.html', import.meta.url), 'utf8') : ''}
 ${body}
     <section class="hub-cta">
       <div class="wrap">
         <h2>Tell us who you want to reach.</h2>
         <p>Share your market and what you need help with. We’ll reply within one business day with a suggested scope.</p>
-        <a class="button" href="/#contact">Discuss a project <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+        ${button}
       </div>
     </section>
   </main>
@@ -172,7 +178,7 @@ function caseList(keys) {
       <h2 id="hub-cases-title">Client work</h2>
       <div class="more-work">${keys.map(key => `
         <a href="/cases/${caseSlugs[key]}/">
-          <h3>${esc(cases[key].client)} <svg aria-hidden="true"><use href="#diagonal"/></svg></h3>
+          <h3><img class="client-mark" src="${esc(cases[key].mark)}" alt="" width="40" height="40" />${esc(cases[key].client)} <svg aria-hidden="true"><use href="#diagonal"/></svg></h3>
           <p>${esc(cases[key].summary)}</p>
         </a>`).join('')}
       </div>
@@ -189,14 +195,57 @@ for (const [dir, hub] of Object.entries(hubs)) {
       </div>
     </section>`).join('');
   const crumbs = [['Services', '/services/'], ...(hub.parent ? [hub.parent] : []), [hub.title]];
-  write(dir, page({ title: hub.title, description: hub.lede, crumbs, heading: hub.heading, lede: hub.lede, body: groups + caseList(hub.cases) }));
+  write(dir, page({ title: hub.title, description: hub.lede, crumbs, heading: hub.heading, lede: hub.lede, calendar: hub.calendar, body: groups + caseList(hub.cases) }));
 }
 
-const core = ['lead-generation', 'demand-generation', 'marketing-automation', 'consultancy-and-training', 'brand-developing'];
+// Influencer marketing has no sub-services, so it gets a single page in the
+// same layout instead of a hub.
+const influencer = {
+  title: 'Influencer marketing',
+  heading: 'Reach your buyers through voices they already trust.',
+  lede: 'We find creators and communities your buyers follow, agree on the content with them and track the reach, traffic and enquiries from each publication.',
+  steps: [
+    ['Audience and creator fit', 'We describe your buyers, then check which creators, newsletters and communities they actually follow. You approve the shortlist before we contact anyone.'],
+    ['Briefs and coordination', 'We agree the message, formats, platforms and publishing dates with each creator, review drafts and keep the schedule on track.'],
+    ['Measurement', 'Each creator gets tracked links and codes. You see reach, engagement, traffic and the enquiries each publication brings in.'],
+  ],
+  related: [
+    ['Demand generation', '/services/demand-generation/', 'Turn buyer questions into posts, newsletters and webinars.'],
+    ['Social media marketing', '/services/demand-generation/social-media-marketing-services/', 'Plan and run your company and founder channels.'],
+    ['Paid advertising', '/services/demand-generation/paid-advertising/', 'Promote the best creator content to the audiences that responded.'],
+  ],
+};
+write('influencer-marketing-services', page({
+  title: influencer.title,
+  description: influencer.lede,
+  crumbs: [['Services', '/services/'], [influencer.title]],
+  heading: influencer.heading,
+  lede: influencer.lede,
+  action: 'Discuss a campaign',
+  body: `
+    <section class="wrap split quote-factors">
+      <div class="section-head">
+        <h2>What we do</h2>
+        <img src="/assets/home/art/megaphone.jpg" width="668" height="571" alt="" />
+      </div>
+      <div>${influencer.steps.map(([name, text]) => `
+        <h3>${esc(name)}</h3>
+        <p>${esc(text)}</p>`).join('')}
+      </div>
+    </section>
+    <section class="wrap split hub-group">
+      <div class="section-head"><h2>Works well with</h2></div>
+      <div class="service-list">${influencer.related.map(([name, href, summary]) => link({ href, name, summary })).join('')}
+      </div>
+    </section>`,
+}));
+
+const core = ['lead-generation', 'demand-generation', 'marketing-automation', 'influencer-marketing-services', 'consultancy-and-training', 'brand-developing'];
+const coreInfo = dir => hubs[dir] || influencer;
 const overview = `
     <section class="wrap split hub-group">
       <div class="section-head"><h2>Core services</h2><p>Each service can run on its own or as part of one campaign.</p></div>
-      <div class="service-list">${core.map(dir => link({ href: `/services/${dir}/`, name: hubs[dir].title, summary: hubs[dir].lede })).join('')}
+      <div class="service-list">${core.map(dir => link({ href: `/services/${dir}/`, name: coreInfo(dir).title, summary: coreInfo(dir).lede })).join('')}
       </div>
     </section>
     <section class="wrap split hub-group">
@@ -206,10 +255,85 @@ const overview = `
     </section>${caseList(Object.keys(caseSlugs))}`;
 write('.', page({
   title: 'Services',
-  description: 'Lead generation, demand generation, CRM automation, consulting, brand development and conference representation for B2B teams.',
+  description: 'Lead generation, demand generation, CRM automation, influencer marketing, consulting, brand development and conference representation for B2B teams.',
   crumbs: [['Home', '/'], ['Services']],
   heading: 'B2B sales and marketing services',
   lede: 'Choose a single project or ask us to run an ongoing campaign with your team.',
   body: overview,
 }));
-console.log(`Service hubs generated: ${Object.keys(hubs).length + 1}`);
+console.log(`Service hubs generated: ${Object.keys(hubs).length + 2}`);
+
+const scopes = {
+  'lead-generation': [
+    'Target market and buyer profile',
+    'Prospect research and segmentation',
+    'Outreach messages and campaign management',
+    'Lead qualification, CRM routing and reporting',
+  ],
+  'demand-generation': [
+    'Positioning and content strategy',
+    'Campaign and channel planning',
+    'Content production and distribution',
+    'Performance reviews and campaign adjustments',
+  ],
+  'consultancy-and-training': [
+    'Review of your marketing and sales processes',
+    'Market and competitor analysis',
+    'Channel and budget recommendations',
+    'Workshops and team training',
+  ],
+  'marketing-automation': [
+    'CRM and workflow review',
+    'Lead routing and follow-up',
+    'Tool integrations and reporting dashboards',
+    'Implementation and team handover',
+  ],
+};
+
+const pricing = page({
+  title: 'Pricing',
+  active: '/pricing/',
+  description: 'See what affects the cost of B2B outreach, content, training and CRM automation. Request a quote for a single project or an ongoing campaign.',
+  crumbs: [['Home', '/'], ['Pricing']],
+  heading: 'How we price your project',
+  lede: 'We quote each project individually. Choose a single service or combine several in an ongoing campaign. We agree on the work, timeline and price before you commit.',
+  action: 'Request a quote',
+  contact: '/?quote=project#contact',
+  body: `
+    <section class="wrap split quote-factors">
+      <div class="section-head">
+        <h2>What affects the price?</h2>
+        <img src="/assets/home/art/growth.jpg" width="668" height="571" alt="" />
+      </div>
+      <div>
+        <h3>Markets and buyers</h3>
+        <p>Which countries, languages and buyer groups do you want to reach? A new market may require extra research.</p>
+        <h3>Volume and channels</h3>
+        <p>How many companies should we contact? The number of campaigns, channels and pieces of content shapes the workload.</p>
+        <h3>Who runs the campaign</h3>
+        <p>We can advise your team, share the work or manage the campaign. We also account for CRM setup and reporting.</p>
+      </div>
+    </section>
+    <section class="services" aria-labelledby="scope-title">
+      <div class="wrap split">
+        <div class="section-head">
+          <h2 id="scope-title">What a quote can include</h2>
+          <p>Choose a service to request a quote. You can also add brand, media or website work.</p>
+          <a class="text-link" href="/services/">Explore all services <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="service-list">${Object.entries(scopes).map(([dir, items]) => {
+          const name = hubs[dir].title;
+          return `
+          <a href="/?quote=${encodeURIComponent(name)}#contact">
+            <h3>${esc(name)}</h3>
+            <ul class="quote-items">${items.map(item => `<li>${esc(item)}</li>`).join('')}</ul>
+            <span class="text-link">Request a quote</span>
+            <svg aria-hidden="true"><use href="#diagonal"/></svg>
+          </a>`;
+        }).join('')}
+        </div>
+      </div>
+    </section>`,
+});
+fs.mkdirSync(path.join(root, 'pricing'), { recursive: true });
+fs.writeFileSync(path.join(root, 'pricing/index.html'), pricing);

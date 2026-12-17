@@ -32,25 +32,24 @@
   }
 
   const captions = [
-    'No outreach. No new leads. The calendar stays quiet.',
+    'Start with an empty calendar.',
     'LinkedIn outreach brings the first interested prospects.',
     'Email adds new leads alongside LinkedIn.',
     'Calls bring more interested prospects into the pipeline.',
     'Events add warm connections alongside outbound leads.',
     'Every lead enters the CRM for qualification and follow-up.',
-    'Qualified leads turn into meetings with your sales team.',
+    'Two buyers agree to meet your sales team.',
   ];
-  const tasks = story ? [...story.querySelectorAll('[data-week-stage]')] : [];
-  const chapters = story ? [...story.querySelectorAll('.growth-week__chapters span')] : [];
   reduce.addEventListener('change', syncFlow);
   if (!story) return;
 
+  const chapters = [...story.querySelectorAll('.growth-week__chapters span')];
+  const tasks = [...story.querySelectorAll('.growth-calendar__task')];
   const leads = tasks.filter(task => task.hasAttribute('data-lead'));
   const meetings = tasks.filter(task => !task.hasAttribute('data-lead'));
   const empty = story.querySelector('[data-week-empty]');
   const crm = story.querySelector('[data-week-crm]');
   const grid = story.querySelector('.growth-calendar--connected .growth-calendar__grid');
-  grid.append(crm);
 
   const updateLabels = (stage, visibleLeads, visibleMeetings) => {
     story.querySelector('[data-lead-count]').textContent = String(visibleLeads);
@@ -69,22 +68,24 @@
     updateLabels(6, leads.length, meetings.length);
   };
   showStatic();
+  try {
+    if (localStorage.getItem('ligeniqo-motion') === 'off') return;
+  } catch { /* Storage may be blocked; still respect the system preference. */ }
   // If either local library fails to load, the complete illustration remains readable.
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
   const media = gsap.matchMedia();
-  media.add('(min-width: 768px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)', () => {
+  media.add('(min-height: 660px) and (prefers-reduced-motion: no-preference)', () => {
     story.classList.add('is-scroll-story', 'is-gsap-story');
     empty.hidden = false;
     crm.hidden = false;
     gsap.set(tasks, { opacity: 0, x: 0, y: 0, scale: 1 });
     gsap.set(crm, { autoAlpha: 0, scale: 0.96 });
     const travelers = meetings.map((meeting, index) => {
-      const source = leads[index === 0 ? 0 : 2];
+      const source = leads.find(lead => lead.dataset.channel === (index === 0 ? 'linkedin' : 'email'));
       const traveler = source.cloneNode(true);
       traveler.className = 'growth-calendar__task growth-week__traveler';
       traveler.removeAttribute('data-lead');
-      traveler.removeAttribute('data-week-stage');
       traveler.setAttribute('aria-hidden', 'true');
       traveler.style.cssText = '';
       grid.append(traveler);
@@ -155,8 +156,8 @@
         opacity: 1, scale: 1, y: 0, duration: 0.35,
       }, 6.0 + offset);
     });
-    timeline.progress(0);
-    updateLabels(0, 0, 0);
+    timeline.progress(timeline.scrollTrigger.progress);
+    if (!timeline.progress()) updateLabels(0, 0, 0);
     return () => {
       travelers.forEach(({ traveler }) => traveler.remove());
       showStatic();

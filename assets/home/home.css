@@ -12,7 +12,8 @@
   background: #fff;
   font: 400 100%/1.55 Lato, sans-serif;
   scrollbar-color: #6678a8 #edf0f7;
-  scroll-padding-top: 20px;
+  --masthead: 93px;
+  scroll-padding-top: 112px;
 }
 * { box-sizing: border-box; }
 body, h1, h2, h3, p, figure, dl, dd, ol { margin: 0; }
@@ -41,7 +42,7 @@ p { color: var(--body); font-size: 1.125rem; text-wrap: pretty; }
 .button:hover { background: #96f3ff; }
 .button:disabled { opacity: .7; cursor: progress; }
 header, .intro, .contact, footer, .people { background: var(--navy); color: white; }
-header { position: relative; z-index: 2; }
+#top { position: sticky; top: 0; z-index: 40; }
 .masthead, nav, .footer-top, .footer-bottom { display: flex; align-items: center; }
 .masthead { min-height: 92px; gap: 24px; justify-content: space-between; border-bottom: 1px solid #ffffff30; }
 .brand { display: block; width: 155px; margin-left: -10px; }
@@ -99,8 +100,8 @@ h1 { font-size: clamp(3.55rem, 5.7vw, 5.23rem); line-height: 1.035; letter-spaci
 .client-track a:hover img, .client-track a:focus-visible img { opacity: 1; }
 .work { padding-block: clamp(56px, 5.4vw, 90px) var(--space); }
 .feature, .more-work, .split { display: grid; align-items: start; gap: var(--gap); grid-template-columns: 1fr 1fr; }
-.statum-link { display: flex; width: fit-content; min-height: 44px; align-items: center; }
-.statum { width: 178px; filter: brightness(0) saturate(100%) invert(10%) sepia(22%) saturate(4106%) hue-rotate(203deg) brightness(94%); }
+.statum-link { width: fit-content; min-height: 44px; font-size: 1.65rem; font-weight: 900; letter-spacing: -.035em; }
+.client-mark { flex: none; object-fit: contain; }
 .feature h3 { margin: 18px 0 20px; font-size: clamp(2.4rem, 3.65vw, 3.38rem); text-wrap: pretty; }
 .feature-copy .text-link { margin-top: 16px; }
 .report { padding: clamp(24px, 2.6vw, 40px); background: var(--paper); border-radius: 13px; font-variant-numeric: tabular-nums; }
@@ -116,7 +117,8 @@ h1 { font-size: clamp(3.55rem, 5.7vw, 5.23rem); line-height: 1.035; letter-spaci
 .report dd { font-weight: 900; font-size: 1.17rem; }
 .more-work { margin-top: 60px; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 56px); }
 .more-work a { padding-top: 26px; border-top: 1px solid var(--line); }
-.more-work h3, summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.more-work h3, .statum-link { display: flex; align-items: center; gap: 12px; }
+.more-work h3 svg { margin-left: auto; }
 .more-work p { margin-top: 13px; }
 .more-work a:hover h3, .service-list a:hover h3, summary:hover { color: #144fc6; }
 .more-work svg, .service-list svg, summary svg { color: var(--blue); width: 23px; height: 23px; }
@@ -129,7 +131,7 @@ h1 { font-size: clamp(3.55rem, 5.7vw, 5.23rem); line-height: 1.035; letter-spaci
 .service-list a > svg { position: absolute; top: 26px; right: 3px; }
 .service-list > a:first-child > svg { top: 4px; }
 .service-list p { margin-top: 9px; max-width: 36em; font-size: 1.0625rem; }
-summary { padding: 22px 0; font-size: clamp(1.14rem, 1.45vw, 1.34rem); line-height: 1.35; letter-spacing: -.015em; font-weight: 700; list-style: none; }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; font-size: clamp(1.14rem, 1.45vw, 1.34rem); line-height: 1.35; letter-spacing: -.015em; font-weight: 700; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 summary::marker { content: ""; }
 details[open] > summary svg { transform: rotate(45deg); }
@@ -182,6 +184,7 @@ footer { padding: 45px 0 27px; }
 .footer-bottom svg { width: 15px; }
 
 @media (max-width: 1100px) {
+  :root { --masthead: 81px; }
   .wrap { width: 90%; }
   .masthead { gap: 16px; min-height: 80px; }
   nav { gap: 18px; font-size: .94rem; }
@@ -223,7 +226,7 @@ footer { padding: 45px 0 27px; }
   .people-copy p { max-width: 40em; }
 }
 @media (max-width: 760px) {
-  :root { --space: 58px; }
+  :root { --space: 58px; --masthead: 73px; scroll-padding-top: 92px; }
   .wrap { width: calc(100% - 44px); }
   .masthead { min-height: 72px; gap: 7px; }
   .brand { width: 125px; margin-left: -8px; }
@@ -247,7 +250,6 @@ footer { padding: 45px 0 27px; }
   .singapore { top: calc(var(--map-size) * .5484); }
   .feature, .more-work, .split { grid-template-columns: 1fr; gap: 32px; }
   .work { padding-block: var(--space); }
-  .statum { width: 148px; }
   .feature h3 { margin: 12px 0 15px; font-size: clamp(1.9rem, 8vw, 2.4rem); }
   .section-head p, .people-copy p { max-width: 34em; margin: 15px 0 8px; }
   .report { padding: 22px 20px; }

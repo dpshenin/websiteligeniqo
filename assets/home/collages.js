@@ -40,7 +40,27 @@
   preference.addEventListener('change', applyPreference);
   applyPreference();
 
-  // A scene plays once on entry. Replaying a scene never moves the entire page.
+  // Scenes loop while they stay on screen, with a short rest between runs.
+  // Replaying a scene never moves the entire page.
+  const LOOP_REST = 1600;
+  const runs = new WeakMap();
+  const rests = new WeakMap();
+  const onScreen = node => {
+    if (node.hidden || node.classList.contains('out-of-view')) return false;
+    const box = node.getBoundingClientRect();
+    return box.bottom > 0 && box.top < innerHeight;
+  };
+  function rest(node, run) {
+    clearTimeout(rests.get(node));
+    rests.set(node, setTimeout(() => {
+      if (runs.get(node) !== run) return;
+      // Off screen, hidden tab or paused: forget the run so the scene starts
+      // again when it comes back into view.
+      if (onScreen(node) && page.dataset.motion !== 'off' && !document.hidden) play(node);
+      else played.delete(node);
+    }, LOOP_REST));
+  }
+
   function play(node) {
     if (node.hidden || page.dataset.motion === 'off' || document.hidden) return;
     if (!node.querySelector('img').naturalWidth) return;
@@ -51,18 +71,25 @@
     }
     node.classList.add('is-playing');
     played.add(node);
+    const run = {};
+    runs.set(node, run);
+    clearTimeout(rests.get(node));
     // Drop the temporary cut-outs at rest so every edge matches the original.
-    // Cancelling a run (pause or replay) also cancels its cleanup.
-    if (node.dataset.art && node.getAnimations) {
-      const timeline = node.getAnimations({ subtree: true });
-      if (timeline.length) Promise.all(timeline.map(animation => animation.finished))
-        .then(() => node.classList.remove('is-playing'), () => {});
-    }
+    // Cancelling a run (pause or replay) also cancels its cleanup and loop.
+    if (!node.getAnimations) return;
+    const timeline = node.getAnimations({ subtree: true });
+    if (!timeline.length) return;
+    Promise.all(timeline.map(animation => animation.finished)).then(() => {
+      if (runs.get(node) !== run) return;
+      if (node.dataset.art) node.classList.remove('is-playing');
+      rest(node, run);
+    }, () => {});
   }
 
   const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
     for (const {target, intersectionRatio} of entries) {
       target.classList.toggle('out-of-view', !intersectionRatio);
+      if (!intersectionRatio) played.delete(target);
       if (intersectionRatio >= .32 && !played.has(target)) play(target);
     }
   }, { threshold: [0, .32] });

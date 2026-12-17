@@ -8,10 +8,16 @@ const draft = form.querySelector('[data-draft]');
 const copy = form.querySelector('[data-copy]');
 const recipient = 'info@ligeniqo.com';
 const projects = new Map([['statum', 'Statum Capital'], ['organic', 'Organic Mix'], ['kilde', 'KILDE'], ['retailhub', 'Retailhub']]);
-const project = projects.get(new URLSearchParams(location.search).get('case'));
+const params = new URLSearchParams(location.search);
+const project = projects.get(params.get('case'));
+const quote = params.get('quote');
+const service = form.elements.service;
 if (project) {
   const topic = 'Project similar to ' + project;
-  form.elements.service.add(new Option(topic, topic, false, true));
+  service.add(new Option(topic, topic, false, true));
+} else if (quote && (quote === 'project' || [...service.options].some(option => option.value === quote))) {
+  const topic = quote === 'project' ? 'Project quote' : 'Quote for ' + quote;
+  service.add(new Option(topic, topic, false, true));
 }
 
 let serverAvailable = false;
