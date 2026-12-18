@@ -221,25 +221,43 @@ const influencer = {
     ['Paid advertising', '/services/demand-generation/paid-advertising/', 'Promote the best creator content to the audiences that responded.'],
   ],
 };
-function factorBlock({ title, lede, steps, value, image }) {
-  return `
-    <section class="wrap split quote-factors hub-group">
+function factorBlock({ title, lede, steps, value, image, collage = false }) {
+  const copy = `
       <div class="section-head">
         <h2>${esc(title)}</h2>
         ${lede ? `<p>${esc(lede)}</p>` : ''}
-        ${image ? `<img src="${esc(image)}" width="668" height="571" alt="" />` : ''}
+        ${image && !collage ? `<img src="${esc(image)}" width="668" height="571" alt="" />` : ''}
       </div>
       <div>${steps.map(([name, text]) => `
         <h3>${esc(name)}</h3>
         <p>${esc(text)}</p>`).join('')}
         ${value ? `<p class="detail-value">${esc(value)}</p>` : ''}
+      </div>`;
+  if (collage && image) {
+    return `
+    <section class="agentic-panel hub-group">
+      <div class="agentic-panel__art"><img src="${esc(image)}" alt="" loading="lazy" /></div>
+      <div class="agentic-panel__copy quote-factors">${copy}
       </div>
+    </section>`;
+  }
+  return `
+    <section class="wrap split quote-factors hub-group">${copy}
     </section>`;
 }
 
 function standalone(slug, service, image, action) {
+  const gallery = service.gallery?.length ? `
+    <section class="agentic-gallery" aria-label="${esc(service.title)} visuals">
+      <div class="wrap agentic-gallery__grid">${service.gallery.map(([src, caption]) => `
+        <figure>
+          <img src="${esc(src)}" alt="" loading="lazy" />
+          <figcaption>${esc(caption)}</figcaption>
+        </figure>`).join('')}
+      </div>
+    </section>` : '';
   const blocks = [
-    factorBlock({ title: 'What we do', steps: service.steps, image }),
+    factorBlock({ title: 'What we do', steps: service.steps, image: service.gallery ? undefined : image }),
     ...(service.sections || []).map(factorBlock),
   ].join('');
   write(slug, page({
@@ -249,7 +267,7 @@ function standalone(slug, service, image, action) {
     heading: service.heading,
     lede: service.lede,
     action,
-    body: `${blocks}
+    body: `${gallery}${blocks}
     <section class="wrap split hub-group">
       <div class="section-head"><h2>Works well with</h2></div>
       <div class="service-list">${service.related.map(([name, href, summary]) => link({ href, name, summary })).join('')}
@@ -292,6 +310,7 @@ const agentic = {
     {
       title: 'How marketing systems evolved',
       lede: 'Four steps from hand-run work to full agent autonomy—and why the last step needs saves.',
+      collage: true,
       image: '/assets/home/art/agentic/project-start.webp',
       steps: [
         ['1. Manual work', 'People analyse data, decide and execute every action by hand.'],
@@ -304,6 +323,7 @@ const agentic = {
     {
       title: 'Versioning for marketing agents',
       lede: 'When AI agents manage data and ad spend, one mistake is expensive and often shows up late. Versioning brings Git-style control and game-style saves into marketing.',
+      collage: true,
       image: '/assets/home/art/agentic/sla-agreement.webp',
       steps: [
         ['Record every state and action', 'Continuously log agent prompts, tool results, actions and the context they used—so you always know what ran and why.'],
@@ -317,6 +337,7 @@ const agentic = {
     {
       title: 'Where rollbacks pay off',
       lede: 'Typical scenarios where a checkpoint saves budget and context.',
+      collage: true,
       image: '/assets/home/art/agentic/briefing.webp',
       steps: [
         ['Paid media', 'Attribution anomalies or a cluster hypothesis that fails. Instant rollback instead of holding a failed brief in someone’s head; the agent keeps the detail and starts a new layer.'],
@@ -327,6 +348,7 @@ const agentic = {
     {
       title: 'How the team is structured',
       lede: 'A swarm of specialised agents under CMO control, with checkpoints and launch history for each agent.',
+      collage: true,
       image: '/assets/home/art/agentic/your-team.webp',
       steps: [
         ['CMO as goal controller', 'Sets objectives and validates results. Does not micromanage every tool click.'],
@@ -344,7 +366,7 @@ const agentic = {
     ['CRM and automation', '/services/marketing-automation/', 'Keep replies, ownership and follow-up inside your CRM.'],
   ],
 };
-standalone('agentic-marketing', agentic, '/assets/home/art/agentic/project-start.webp', 'Discuss agentic marketing');
+standalone('agentic-marketing', agentic, null, 'Discuss agentic marketing');
 
 const core = ['lead-generation', 'demand-generation', 'marketing-automation', 'influencer-marketing-services', 'consultancy-and-training', 'brand-developing'];
 const coreInfo = dir => hubs[dir] || influencer;
