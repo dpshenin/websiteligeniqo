@@ -292,6 +292,7 @@ const agentic = {
     {
       title: 'How marketing systems evolved',
       lede: 'Four steps from hand-run work to full agent autonomy—and why the last step needs saves.',
+      image: '/assets/home/art/agentic/project-start.webp',
       steps: [
         ['1. Manual work', 'People analyse data, decide and execute every action by hand.'],
         ['2. Automation', 'Tools like Zapier speed up processes, but the logic stays rigid and human-designed.'],
@@ -303,6 +304,7 @@ const agentic = {
     {
       title: 'Versioning for marketing agents',
       lede: 'When AI agents manage data and ad spend, one mistake is expensive and often shows up late. Versioning brings Git-style control and game-style saves into marketing.',
+      image: '/assets/home/art/agentic/sla-agreement.webp',
       steps: [
         ['Record every state and action', 'Continuously log agent prompts, tool results, actions and the context they used—so you always know what ran and why.'],
         ['Set checkpoints', 'At key moments—new hypotheses, a HADI cycle, or before a live test—create a fixed save of the marketing state.'],
@@ -315,6 +317,7 @@ const agentic = {
     {
       title: 'Where rollbacks pay off',
       lede: 'Typical scenarios where a checkpoint saves budget and context.',
+      image: '/assets/home/art/agentic/briefing.webp',
       steps: [
         ['Paid media', 'Attribution anomalies or a cluster hypothesis that fails. Instant rollback instead of holding a failed brief in someone’s head; the agent keeps the detail and starts a new layer.'],
         ['Content and YouTube', 'Complex retention graphs and many variables. Isolate covers, structure and other parameters through save points before the next test.'],
@@ -324,6 +327,7 @@ const agentic = {
     {
       title: 'How the team is structured',
       lede: 'A swarm of specialised agents under CMO control, with checkpoints and launch history for each agent.',
+      image: '/assets/home/art/agentic/your-team.webp',
       steps: [
         ['CMO as goal controller', 'Sets objectives and validates results. Does not micromanage every tool click.'],
         ['Specialised agents', 'Paid, SEO, content, CRM and related lanes run as agents with their own save points and launch histories.'],
@@ -340,7 +344,7 @@ const agentic = {
     ['CRM and automation', '/services/marketing-automation/', 'Keep replies, ownership and follow-up inside your CRM.'],
   ],
 };
-standalone('agentic-marketing', agentic, '/assets/home/art/launch.jpg', 'Discuss agentic marketing');
+standalone('agentic-marketing', agentic, '/assets/home/art/agentic/project-start.webp', 'Discuss agentic marketing');
 
 const core = ['lead-generation', 'demand-generation', 'marketing-automation', 'influencer-marketing-services', 'consultancy-and-training', 'brand-developing'];
 const coreInfo = dir => hubs[dir] || influencer;
